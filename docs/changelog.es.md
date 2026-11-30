@@ -2,6 +2,12 @@
 
 Los cambios de LG-USB-2-ETH0 en español, para la pantalla Novedades de la aplicación después de una actualización.  La lista completa en inglés: [CHANGELOG.md](../CHANGELOG.md).  Los títulos de sección (`### Added`, `### Fixed`, `### Changed`) quedan en inglés: la aplicación los traduce sola.
 
+## [2.11.61] - 2026-11-30
+
+### Added
+
+- **Un controlador más confirmado, ahora ofrecido por el controlador más rápido.**  El `r8152_oot` de Realtek para el kernel `4.4.84-899.kcl4tv.22` hizo funcionar un adaptador RTL8153 en un A1 de 2021 (OLED55A13LA, webOS 6), en línea a 1000 Mbit/s (krisztian123, issue #67).
+
 ## [2.11.60] - 2026-11-28
 
 ### Added

@@ -2,6 +2,12 @@
 
 All notable changes to LG-USB-2-ETH0.  Versions follow [semantic versioning](https://semver.org/).
 
+## [2.11.61] - 2026-11-30
+
+### Added
+
+- **One more driver confirmed working, now offered by Faster driver.**  The Realtek `r8152_oot` for kernel `4.4.84-899.kcl4tv.22` ran an RTL8153 adapter on a 2021 A1 (OLED55A13LA, webOS 6), online at 1000 Mbit/s (krisztian123, issue #67).
+
 ## [2.11.60] - 2026-11-28
 
 ### Added
