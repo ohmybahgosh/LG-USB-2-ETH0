@@ -82,7 +82,7 @@ LG has started rolling out webOS 26 to 2022 to 2025 models (version 43.21.94 for
 - Some TVs still show the update prompt anyway.  Blocking LG's update servers on your router or Pi-hole stops it: see the list in [Homebrew Channel issue #96](https://github.com/webosbrew/webos-homebrew-channel/issues/96#issuecomment-2119483327).
 - Not sure about your firmware?  Check it at [CanI.RootMy.TV](https://cani.rootmy.tv/).
 
-People keep looking for new ways in.  RootMyTV, crashd, WTA, DejaVuln and faultmanager each came along after the one before it was patched, so a root method for newer firmware may well turn up, but there's no telling when.  The [webOS Homebrew rooting page](https://www.webosbrew.org/rooting/) is the place to watch.
+People keep looking for new ways in.  RootMyTV, crashd, WTA, DejaVuln, faultmanager and [SlopBro](https://github.com/throwaway96/slopbro) each came along after the one before it was patched, so a root method for newer firmware may well turn up, but there's no telling when.  The [webOS Homebrew rooting page](https://www.webosbrew.org/rooting/) is the place to watch.
 
 </details>
 
