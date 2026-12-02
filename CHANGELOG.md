@@ -12,7 +12,7 @@ All notable changes to LG-USB-2-ETH0.  Versions follow [semantic versioning](htt
 ### Changed
 
 - **The update block says when the TV has no firewall.**  On a kernel without iptables' filter table, `status` and the app now say the block can't add its rule for the server LG's updater reaches by IP, and that the rest works, instead of leaving it out.
-- The tested-drivers table lists both chips (LM21A, LM21U) for the `4.4.84-899` kernels.
+- **The driver tables list both chips for the `4.4.84-899` kernels.**  They run on LM21A and LM21U TVs, and the tables only said LM21A.
 
 ## [2.11.61] - 2026-11-30
 

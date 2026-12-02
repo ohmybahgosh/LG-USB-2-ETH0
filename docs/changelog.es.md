@@ -12,7 +12,7 @@ Los cambios de LG-USB-2-ETH0 en español, para la pantalla Novedades de la aplic
 ### Changed
 
 - **El bloqueo de actualizaciones avisa cuando el TV no tiene cortafuegos.**  En un kernel sin la tabla filter de iptables, `status` y la app ahora dicen que el bloqueo no puede añadir su regla para el servidor al que el actualizador de LG llega por IP, y que el resto funciona.
-- La tabla de controladores probados indica los dos chips (LM21A, LM21U) para los kernels `4.4.84-899`.
+- **Las tablas de controladores indican los dos chips para los kernels `4.4.84-899`.**  Funcionan en TV con LM21A y LM21U, y las tablas solo decían LM21A.
 
 ## [2.11.61] - 2026-11-30
 
