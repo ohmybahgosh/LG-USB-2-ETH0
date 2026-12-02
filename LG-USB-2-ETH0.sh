@@ -12,7 +12,7 @@
 # Usage: sh LG-USB-2-ETH0.sh [command] [options]
 #        Run with no arguments for the menu, or with --help for everything.
 
-VERSION="2.11.61"
+VERSION="2.11.62"
 
 # === Color Codes ===
 # Off when the output isn't a terminal (logs, pasted reports) or NO_COLOR is set
@@ -62,7 +62,7 @@ DRIVER_DIR="${LGU2E_ROOT}/home/root/lg-usb-2-eth0/drivers"
 # fixed commit.  test-driver only ever loads one until the next restart.
 # How the test went is kept across a restart, so a test that froze the TV
 # is still reported.
-EXPERIMENTAL_URL="https://raw.githubusercontent.com/ohmybahgosh/lg-webos-usb-drivers/9db33c4fc56427c12444dfdb1381deffe7a261f3/experimental"
+EXPERIMENTAL_URL="https://raw.githubusercontent.com/ohmybahgosh/lg-webos-usb-drivers/f84f3dacc93fc61e9eec622888107c01afaba1f4/experimental"
 DRVTEST_FILE="${LGU2E_ROOT}/var/lib/webosbrew/lg-usb-2-eth0.drvtest"
 DRVTEST_FORM="https://github.com/ohmybahgosh/LG-USB-2-ETH0/issues/new?template=driver-test.yml"
 # DonZoomik's own boot hook for r8152_oot, which does the same job as --module
@@ -3235,7 +3235,19 @@ EXPERIMENTAL_DRIVERS="5.4.96-307 - r8152_oot.ko 8cbc4e1472de11d3720c36180e717a6d
 4.4.84-899.kcl4tv.22 - usbnet.ko 58bd91b60e69458a811e5812b38a5e816faee8f4bfdcdb4be779c6e70d4494bc
 4.4.84-899.kcl4tv.22 - ax88179_178a.ko 67f38e4993c686e4e8e11452ad7ca04a16982fb15f0636d6f1ecf32bcbead016
 4.4.84-899.kcl4tv.22 - dm9601.ko 38d824f4281dab8966b86406fdab116be768b31efefae8217fbc0207afcda1b7
-4.4.84-723.kcl4tv.20 k7lp r8152.ko 5b85ac1b84c0b9341f9c0bb87c325d27366b565b2d4961d0ec884292581a89c0"
+4.4.84-723.kcl4tv.20 k7lp r8152.ko 5b85ac1b84c0b9341f9c0bb87c325d27366b565b2d4961d0ec884292581a89c0
+5.4.96-955.15.nameri.2 - r8152_oot.ko b389b826854a677cb1f1d3483e6fbb0737ca8568eb2ee00d0e2500c9974870a9
+5.4.96-955.15.nameri.2 - r8152.ko 3f45430b2a93708fda4701a4603a6e6c29cd1d8eecedd3eb6070cc98fca4ea8d
+5.4.96-955.15.nameri.2 - usbnet.ko f43177df3e4c2aa8091e5cf7d63f66f0c727441e2e117cf9c887a49ae88c417e
+5.4.96-955.15.nameri.2 - ax88179_178a.ko 61636969cc1d018ea9c9bfb3c3e5b199e0834bce0c5e64c31f4601cd86b6db51
+5.4.96-955.15.nameri.2 - dm9601.ko 413acfe9e52a1d45b2c4ae411f9204df5dafa377c3f0145054bff94259dbde68
+5.4.96-955.15.nameri.2 - aqc111.ko 90a53518a4dd72eee648e0a426f714a8056dc909639c6b48f0bbdcdbd946add5
+6.12.44-67.18.qilian.5 k8lpn2 r8152_oot.ko ccf71f06e5b32c2ace4525088f03ed40ab64c10ef43bb700b7a1752acef0f20c
+6.12.44-67.18.qilian.5 k8lpn2 r8152.ko d4727951022f5cd8d4efac9f2cfba639ad411695d2a9ba659d74843e2133cb53
+6.12.44-67.18.qilian.5 k8lpn2 ax88179_178a.ko 1f1ff0e765b04051d8804faa708f68bc83cf1efcde446c33fa5052870050a1d6
+6.12.44-67.18.qilian.5 k8lpn2 dm9601.ko 3d5ddd7d28abae78cb407d4f6c6d0e78c1dd37c89506c4975f489c5fdf31d2cd
+6.12.44-67.18.qilian.5 k8lpn2 aqc111.ko f1374366ef075f52d925a104d3a701afed04d94c7519493d0ca2b83f4f620274
+6.12.44-67.18.qilian.5 k8lpn2 lan78xx.ko 4ee178b8dddeccaa565251b67f44a449d308f964f8df221f72d0e5689d302995"
 
 # SHA-256s of drivers replaced by a rebuild of the same driver for the same
 # kernel: the ASIX builds from LG's 4.4 and 5.4.96 sources from before
@@ -4417,6 +4429,7 @@ show_status() {
             status_note "Firmware updates aren't blocked.  An update can remove root for good: install with --block-updates, or turn on Block system updates in the Homebrew Channel."
         fi
     else
+        fw_usable || status_note "This TV's kernel has no firewall (iptables can't use its filter table), so the update block can't add its rule for the server LG's updater reaches by IP.  Everything else in the block works."
         if [ -n "$(upd_stat_get leakBoot)" ] && [ "$(upd_stat_get leakBoot)" = "$(upd_this_boot)" ]; then
             _lk=$(upd_stat_get leak)
             _lks=${_lk%% *}
@@ -5664,7 +5677,9 @@ show_report() {
     if [ "$(hook_setting BLOCK_UPDATES)" = 1 ]; then
         _rt=$(upd_stat_get tries); _rg=$(upd_gaps)
         _rs=$(upd_server_switch)
-        echo "Update block: ${_rg:+missing $_rg, }stopped ${_rt:-0} tries by IP, $(upd_stat_get cancelled | grep . || echo 0) downloads, phone apps $(phone_state | sed 's/^none$/not needed (no update calls on this TV)/')${_rs:+, updater server flag $_rs}"
+        _rf="stopped ${_rt:-0} tries by IP"
+        fw_usable || _rf="no firewall on this kernel"
+        echo "Update block: ${_rg:+missing $_rg, }$_rf, $(upd_stat_get cancelled | grep . || echo 0) downloads, phone apps $(phone_state | sed 's/^none$/not needed (no update calls on this TV)/')${_rs:+, updater server flag $_rs}"
     fi
     if [ "$(hook_setting BLOCK_RS)" = 1 ]; then
         _rr=$(rs_gaps)

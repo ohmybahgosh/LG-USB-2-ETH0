@@ -55,7 +55,7 @@ LG-USB-2-ETH0 renames the adapter to `eth0` and parks the built-in port under an
 - **Finds problems for you.**  The status screen points out a cable stuck at 100 Mbit/s, traffic going over Wi-Fi, Wi-Fi with the adapter's IP, a cable link that keeps dropping, no update block, and more, with what to do.  [Troubleshooting](#troubleshooting)
 - **Network tools.**  **Check connection** tests the cable, address, router, DNS and internet one step at a time and says where it breaks.  **Live traffic**, **Network details**, **Link health** and **Speed test history** show the rest.  [The TV app](#the-tv-app)
 - **Speed test and reports.**  A speed test against Cloudflare, or another server where Cloudflare is blocked, and a QR code that opens a compatibility report on your phone, filled in with MAC addresses hidden.  [The TV app](#the-tv-app)
-- **Hard to break the TV.**  No system files touched, checked downloads, a fallback for every change, and 177 tests under the TV's own busybox shell on every push.  [Is it safe?](#is-it-safe-and-how-do-i-undo-it)
+- **Hard to break the TV.**  No system files touched, checked downloads, a fallback for every change, and 178 tests under the TV's own busybox shell on every push.  [Is it safe?](#is-it-safe-and-how-do-i-undo-it)
 
 > [!TIP]
 > **Help make it work on more TVs.**  This project grows from people trying it on their own TVs.  Any of these helps, and gets your name in [Special thanks](#special-thanks):
@@ -476,11 +476,12 @@ Have a module for a different kernel?  `install --module /full/path/driver.ko` w
 
 ### More drivers on the way
 
-**344 more drivers are built and waiting for testers.**  They're built from LG's own kernel source with each TV's own config, the same way DonZoomik built his, and checked: the exact kernel version, and every symbol they use is in the TV's kernel.  None has run on a TV yet.  Once someone with that TV reports one working, it moves to **Faster driver** for everyone with that kernel.
+**355 more drivers are built and waiting for testers.**  They're built from LG's own kernel source with each TV's own config, the same way DonZoomik built his, and checked: the exact kernel version, and every symbol they use is in the TV's kernel.  None has run on a TV yet.  Once someone with that TV reports one working, it moves to **Faster driver** for everyone with that kernel.
 
 | Kernel (`uname -r`) | TVs | Drivers |
 |---|---|---|
-| `4.4.84-899.*`, `5.4.96-934.*`, `5.4.96-955.20.namtok.1`, `5.4.268-966.*`, `5.4.268-955.16.nbr4tv.nmrm.10` | 2021 UP and NANO, 2022 UQ and 2023 UR LCDs and the StanbyME (LM21A-family chips), whose kernel has no USB network drivers at all | Realtek and ASIX, with the kernel's own `usbnet` |
+| `4.4.84-899.*`, `5.4.96-934.*`, `5.4.96-955.*`, `5.4.268-966.*`, `5.4.268-955.16.nbr4tv.nmrm.10` | 2021 UP and NANO, 2022 UQ and 2023 UR LCDs and the StanbyME (LM21A-family chips), whose kernel has no USB network drivers at all | Realtek and ASIX, with the kernel's own `usbnet` |
+| `6.12.44-67.18.qilian.5`, K8LpN2 | 2024 UT83, UT93 and QNED80T LCDs on webOS 26 firmware 43.22.13, the one webOS 26 firmware for them that can still be rooted | Realtek and ASIX |
 | `5.4.268-329.ptl4tv.5` | 2022 to 2025 OLEDs on webOS 25 firmware 33.30 and 33.31, like the C2, C3, C4 and G4 | Aquantia, Davicom and Microchip (its Realtek driver is under [A faster driver](#a-faster-driver)) |
 | `5.4.268-329.ptl4tv.2` | 2022 to 2025 OLEDs on firmware 33.20 to 33.23 | Realtek |
 | `5.4.268-320` | OLEDs on webOS 24 firmware 23.20 to 23.25 | Aquantia, Davicom and Microchip (its Realtek driver is under [A faster driver](#a-faster-driver)) |
@@ -496,7 +497,7 @@ Every kernel in the list also has `dm9601` (Davicom DM9601) and `lan78xx` (Micro
 On Realtek-chip TVs, one kernel name runs on several chips with different configs, so there's a build per chip, and `test-driver` picks yours.  How they're built: [docs/driver-build.md](docs/driver-build.md).
 
 <details>
-<summary><b>All 344 drivers: 52 kernels, 21 Realtek chips and LG's own chips, from webOS 3.5 to webOS 25</b></summary>
+<summary><b>All 355 drivers: 54 kernels, 21 Realtek chips and LG's own chips, from webOS 3.5 to webOS 26</b></summary>
 
 <br>
 
@@ -529,8 +530,8 @@ Each chip links to its folder in [lg-webos-usb-drivers](https://github.com/ohmyb
 
 | Kernel (`uname -r`) | Chips | Realtek | ASIX | Others |
 |---|---|:-:|:-:|---|
-| `4.4.84-899.kcl4tv.22` | [LM21A](https://github.com/ohmybahgosh/lg-webos-usb-drivers/tree/main/experimental/4.4.84-899.kcl4tv.22) | yes |  |  |
-| `4.4.84-899.19.koli.1` | [LM21A](https://github.com/ohmybahgosh/lg-webos-usb-drivers/tree/main/experimental/4.4.84-899.19.koli.1) | yes | yes |  |
+| `4.4.84-899.kcl4tv.22` | [LM21A, LM21U](https://github.com/ohmybahgosh/lg-webos-usb-drivers/tree/main/experimental/4.4.84-899.kcl4tv.22) | yes |  |  |
+| `4.4.84-899.19.koli.1` | [LM21A, LM21U](https://github.com/ohmybahgosh/lg-webos-usb-drivers/tree/main/experimental/4.4.84-899.19.koli.1) | yes | yes |  |
 | `4.4.84-723.kcl4tv.20` | [K7LP](https://github.com/ohmybahgosh/lg-webos-usb-drivers/tree/main/experimental/4.4.84-723.kcl4tv.20-k7lp) | yes |  |  |
 
 **Reported working, now offered by get-driver: webOS 5**
@@ -609,9 +610,9 @@ Each chip links to its folder in [lg-webos-usb-drivers](https://github.com/ohmyb
 
 | Kernel (`uname -r`) | Chips | Realtek | ASIX | Others |
 |---|---|:-:|:-:|---|
-| `4.4.84-899.kcl4tv.22` | [LM21A](https://github.com/ohmybahgosh/lg-webos-usb-drivers/tree/main/experimental/4.4.84-899.kcl4tv.22) | yes | yes | Davicom DM9601 |
-| `4.4.84-899.kcl4tv.19` | [LM21A](https://github.com/ohmybahgosh/lg-webos-usb-drivers/tree/main/experimental/4.4.84-899.kcl4tv.19) | yes | yes | Davicom DM9601 |
-| `4.4.84-899.19.koli.1` | [LM21A](https://github.com/ohmybahgosh/lg-webos-usb-drivers/tree/main/experimental/4.4.84-899.19.koli.1) | yes |  | Davicom DM9601 |
+| `4.4.84-899.kcl4tv.22` | [LM21A, LM21U](https://github.com/ohmybahgosh/lg-webos-usb-drivers/tree/main/experimental/4.4.84-899.kcl4tv.22) | yes | yes | Davicom DM9601 |
+| `4.4.84-899.kcl4tv.19` | [LM21A, LM21U](https://github.com/ohmybahgosh/lg-webos-usb-drivers/tree/main/experimental/4.4.84-899.kcl4tv.19) | yes | yes | Davicom DM9601 |
+| `4.4.84-899.19.koli.1` | [LM21A, LM21U](https://github.com/ohmybahgosh/lg-webos-usb-drivers/tree/main/experimental/4.4.84-899.19.koli.1) | yes |  | Davicom DM9601 |
 | `4.4.84-723.kcl4tv.20` | [K7LP](https://github.com/ohmybahgosh/lg-webos-usb-drivers/tree/main/experimental/4.4.84-723.kcl4tv.20-k7lp) | yes | yes | Davicom DM9601, Microchip LAN78xx |
 | `4.4.84-229.kcl4tv.6` | [E60N](https://github.com/ohmybahgosh/lg-webos-usb-drivers/tree/main/experimental/4.4.84-229.kcl4tv.6-e60n) | yes | yes | Davicom DM9601, Microchip LAN78xx |
 
@@ -649,6 +650,13 @@ Each chip links to its folder in [lg-webos-usb-drivers](https://github.com/ohmyb
 | `4.4.3-78.drd4tv.2` | [M2R](https://github.com/ohmybahgosh/lg-webos-usb-drivers/tree/main/experimental/4.4.3-78.drd4tv.2) | yes | yes | Davicom DM9601 |
 | `4.4.3-208.drd4tv.3` | [K3LP](https://github.com/ohmybahgosh/lg-webos-usb-drivers/tree/main/experimental/4.4.3-208.drd4tv.3) | yes | yes | Davicom DM9601, Microchip LAN78xx |
 | `4.4.3-119.drd4tv.6` | [M16P](https://github.com/ohmybahgosh/lg-webos-usb-drivers/tree/main/experimental/4.4.3-119.drd4tv.6-m16p) |  |  | Davicom DM9601, Microchip LAN78xx |
+
+**other**
+
+| Kernel (`uname -r`) | Chips | Realtek | ASIX | Others |
+|---|---|:-:|:-:|---|
+| `6.12.44-67.18.qilian.5` | [K8LpN2](https://github.com/ohmybahgosh/lg-webos-usb-drivers/tree/main/experimental/6.12.44-67.18.qilian.5-k8lpn2) | yes | yes | Aquantia AQC111, Davicom DM9601, Microchip LAN78xx |
+| `5.4.96-955.15.nameri.2` | [LG chips](https://github.com/ohmybahgosh/lg-webos-usb-drivers/tree/main/experimental/5.4.96-955.15.nameri.2) | yes | yes | Aquantia AQC111, Davicom DM9601 |
 
 <!-- drivers:end -->
 
@@ -770,7 +778,7 @@ webOS 4.0 and 4.5 TVs can be rooted with [faultmanager-autoroot](https://github.
 | 2026 QNED7S (K25LpNLM chip) | None known: its webOS 26 updates (43.21.87, 43.21.89) came out late October 2026 | Older ASIX (`asix`) only | Can't load: signed drivers only |
 | 2024 B4 and 2025 B5 (K24, K24N chips) | None yet: their webOS 26 (43.22.72) came out November 3 | Older ASIX (`asix`) only | Would load, but there's no root |
 | 2023 QNED80, QNED85 and UR83 to UR93 LCDs (K8HpP chip) | None yet: their webOS 26 (43.22.73) came out November 10 | Older ASIX (`asix`) only | Would load, but there's no root |
-| 2024 LCDs with the K8LpN2 chip (UT83, UT93, QNED80T) | 43.22.13 (September 2026).  43.22.77 (November 25) is patched | Older ASIX (`asix`) only | Would load, but LG hasn't published that kernel's source yet, so none is built |
+| 2024 LCDs with the K8LpN2 chip (UT83, UT93, QNED80T) | 43.22.13 (September 2026).  43.22.77 (November 25) is patched | Older ASIX (`asix`) only | Drivers to test for 43.22.13: Realtek, ASIX AX88179 and more, built from LG's webOS 26 source |
 | 2023 UR82 and UR83 LCDs (K8LpN chip) | None yet: their webOS 26 (43.22.77) came out November 25 | Older ASIX (`asix`) only | Would load, but there's no root |
 
 "Older ASIX" is the `asix` driver for AX88772 and AX88178 adapters, not the more common AX88179.

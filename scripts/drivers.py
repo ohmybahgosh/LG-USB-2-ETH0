@@ -88,7 +88,7 @@ HELPERS = ('usbnet.ko',)
 NO_USBNET = ('r8152.ko', 'r8152_oot.ko', 'lan78xx.ko')
 # Kernels with no chip in their row: LG's LM21A-family LCD chips, or LG's own
 LM_CHIPS = (('-934.', 'LM21AN'), ('-955.20.namtok', 'LM21ANN'), ('-966.', 'LM21ANN'),
-            ('-899.', 'LM21A'), ('-955.16.nbr4tv', 'LM21UT'),
+            ('-899.', 'LM21A, LM21U'), ('-955.16.nbr4tv', 'LM21UT'),
             ('-150.glacier', 'O18, M16PP'), ('-208.drd4tv', 'K3LP'), ('-78.drd4tv', 'M2R'))
 
 

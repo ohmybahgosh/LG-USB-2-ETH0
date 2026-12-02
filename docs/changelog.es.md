@@ -2,6 +2,18 @@
 
 Los cambios de LG-USB-2-ETH0 en español, para la pantalla Novedades de la aplicación después de una actualización.  La lista completa en inglés: [CHANGELOG.md](../CHANGELOG.md).  Los títulos de sección (`### Added`, `### Fixed`, `### Changed`) quedan en inglés: la aplicación los traduce sola.
 
+## [2.11.62] - 2026-12-01
+
+### Added
+
+- **Los primeros controladores para webOS 26 por probar.**  Los LCD UT83, UT93 y QNED80T de 2024 (chip K8LpN2) con el firmware webOS 26 43.22.13, el único firmware webOS 26 para ellos que aún se puede rootear, tienen controladores Realtek (`r8152_oot`, `r8152`), ASIX AX88179, Davicom, Aquantia y Microchip, compilados con las fuentes de webOS 26 de LG.  Su kernel solo tiene el controlador ASIX antiguo.
+- **Controladores por probar para los LCD tipo UR73 de 2023 con el firmware webOS 23 03.31** (kernel `5.4.96-955.15.nameri.2`, chip LM21ANN), que no tienen ningún controlador de red USB.
+
+### Changed
+
+- **El bloqueo de actualizaciones avisa cuando el TV no tiene cortafuegos.**  En un kernel sin la tabla filter de iptables, `status` y la app ahora dicen que el bloqueo no puede añadir su regla para el servidor al que el actualizador de LG llega por IP, y que el resto funciona.
+- La tabla de controladores probados indica los dos chips (LM21A, LM21U) para los kernels `4.4.84-899`.
+
 ## [2.11.61] - 2026-11-30
 
 ### Added

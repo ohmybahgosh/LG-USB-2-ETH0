@@ -163,6 +163,7 @@ export PKG_CONFIG_SYSROOT_DIR=/
 set -- -C "$SRC" O="$B" ARCH="$ARCH" CROSS_COMPILE="$CROSS_COMPILE" LOCALVERSION="$LOCALVERSION"
 # Some of LG's trees (the LM21A's) make the release from EXTRAVERSION alone,
 # the way LG's own build sets it, and ignore LOCALVERSION
+# shellcheck disable=SC2016 # the literal $(KERNELVERSION) in LG's Makefile
 if grep -A1 '^filechk_kernel.release' "$SRC/Makefile" | grep -q 'echo "$(KERNELVERSION)"'; then
     set -- -C "$SRC" O="$B" ARCH="$ARCH" CROSS_COMPILE="$CROSS_COMPILE" LOCALVERSION= EXTRAVERSION="$LOCALVERSION"
 fi
@@ -233,7 +234,10 @@ case "$KERNEL" in
             ABI=checked KCFLAGS="-include $M/tv_abi_checks.h"
         fi ;;
 esac
-make "$@" M="$M" ${KCFLAGS:+"KCFLAGS=$KCFLAGS"} modules >> "$LOG" 2>&1 || {
+# There's no Module.symvers for LG's kernels, so the kernel's exports are
+# checked against the TV's own kernel below instead.  Kernels from 5.x on
+# make modpost stop on every symbol it can't see without this.
+make "$@" M="$M" KBUILD_MODPOST_WARN=1 ${KCFLAGS:+"KCFLAGS=$KCFLAGS"} modules >> "$LOG" 2>&1 || {
     echo "build failed (struct offsets differ, or a compile error): $LOG" >&2; exit 1; }
 
 # Struct offsets against the TV's own kernel: build the kernel objects with
@@ -273,7 +277,7 @@ grep -Fq "vermagic=$KERNEL " "$WORK/modinfo.txt" || { echo "vermagic doesn't mat
 for _xk in ${EXTRA_KO:-}; do
     "${CROSS_COMPILE}nm" "$_xk" | sed -n 's/.* __ksymtab_\([A-Za-z0-9_]*\)$/\1/p' >> "$WORK/extra-exports.txt"
 done
-python3 "$HERE/check-exports.py" "$EXPORTS" "$WORK/imports.txt" "$WORK/extra-exports.txt" > "$WORK/exports.txt" || {
+python3 "$HERE/check-exports.py" "$EXPORTS" "$WORK/imports.txt" "$WORK/extra-exports.txt" "$SRC" > "$WORK/exports.txt" || {
     cat "$WORK/exports.txt" >&2; exit 1; }
 cp "$KO" "$WORK/$MODULE"
 rm -rf "$B"

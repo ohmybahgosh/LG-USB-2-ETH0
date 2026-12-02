@@ -2,6 +2,18 @@
 
 All notable changes to LG-USB-2-ETH0.  Versions follow [semantic versioning](https://semver.org/).
 
+## [2.11.62] - 2026-12-01
+
+### Added
+
+- **The first webOS 26 drivers to test.**  2024 UT83, UT93 and QNED80T LCDs (K8LpN2 chip) on webOS 26 firmware 43.22.13, the one webOS 26 firmware for them that can still be rooted, get Realtek (`r8152_oot`, `r8152`), ASIX AX88179, Davicom, Aquantia and Microchip drivers, built from LG's webOS 26 source.  Their kernel has only the older ASIX driver.
+- **Drivers to test for 2023 UR73-class LCDs on webOS 23 firmware 03.31** (kernel `5.4.96-955.15.nameri.2`, LM21ANN chip), which have no USB network drivers at all.
+
+### Changed
+
+- **The update block says when the TV has no firewall.**  On a kernel without iptables' filter table, `status` and the app now say the block can't add its rule for the server LG's updater reaches by IP, and that the rest works, instead of leaving it out.
+- The tested-drivers table lists both chips (LM21A, LM21U) for the `4.4.84-899` kernels.
+
 ## [2.11.61] - 2026-11-30
 
 ### Added
