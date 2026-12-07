@@ -12,7 +12,7 @@
 # Usage: sh LG-USB-2-ETH0.sh [command] [options]
 #        Run with no arguments for the menu, or with --help for everything.
 
-VERSION="2.11.62"
+VERSION="2.11.63"
 
 # === Color Codes ===
 # Off when the output isn't a terminal (logs, pasted reports) or NO_COLOR is set
@@ -360,6 +360,10 @@ USB_DRIVERS=${LGU2E_SYSFS:-/sys}/bus/usb/drivers
 # Seconds to let a new adapter settle, and between checks in --watch mode
 SETTLE_SECS=${LGU2E_SETTLE:-3}
 WATCH_EVERY=${LGU2E_WATCH_EVERY:-5}
+# After eth0 loses its link with the TV on: seconds to check every second
+# for the adapter coming back on a generic driver (it dropped off USB), so
+# it's moved to the faster driver before webOS connects it
+QUICK_SECS=${LGU2E_QUICK_SECS:-8}
 # --wifi-fallback: seconds without a cable link before Wi-Fi goes on, and
 # seconds of a working link before it goes off again
 WIFI_GRACE=${LGU2E_WIFI_GRACE:-60}
@@ -560,7 +564,7 @@ swap_in() {
         fi
         return 1
     fi
-    ip link set dev eth0 up
+    link_up eth0
     [ -n "$_park" ] && ip link set dev "$_park" up
     echo "Done: the USB adapter is eth0${_park:+, the built-in port is $_park}."
     arp_strict
@@ -974,6 +978,37 @@ realtek_mode() {
     return 0
 }
 
+# compact_mem: ask the kernel to gather free memory into bigger pieces.  The
+# faster Realtek driver needs ten 64 KB pieces for an RTL8156 when its link
+# goes up.  A C2 woken from standby didn't have them, so the link couldn't
+# come up ("RTNETLINK answers: Cannot allocate memory") and the adapter went
+# back to the generic driver, which needs only 16 KB pieces.
+compact_mem() {
+    [ -e "${LGU2E_ROOT}/proc/sys/vm/compact_memory" ] || return 0
+    sys_write "${LGU2E_ROOT}/proc/sys/vm/compact_memory" 1 2>/dev/null
+    return 0
+}
+
+# link_up IF: bring IF up.  Out of memory (see compact_mem): gather free
+# memory and try again, then drop the file cache too and try once more.
+link_up() {
+    _lue=$(ip link set dev "$1" up 2>&1) && return 0
+    case "$_lue" in
+        *"allocate memory"*) ;;
+        *) [ -n "$_lue" ] && echo "$_lue"; return 1 ;;
+    esac
+    echo "Not enough free memory in one piece for $1's driver.  Freeing some and trying again."
+    compact_mem
+    sleep 1
+    ip link set dev "$1" up 2>/dev/null && { echo "$1 is up."; return 0; }
+    [ -e "${LGU2E_ROOT}/proc/sys/vm/drop_caches" ] && sys_write "${LGU2E_ROOT}/proc/sys/vm/drop_caches" 1 2>/dev/null
+    compact_mem
+    sleep 1
+    _lue=$(ip link set dev "$1" up 2>&1) && { echo "$1 is up."; return 0; }
+    echo "$_lue"
+    return 1
+}
+
 take_over() {
     realtek_mode
     [ -n "$DRIVER" ] || return 0
@@ -988,6 +1023,7 @@ take_over() {
         grep -qx "$_tok" "$TAKEOVER_STATE" 2>/dev/null && continue
         echo "$_tok" >> "$TAKEOVER_STATE"
         echo "USB $_n ($_dev, $_vid:$_pid): $_gd -> $DRIVER"
+        compact_mem
         if ! sys_write "$USB_DRIVERS/$_gd/unbind" "$_in" 2>/dev/null; then
             echo "Could not release it from $_gd. Leaving it as it is."
             continue
@@ -1006,6 +1042,43 @@ take_over() {
     done
     disable_sg
     return 0
+}
+
+# quick_back: eth0 lost its link with the TV on.  Pulling a USB drive from a
+# C2 made the adapter drop off USB for a moment too (power on the ports
+# dipped), and it came back on the generic driver.  Moving it only after
+# webOS had connected it there cost about 20 seconds offline.  So check
+# every second, for up to QUICK_SECS, and if it's back before its link is up
+# (webOS hasn't started on it), move it now.  False when eth0 is still on
+# the faster driver (only the cable link dropped), when it isn't back in
+# time, or when its link is already up: then the usual check handles it.
+quick_back() {
+    _qs=0
+    while [ "$_qs" -lt "$QUICK_SECS" ]; do
+        _qd=$(readlink "$NET/eth0/device/driver" 2>/dev/null)
+        [ "${_qd##*/}" = "$DRIVER" ] && return 1
+        # The built-in port is eth0 (no adapter): nothing to catch
+        [ -e "$NET/eth0" ] && ! is_usb_nic eth0 && return 1
+        if takeover_pending; then
+            _qc=""
+            { read -r _qc < "$NET/$_n/carrier"; } 2>/dev/null
+            [ "$_qc" = 1 ] && return 1
+            [ -n "$(iface_ipv4 "$_n")" ] && return 1
+            # eth0 was gone, so the drop isn't in the connection history yet
+            if [ -z "$LINK_LOST" ]; then
+                _ut=""
+                { read -r _ut _ < "${LGU2E_ROOT}/proc/uptime"; } 2>/dev/null
+                link_seen 0 "${_ut%%.*}"
+            fi
+            echo "=== $(date) adapter is back on a generic driver after ${_qs}s: moving it to $DRIVER now, before webOS connects it ==="
+            link_event generic
+            takeover_after_standby now
+            return 0
+        fi
+        sleep 1
+        _qs=$((_qs + 1))
+    done
+    return 1
 }
 
 # Wait up to 10 s for a USB network device to come back after a takeover
@@ -1128,7 +1201,7 @@ drv_try() {
             echo "No address yet on $_dtn.  Taking the link down and up so webOS sees it."
             ip link set dev "$_dtn" down
             sleep 2
-            ip link set dev "$_dtn" up
+            link_up "$_dtn"
             drv_wait_addr
         fi
         # Still nothing, and the adapter came back as a new USB device while
@@ -1243,9 +1316,13 @@ wait_ipv4() {
 # it.  If not, take the link down and up so webOS notices it, and if that
 # doesn't help either, give the adapter back to the generic driver, which
 # was working.  Only checked when eth0 had an address before the move.
+# With "now" (quick_back: it's back before webOS started on it), move it
+# straight away, and check after as when it had an address.
 takeover_after_standby() {
     _hadip=""
-    wait_ipv4 "$NET_SETTLE" && _hadip=1
+    if [ "${1:-}" = now ]; then _hadip=1
+    else wait_ipv4 "$NET_SETTLE" && _hadip=1
+    fi
     take_over
     _sdev=$_dev _sgd=$_gd
     wait_for_nic
@@ -1257,7 +1334,7 @@ takeover_after_standby() {
     echo "eth0 has no address ${NET_CHECK}s after the move.  Taking the link down and up so webOS sees it again."
     ip link set dev eth0 down
     sleep 2
-    ip link set dev eth0 up
+    link_up eth0
     if wait_ipv4 "$NET_CHECK"; then echo "eth0 is connected again."; return 0; fi
     echo "Still no address.  Giving the adapter back to $_sgd, which was working, until the next boot."
     # Re-plugging it in software lets the kernel pick the generic driver,
@@ -2278,6 +2355,11 @@ watch_run() {
             _ut=""
             { read -r _ut _ < "${LGU2E_ROOT}/proc/uptime"; } 2>/dev/null
             link_seen "$_lc" "${_ut%%.*}"
+        fi
+        # The adapter dropped off USB (see quick_back): catch it coming back
+        if [ -n "$DRIVER" ] && [ "$_pcar" = 1 ] && [ "$_lc" != 1 ] && tv_is_on && quick_back; then
+            _pcar=0
+            continue
         fi
         _pcar=$_lc
         if [ "$BLOCK_UPDATES" = 1 ] || [ "$BLOCK_RS" = 1 ]; then

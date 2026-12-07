@@ -2,6 +2,16 @@
 
 All notable changes to LG-USB-2-ETH0.  Versions follow [semantic versioning](https://semver.org/).
 
+## [2.11.63] - 2026-12-07
+
+### Fixed
+
+- **The faster driver works again after standby when the TV is short of memory.**  After hours of use, an RTL8156 adapter (2.5 Gbit/s) on `r8152_oot` couldn't come up after a C2 woke ("RTNETLINK answers: Cannot allocate memory"), so it went back to the slower generic driver until something replugged it.  That driver needs ten 64 KB pieces of memory when its link goes up.  Before moving the adapter, and when bringing its link up fails for lack of memory, the script now asks the kernel to gather free memory into bigger pieces and tries again.
+
+### Changed
+
+- **Back online faster when the adapter drops off USB for a moment.**  Pulling a USB drive from a C2 also knocked the adapter off USB (the power on the ports dipped), and it came back on the generic driver.  The script waited for webOS to connect it there and then moved it to the faster driver, about 20 seconds offline.  Now, after the link drops with the TV on, it checks every second for 8 seconds, and if the adapter is back before webOS starts on it, moves it straight away.
+
 ## [2.11.62] - 2026-12-01
 
 ### Added

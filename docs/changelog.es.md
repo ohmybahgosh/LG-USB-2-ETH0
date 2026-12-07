@@ -2,6 +2,16 @@
 
 Los cambios de LG-USB-2-ETH0 en español, para la pantalla Novedades de la aplicación después de una actualización.  La lista completa en inglés: [CHANGELOG.md](../CHANGELOG.md).  Los títulos de sección (`### Added`, `### Fixed`, `### Changed`) quedan en inglés: la aplicación los traduce sola.
 
+## [2.11.63] - 2026-12-07
+
+### Fixed
+
+- **El controlador rápido vuelve a funcionar tras el modo de espera cuando al TV le falta memoria.**  Después de horas de uso, un adaptador RTL8156 (2,5 Gbit/s) con `r8152_oot` no podía levantarse al despertar un C2 («RTNETLINK answers: Cannot allocate memory») y volvía al controlador genérico más lento.  Ese controlador necesita diez trozos de memoria de 64 KB al levantar el enlace.  Ahora, antes de mover el adaptador y cuando levantar el enlace falla por falta de memoria, el script le pide al kernel que junte la memoria libre en trozos más grandes y lo vuelve a intentar.
+
+### Changed
+
+- **De vuelta en línea más rápido cuando el adaptador se cae del USB un momento.**  Sacar una memoria USB de un C2 también desconectaba el adaptador del USB (la alimentación de los puertos bajaba) y volvía con el controlador genérico.  El script esperaba a que webOS lo conectara ahí y luego lo pasaba al controlador rápido, unos 20 segundos sin red.  Ahora, tras perder el enlace con el TV encendido, revisa cada segundo durante 8 segundos y, si el adaptador vuelve antes de que webOS empiece con él, lo mueve enseguida.
+
 ## [2.11.62] - 2026-12-01
 
 ### Added

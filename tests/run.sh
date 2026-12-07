@@ -1456,6 +1456,57 @@ test_standby_gives_back() {
     stop_bg
 }
 
+# The adapter dropped off USB with the TV on (a USB drive pulled from the
+# port next to it, on a C2) and came back on cdc_ncm, its link not up yet:
+# moved to the faster driver right away, not after webOS connects it.
+test_quick_back() {
+    add_builtin
+    add_usb eth1 1-1 cdc_ncm 1 "6c:1f:f7:00:00:01" 0bda 8156 480
+    fake_ko "$SB/r8152_oot.ko" r8152_oot
+    run install -y --module "$SB/r8152_oot.ko"
+    run_hook
+    check "boot swaps" wait_log "Keeping the adapter on r8152_oot"
+    sleep 2
+    remove_usb 1-1
+    add_usb eth0 1-1 cdc_ncm 0 "6c:1f:f7:00:00:01" 0bda 8156 480
+    echo 9 > "$SYS/devices/usb1/1-1/devnum"
+    check "moves it now" wait_log "moving it to r8152_oot now, before webOS connects it" 10
+    check "moved" wait_log "Now on r8152_oot" 10
+    echo "2: eth0 inet 192.168.1.42/24" > "$STATE/addr"
+    sleep 5
+    check "on the new driver" drv eth0 r8152_oot
+    check "still eth0" is eth0 usb:1-1
+    check "drop in the history" grep -q " lost" "$ROOT/var/lib/webosbrew/lg-usb-2-eth0.links"
+    lacks_log "Taking the link down"
+    stop_bg
+}
+
+# Back with its link already up: webOS is on it, so the usual wait first
+test_quick_back_link_up() {
+    standby_with_address
+    check "moves it" wait_log "Now on r8152_oot" 15
+    lacks_log "before webOS connects it"
+    stop_bg
+}
+
+# The faster driver couldn't get its memory when the link went up after
+# standby (a C2: "Cannot allocate memory"): free some and try again
+test_link_up_enomem() {
+    mkdir -p "$ROOT/proc/sys/vm"
+    : > "$ROOT/proc/sys/vm/compact_memory"
+    : > "$ROOT/proc/sys/vm/drop_caches"
+    touch "$STATE/no_dhcp_after_move" "$STATE/dhcp_on_up"
+    echo 1 > "$STATE/enomem_up"
+    standby_with_address
+    check "bounces the link" wait_log "Taking the link down and up" 20
+    check "frees memory" wait_log "Freeing some and trying again" 10
+    check "reconnects" wait_log "eth0 is connected again." 10
+    check "compacted" grep -q "compact_memory 1" "$STATE/syswrite.log"
+    lacks_log "Giving the adapter back"
+    check "stays on the new driver" drv eth0 r8152_oot
+    stop_bg
+}
+
 test_v1_disabled_in_initd() {
     add_builtin
     printf '#!/bin/sh\nip link set eth0 down\n' > "$HOOK.disabled"
@@ -1707,6 +1758,9 @@ t upgrade_v1_app test_upgrade_v1_app
 t standby_reconnects test_standby_reconnects
 t standby_link_bounce test_standby_link_bounce
 t standby_gives_back test_standby_gives_back
+t quick_back test_quick_back
+t quick_back_link_up test_quick_back_link_up
+t link_up_enomem test_link_up_enomem
 t uninstall_now test_uninstall_now
 t module_rejects_bad_path test_module_rejects_bad_path
 t module_missing test_module_missing

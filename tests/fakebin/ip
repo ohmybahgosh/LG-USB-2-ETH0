@@ -33,6 +33,15 @@ case "$1" in
                         echo "$6" > "$FAKE_STATE/promisc_$_if"
                         exit 0 ;;
                     up|down)
+                        # $FAKE_STATE/enomem_up holding a number: that many
+                        # ups fail like a driver short of memory
+                        if [ "$5" = up ] && [ -s "$FAKE_STATE/enomem_up" ]; then
+                            _n=$(cat "$FAKE_STATE/enomem_up")
+                            if [ "$_n" -gt 0 ]; then
+                                echo $((_n - 1)) > "$FAKE_STATE/enomem_up"
+                                fail "Cannot allocate memory"
+                            fi
+                        fi
                         echo "$5" > "$_dir/operstate"
                         # $FAKE_STATE/dhcp_on_up: webOS reconnects once the link goes up again
                         [ "$5" = up ] && [ -e "$FAKE_STATE/dhcp_on_up" ] && echo "2: $_if inet 192.168.1.42/24" > "$FAKE_STATE/addr"
