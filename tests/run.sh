@@ -3545,7 +3545,7 @@ test_test_driver_checks() {
     check "nothing downloaded" test ! -e "$STATE/curl.log"
     add_unclaimed 1-1 0bda 8153
     FAKE_SOC=k24n FAKE_KERNEL=5.4.268-294.24.papikonda.2 run test-driver -y
-    check "pinned experimental download" grep -q "lg-webos-usb-drivers/f84f3da.*/experimental/5.4.268-294.24.papikonda.2-k24n/r8152_oot.ko" "$STATE/curl.log"
+    check "pinned experimental download" grep -q "lg-webos-usb-drivers/607329c.*/experimental/5.4.268-294.24.papikonda.2-k24n/r8152_oot.ko" "$STATE/curl.log"
     check "checksummed" has "Checksum mismatch"
     check "no test started" test ! -e "$DT"
     check "nothing loaded" test ! -e "$STATE/insmod.log"
@@ -3564,7 +3564,7 @@ test_test_driver_checks() {
     check "tested: no new test" has "has a tested driver for your adapter"
     LGU2E_TEST_TESTED="5.4.268-294.24.papikonda.2 k24n r8152_oot.ko 0000000000000000000000000000000000000000000000000000000000000000" \
         FAKE_SOC=k24n FAKE_KERNEL=5.4.268-294.24.papikonda.2 run get-driver -y
-    check "tested: get-driver downloads it" grep -q "f84f3da.*/experimental/5.4.268-294.24.papikonda.2-k24n/r8152_oot.ko" "$STATE/curl.log"
+    check "tested: get-driver downloads it" grep -q "607329c.*/experimental/5.4.268-294.24.papikonda.2-k24n/r8152_oot.ko" "$STATE/curl.log"
 }
 
 # 2020 K6Lp TVs: a Realtek and an ASIX build per kernel, picked by adapter.
@@ -3583,18 +3583,18 @@ test_test_driver_k6lp() {
     FAKE_SOC=k6lp FAKE_KERNEL=4.4.84-612.40.jimna.1 run status --json
     check "offered with the adapter" has '"driverTest":{"available":true,"adapterOk":true,"folder":"4.4.84-612.40.jimna.1-k6lp"'
     FAKE_SOC=k6lp FAKE_KERNEL=4.4.84-612.40.jimna.1 run test-driver -y
-    check "ASIX: the ASIX build" grep -q "f84f3da.*/experimental/4.4.84-612.40.jimna.1-k6lp/ax88179_178a.ko" "$STATE/curl.log"
+    check "ASIX: the ASIX build" grep -q "607329c.*/experimental/4.4.84-612.40.jimna.1-k6lp/ax88179_178a.ko" "$STATE/curl.log"
     check "checksummed" has "Checksum mismatch"
     remove_usb 1-1
     add_unclaimed 1-1 0bda 8153
     : > "$STATE/curl.log"
     FAKE_SOC=k6lp FAKE_KERNEL=4.4.84-612.21.6.jardine.2 run test-driver -y
-    check "Realtek: Realtek's own driver first (#43)" grep -q "f84f3da.*/experimental/4.4.84-612.21.6.jardine.2-k6lp/r8152_oot.ko" "$STATE/curl.log"
+    check "Realtek: Realtek's own driver first (#43)" grep -q "607329c.*/experimental/4.4.84-612.21.6.jardine.2-k6lp/r8152_oot.ko" "$STATE/curl.log"
     remove_usb 1-1
     add_unclaimed 1-1 0bda 8156
     : > "$STATE/curl.log"
     FAKE_SOC=k6lp FAKE_KERNEL=4.4.84-612.40.jimna.1 run test-driver -y
-    check "RTL8156: Realtek's newer driver" grep -q "f84f3da.*/experimental/4.4.84-612.40.jimna.1-k6lp/r8152_oot.ko" "$STATE/curl.log"
+    check "RTL8156: Realtek's newer driver" grep -q "607329c.*/experimental/4.4.84-612.40.jimna.1-k6lp/r8152_oot.ko" "$STATE/curl.log"
     # The UN7300's kernel: its r8152 for an RTL8153 was reported working
     # (issue #6), so it's offered as a known driver, not a test
     remove_usb 1-1
@@ -3606,7 +3606,7 @@ test_test_driver_k6lp() {
     add_unclaimed 1-1 0bda 8156
     : > "$STATE/curl.log"
     FAKE_SOC=k6lp FAKE_KERNEL=4.4.84-612.jcl4tv.40 run test-driver -y
-    check "jcl4tv.40, RTL8156: r8152_oot" grep -q "f84f3da.*/experimental/4.4.84-612.jcl4tv.40-k6lp/r8152_oot.ko" "$STATE/curl.log"
+    check "jcl4tv.40, RTL8156: r8152_oot" grep -q "607329c.*/experimental/4.4.84-612.jcl4tv.40-k6lp/r8152_oot.ko" "$STATE/curl.log"
     # A TV whose nyx-cmd doesn't name the chip when the app runs the script
     # (issue #6): the firmware's machine name does
     mkdir -p "$ROOT/etc/prefs/properties" && echo k6lp > "$ROOT/etc/prefs/properties/machineName"
@@ -3614,22 +3614,22 @@ test_test_driver_k6lp() {
     FAKE_SOC='' FAKE_KERNEL=4.4.84-612.jcl4tv.40 run status --json
     check "no nyx chip: offered from machineName" has '"driverTest":{"available":true'
     FAKE_SOC='' FAKE_KERNEL=4.4.84-612.jcl4tv.40 run test-driver -y
-    check "no nyx chip: jcl4tv.40 r8152_oot" grep -q "f84f3da.*/experimental/4.4.84-612.jcl4tv.40-k6lp/r8152_oot.ko" "$STATE/curl.log"
+    check "no nyx chip: jcl4tv.40 r8152_oot" grep -q "607329c.*/experimental/4.4.84-612.jcl4tv.40-k6lp/r8152_oot.ko" "$STATE/curl.log"
     rm -f "$ROOT/etc/prefs/properties/machineName"
     remove_usb 1-1
     add_unclaimed 1-1 0bda 8156
     # webOS 22 K8 TVs: the Realtek build of their own chip
     : > "$STATE/curl.log"
     FAKE_SOC=k8lp FAKE_KERNEL=5.4.96-115.30.mole.2 run test-driver -y
-    check "mole.2 K8Lp: r8152_oot" grep -q "f84f3da.*/experimental/5.4.96-115.30.mole.2-k8lp/r8152_oot.ko" "$STATE/curl.log"
+    check "mole.2 K8Lp: r8152_oot" grep -q "607329c.*/experimental/5.4.96-115.30.mole.2-k8lp/r8152_oot.ko" "$STATE/curl.log"
     # webOS 24 K24 TVs on a 5.4.268 223 kernel
     : > "$STATE/curl.log"
     FAKE_SOC=k24 FAKE_KERNEL=5.4.268-223.29.okapi.5 run test-driver -y
-    check "okapi.5 K24: r8152_oot" grep -q "f84f3da.*/experimental/5.4.268-223.29.okapi.5-k24/r8152_oot.ko" "$STATE/curl.log"
+    check "okapi.5 K24: r8152_oot" grep -q "607329c.*/experimental/5.4.268-223.29.okapi.5-k24/r8152_oot.ko" "$STATE/curl.log"
     # paparoa.pine.2 has a tested r8152, but not for an RTL8156: the build to test is offered
     : > "$STATE/curl.log"
     FAKE_SOC=k8hp FAKE_KERNEL=5.4.268-294.17.paparoa.pine.2 run test-driver -y
-    check "paparoa K8Hp, RTL8156: r8152_oot" grep -q "f84f3da.*/experimental/5.4.268-294.17.paparoa.pine.2-k8hp/r8152_oot.ko" "$STATE/curl.log"
+    check "paparoa K8Hp, RTL8156: r8152_oot" grep -q "607329c.*/experimental/5.4.268-294.17.paparoa.pine.2-k8hp/r8152_oot.ko" "$STATE/curl.log"
 }
 
 # An adapter no driver has: the new one takes it as it loads (no cdc_ncm
@@ -3706,6 +3706,17 @@ test_driver_offer_newer() {
     check "status says so" has "A newer build of this driver is ready"
     LGU2E_TEST_SUPERSEDED="1111 $_old" FAKE_SOC=k6lp FAKE_KERNEL=4.4.84-612.40.jimna.1 run status --json
     check "same build, but the ASIX row is K6Hp's: active" offer_is active
+}
+
+# The lg1k OLEDs upgraded to webOS 26 (o22n2, kernel 6.12.44-352): a 10G
+# RTL8159 (0bda:815a) adapter gets r8152_oot offered to test
+test_new_kernel_2_11_64() {
+    add_builtin
+    add_unclaimed 1-1 0bda 815a
+    FAKE_SOC=o22n2 FAKE_KERNEL=6.12.44-352 run status --json
+    check "webOS 26 o22n2, RTL8159: a driver to test" dt_json "true true"
+    FAKE_SOC=o26 FAKE_KERNEL=6.12.44-352 run status --json
+    check "a chip with no build for that kernel: nothing" dt_json "false false"
 }
 
 # A kernel without ip_tables: the update block doesn't call the firewall
@@ -4098,6 +4109,7 @@ t driver_offer test_driver_offer
 t driver_offer_states test_driver_offer_states
 t driver_offer_newer test_driver_offer_newer
 t new_kernels_2_11_62 test_new_kernels_2_11_62
+t new_kernel_2_11_64 test_new_kernel_2_11_64
 t updates_no_filter_table test_updates_no_filter_table
 t test_driver_works test_test_driver_works
 t test_driver_router test_test_driver_router

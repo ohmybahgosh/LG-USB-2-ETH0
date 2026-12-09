@@ -2,6 +2,12 @@
 
 All notable changes to LG-USB-2-ETH0.  Versions follow [semantic versioning](https://semver.org/).
 
+## [2.11.64] - 2026-12-09
+
+### Added
+
+- **A driver to test for the lg1k OLEDs upgraded to webOS 26.**  2022 to 2025 LG OLEDs (the lg1k chip, like the C4) that took the webOS 26 update run kernel `6.12.44-352`, whose built-in `r8152` is an old v1.12.13 that only reaches the RTL8156.  Realtek's `r8152_oot` is now [waiting for a tester](#more-drivers-on-the-way) there, built for that kernel, and it knows the Realtek 5G (RTL8157) and 10G (RTL8159, `0bda:815a`) adapters the built-in driver falls back to `cdc_ncm` for.
+
 ## [2.11.63] - 2026-12-07
 
 ### Fixed

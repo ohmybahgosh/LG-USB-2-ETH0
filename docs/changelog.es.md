@@ -2,6 +2,12 @@
 
 Los cambios de LG-USB-2-ETH0 en español, para la pantalla Novedades de la aplicación después de una actualización.  La lista completa en inglés: [CHANGELOG.md](../CHANGELOG.md).  Los títulos de sección (`### Added`, `### Fixed`, `### Changed`) quedan en inglés: la aplicación los traduce sola.
 
+## [2.11.64] - 2026-12-09
+
+### Added
+
+- **Un controlador por probar para los OLED lg1k actualizados a webOS 26.**  Los OLED de LG de 2022 a 2025 (el chip lg1k, como el C4) que tomaron la actualización a webOS 26 usan el kernel `6.12.44-352`, cuyo `r8152` integrado es una versión antigua v1.12.13 que solo llega hasta el RTL8156.  El `r8152_oot` de Realtek ahora [espera a quien lo pruebe](#more-drivers-on-the-way) ahí, compilado para ese kernel, y conoce los adaptadores Realtek de 5G (RTL8157) y 10G (RTL8159, `0bda:815a`) para los que el controlador integrado recurre a `cdc_ncm`.
+
 ## [2.11.63] - 2026-12-07
 
 ### Fixed
