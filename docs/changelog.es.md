@@ -2,6 +2,12 @@
 
 Los cambios de LG-USB-2-ETH0 en español, para la pantalla Novedades de la aplicación después de una actualización.  La lista completa en inglés: [CHANGELOG.md](../CHANGELOG.md).  Los títulos de sección (`### Added`, `### Fixed`, `### Changed`) quedan en inglés: la aplicación los traduce sola.
 
+## [2.11.68] - 2026-12-10
+
+### Added
+
+- **Un controlador más confirmado funcionando, ahora lo ofrece Faster driver.**  El `r8152_oot` para el kernel `4.4.84-612.40.jimna.1` hizo funcionar un adaptador Realtek RTL8153 (`0bda:8153`) en un NANO81 de 2020 (49NANO816NA, webOS 5), en línea a 1000 Mbit/s, así que **Faster driver** y `get-driver` ahora lo ofrecen para el chip K6Lp de ese kernel (El-Che-Mos, #74).
+
 ## [2.11.67] - 2026-12-10
 
 ### Added

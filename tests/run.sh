@@ -3576,7 +3576,7 @@ test_test_driver_k6lp() {
     FAKE_SOC=k6hp FAKE_KERNEL=4.4.84-612.21.6.jardine.2 run test-driver -y
     check "K6Hp: its own builds" has "ASIX AX88179, or Realtek RTL8152, RTL8153 or RTL8156"
     check "K6Hp: its own builds: and the new chips" has "or Davicom DM9601, or Microchip LAN7800 or LAN7850."
-    FAKE_SOC=k6lp FAKE_KERNEL=4.4.84-612.40.jimna.1 run test-driver -y
+    FAKE_SOC=k6lp FAKE_KERNEL=4.4.84-612.21.6.jardine.2 run test-driver -y
     check "no adapter: names both" has "ASIX AX88179, or Realtek RTL8152, RTL8153 or RTL8156"
     check "no adapter: names both: and the new chips" has "or Davicom DM9601, or Microchip LAN7800 or LAN7850."
     add_unclaimed 1-1 0b95 1790
@@ -3593,8 +3593,8 @@ test_test_driver_k6lp() {
     remove_usb 1-1
     add_unclaimed 1-1 0bda 8156
     : > "$STATE/curl.log"
-    FAKE_SOC=k6lp FAKE_KERNEL=4.4.84-612.40.jimna.1 run test-driver -y
-    check "RTL8156: Realtek's newer driver" grep -q "6cb07d9.*/experimental/4.4.84-612.40.jimna.1-k6lp/r8152_oot.ko" "$STATE/curl.log"
+    FAKE_SOC=k6lp FAKE_KERNEL=4.4.84-612.21.6.jardine.2 run test-driver -y
+    check "RTL8156: Realtek's newer driver" grep -q "6cb07d9.*/experimental/4.4.84-612.21.6.jardine.2-k6lp/r8152_oot.ko" "$STATE/curl.log"
     # The UN7300's kernel: its r8152 for an RTL8153 was reported working
     # (issue #6), so it's offered as a known driver, not a test
     remove_usb 1-1

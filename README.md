@@ -359,6 +359,7 @@ Adapters confirmed on a real TV.  Plain links: no affiliate codes, no sponsorshi
 | TP-Link UE306 ([Reddit](https://www.reddit.com/r/webos/s/mNSsjbQGqN)) | ASIX AX88179 | 2024 C4 (OLED65C46LA), USB 2.0 port | Works out of the box on the TV's own `ax88179_178a` driver.  About 300 Mbit/s, and webOS now shows "wired network connected" |
 | RTL8153 adapter ([#7](https://github.com/ohmybahgosh/LG-USB-2-ETH0/issues/7)) | Realtek RTL8153 (`0bda:8153`) | 2024 G4 (OLED65G46LA), webOS 24, USB 2.0 port | Works on the TV's own `r8152` once Realtek mode moves it off `cdc_ncm`.  293 Mbit/s down, 285 up, 3 ms, and webOS shows the wired connection |
 | Cable Matters USB Ethernet ([#6](https://github.com/ohmybahgosh/LG-USB-2-ETH0/issues/6)) | Realtek RTL8153 (`0bda:8153`) | 2020 UN7300 (55UN7300AUD), webOS 5, USB 2.0 port | Works with the K6Lp `r8152` build from `get-driver`, since that kernel has no Realtek driver.  184 Mbit/s down, 229 up, and webOS shows "Wired Connection (Ethernet), connected to Internet" |
+| RTL8153 adapter ([#74](https://github.com/ohmybahgosh/LG-USB-2-ETH0/issues/74)) | Realtek RTL8153 (`0bda:8153`) | 2020 NANO81 (49NANO816NA), webOS 5, USB 2.0 port | Works with `r8152_oot` from **Faster driver**, built here for that TV's `4.4.84-612.40.jimna.1` kernel.  Online at 1000 Mbit/s |
 | ASIX AX88179 adapter ([#2](https://github.com/ohmybahgosh/LG-USB-2-ETH0/issues/2)) | ASIX AX88179/178A (`0b95:1790`) | 2024 G4 (OLED65G48LW), webOS 25, USB 2.0 port | Works out of the box on the TV's own `ax88179_178a` driver.  292 Mbit/s down, 51 up |
 | RTL8153 adapter ([#17](https://github.com/ohmybahgosh/LG-USB-2-ETH0/issues/17)) | Realtek RTL8153 (`0bda:8153`) | 2017 C7 (OLED65C7T), webOS 3.5, USB 3.0 port | Works with `r8152_oot` from **Faster driver**, made `eth0` at 1000 Mbit/s, and stays that way after a restart.  500 Mbit/s |
 | UGREEN gigabit adapter ([#18](https://github.com/ohmybahgosh/LG-USB-2-ETH0/issues/18)) | ASIX AX88179B (`0b95:1790`) | 2017 C7 (OLED65C7T), webOS 3.5 | Works with `ax88179_178a` from **Faster driver**, which loads its own `usbnet.ko` first, made `eth0` |
@@ -479,7 +480,7 @@ Have a module for a different kernel?  `install --module /full/path/driver.ko` w
 
 ### More drivers on the way
 
-**355 more drivers are built and waiting for testers.**  They're built from LG's own kernel source (or the matching mainline Linux release, for the few models whose webOS 26 source LG hasn't published yet) with each TV's own config, the same way DonZoomik built his, and checked: the exact kernel version, and every symbol they use is in the TV's kernel.  None has run on a TV yet.  Once someone with that TV reports one working, it moves to **Faster driver** for everyone with that kernel.
+**354 more drivers are built and waiting for testers.**  They're built from LG's own kernel source (or the matching mainline Linux release, for the few models whose webOS 26 source LG hasn't published yet) with each TV's own config, the same way DonZoomik built his, and checked: the exact kernel version, and every symbol they use is in the TV's kernel.  None has run on a TV yet.  Once someone with that TV reports one working, it moves to **Faster driver** for everyone with that kernel.
 
 | Kernel (`uname -r`) | TVs | Drivers |
 |---|---|---|
@@ -500,7 +501,7 @@ Every kernel in the list also has `dm9601` (Davicom DM9601) and `lan78xx` (Micro
 On Realtek-chip TVs, one kernel name runs on several chips with different configs, so there's a build per chip, and `test-driver` picks yours.  How they're built: [docs/driver-build.md](docs/driver-build.md).
 
 <details>
-<summary><b>All 355 drivers: 54 kernels, 21 Realtek chips and LG's own chips, from webOS 3.5 to webOS 26</b></summary>
+<summary><b>All 354 drivers: 54 kernels, 21 Realtek chips and LG's own chips, from webOS 3.5 to webOS 26</b></summary>
 
 <br>
 
@@ -542,7 +543,7 @@ Each chip links to its folder in [lg-webos-usb-drivers](https://github.com/ohmyb
 | Kernel (`uname -r`) | Chips | Realtek | ASIX | Others |
 |---|---|:-:|:-:|---|
 | `4.4.84-612.jcl4tv.40` | [K6Lp](https://github.com/ohmybahgosh/lg-webos-usb-drivers/tree/main/experimental/4.4.84-612.jcl4tv.40-k6lp) | yes |  |  |
-| `4.4.84-612.40.jimna.1` | [K6Hp](https://github.com/ohmybahgosh/lg-webos-usb-drivers/tree/main/experimental/4.4.84-612.40.jimna.1-k6hp) |  | yes |  |
+| `4.4.84-612.40.jimna.1` | [K6Hp](https://github.com/ohmybahgosh/lg-webos-usb-drivers/tree/main/experimental/4.4.84-612.40.jimna.1-k6hp), [K6Lp](https://github.com/ohmybahgosh/lg-webos-usb-drivers/tree/main/experimental/4.4.84-612.40.jimna.1-k6lp) | yes | yes |  |
 
 **Reported working, now offered by get-driver: webOS 4.0**
 

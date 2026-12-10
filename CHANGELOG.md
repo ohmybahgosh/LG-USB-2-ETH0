@@ -2,6 +2,12 @@
 
 All notable changes to LG-USB-2-ETH0.  Versions follow [semantic versioning](https://semver.org/).
 
+## [2.11.68] - 2026-12-10
+
+### Added
+
+- **One more driver confirmed working, now offered by Faster driver.**  The `r8152_oot` for kernel `4.4.84-612.40.jimna.1` ran a Realtek RTL8153 adapter (`0bda:8153`) on a 2020 NANO81 (49NANO816NA, webOS 5), online at 1000 Mbit/s, so **Faster driver** and `get-driver` now offer it on that kernel's K6Lp chip (El-Che-Mos, issue #74).
+
 ## [2.11.67] - 2026-12-10
 
 ### Added
