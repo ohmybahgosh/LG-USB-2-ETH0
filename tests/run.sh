@@ -3713,10 +3713,12 @@ test_driver_offer_newer() {
 test_new_kernel_2_11_64() {
     add_builtin
     add_unclaimed 1-1 0bda 815a
+    # r8152_oot for 6.12.44-352 (o22n2) is a tested driver now (#72, RTL8159 on
+    # a C4): get-driver offers it for an unclaimed Realtek adapter
     FAKE_SOC=o22n2 FAKE_KERNEL=6.12.44-352 run status --json
-    check "webOS 26 o22n2, RTL8159: a driver to test" dt_json "true true"
+    check "webOS 26 o22n2, RTL8159: tested driver available" offer_is available
     FAKE_SOC=o26 FAKE_KERNEL=6.12.44-352 run status --json
-    check "a chip with no build for that kernel: nothing" dt_json "false false"
+    check "a chip with no build for that kernel: none" offer_is none
 }
 
 # A kernel without ip_tables: the update block doesn't call the firewall

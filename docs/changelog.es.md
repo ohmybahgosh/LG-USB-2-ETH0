@@ -2,6 +2,13 @@
 
 Los cambios de LG-USB-2-ETH0 en español, para la pantalla Novedades de la aplicación después de una actualización.  La lista completa en inglés: [CHANGELOG.md](../CHANGELOG.md).  Los títulos de sección (`### Added`, `### Fixed`, `### Changed`) quedan en inglés: la aplicación los traduce sola.
 
+## [2.11.67] - 2026-12-10
+
+### Added
+
+- **Un controlador de webOS 26 confirmado funcionando, ahora lo ofrece Faster driver.**  El `r8152_oot` para el kernel `6.12.44-352` hizo funcionar un Realtek RTL8159 (10G, `0bda:815a`) en un C4 de 2024 (OLED65C41LA, webOS 26, chip o22n2): subió como `eth0` a 1000 Mbit/s y en línea, así que **Faster driver** y `get-driver` ahora lo ofrecen (DonZoomik, #72).  Es el primer controlador compilado aquí confirmado en un OLED lg1k con webOS 26, y cubre los adaptadores Realtek de 5G (RTL8157) y 10G (RTL8159) que el viejo `r8152` integrado no conoce.
+- **Un televisor más funcionando sin más.**  Un G1 de 2021 (OLED65G1PTZ, webOS 6) hace funcionar un adaptador ASIX AX88179 (`0b95:1790`) con el controlador `ax88179_178a` propio del TV, hecho `eth0` (#71).
+
 ## [2.11.66] - 2026-12-10
 
 ### Fixed

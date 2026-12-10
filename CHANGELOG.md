@@ -2,6 +2,13 @@
 
 All notable changes to LG-USB-2-ETH0.  Versions follow [semantic versioning](https://semver.org/).
 
+## [2.11.67] - 2026-12-10
+
+### Added
+
+- **A webOS 26 driver confirmed working, now offered by Faster driver.**  The `r8152_oot` for kernel `6.12.44-352` ran a Realtek RTL8159 (10G, `0bda:815a`) on a 2024 C4 (OLED65C41LA, webOS 26, o22n2 chip): it came up as `eth0` at 1000 Mbit/s and online, so **Faster driver** and `get-driver` now offer it (DonZoomik, issue #72).  This is the first built-here driver confirmed on a webOS 26 lg1k OLED, and it covers the Realtek 5G (RTL8157) and 10G (RTL8159) adapters the TV's old built-in `r8152` doesn't know.
+- **One more TV confirmed working out of the box.**  A 2021 G1 (OLED65G1PTZ, webOS 6) runs an ASIX AX88179 adapter (`0b95:1790`) on the TV's own `ax88179_178a` driver, made `eth0` (issue #71).
+
 ## [2.11.66] - 2026-12-10
 
 ### Fixed

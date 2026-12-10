@@ -12,7 +12,7 @@
 # Usage: sh LG-USB-2-ETH0.sh [command] [options]
 #        Run with no arguments for the menu, or with --help for everything.
 
-VERSION="2.11.66"
+VERSION="2.11.67"
 
 # === Color Codes ===
 # Off when the output isn't a terminal (logs, pasted reports) or NO_COLOR is set
@@ -2959,7 +2959,8 @@ TESTED_DRIVERS="4.4.84-612.jcl4tv.40 k6lp r8152.ko 90bb0e88c56b405e730af673c9309
 4.4.84-612.40.jimna.1 k6hp ax88179_178a.ko 418019e754885532917ace18a17f7dd9e8cc014e847b19f0e4df0c75b8f2652e
 5.4.268-223.29.okapi.5 k8lpn2 ax88179_178a.ko b4d24657eeed098a9a0fc64ea3b3826a29763cc1079fc2aef0886c176e74bde3
 4.4.84-150.glacier.2 - r8152_oot.ko e50889d81f41dfc4c8a3c36c4d22a27068d1c859aa560ea354ccf50fe6110997
-4.4.84-899.kcl4tv.22 - r8152_oot.ko 8f501b4f463d8dce2a6e99fc8d825062361e9924fde41ca544d4621b76fb2f56"
+4.4.84-899.kcl4tv.22 - r8152_oot.ko 8f501b4f463d8dce2a6e99fc8d825062361e9924fde41ca544d4621b76fb2f56
+6.12.44-352 o22n2 r8152_oot.ko ba1508b2cbd278220d5dcbe56bfd2bcfb1abfd645579c0c6be4e919d25998460"
 
 EXPERIMENTAL_DRIVERS="5.4.96-307 - r8152_oot.ko 8cbc4e1472de11d3720c36180e717a6dd95ca5d7875fb813febde6af44d927da
 4.4.84-612.40.jimna.1 k6lp r8152.ko 388d01ae3d8d58ca7eb82e161bd5675e9d9f2be490a02c2f5c86c42be94edd8e
@@ -3329,8 +3330,7 @@ EXPERIMENTAL_DRIVERS="5.4.96-307 - r8152_oot.ko 8cbc4e1472de11d3720c36180e717a6d
 6.12.44-67.18.qilian.5 k8lpn2 ax88179_178a.ko 1f1ff0e765b04051d8804faa708f68bc83cf1efcde446c33fa5052870050a1d6
 6.12.44-67.18.qilian.5 k8lpn2 dm9601.ko 3d5ddd7d28abae78cb407d4f6c6d0e78c1dd37c89506c4975f489c5fdf31d2cd
 6.12.44-67.18.qilian.5 k8lpn2 aqc111.ko f1374366ef075f52d925a104d3a701afed04d94c7519493d0ca2b83f4f620274
-6.12.44-67.18.qilian.5 k8lpn2 lan78xx.ko 4ee178b8dddeccaa565251b67f44a449d308f964f8df221f72d0e5689d302995
-6.12.44-352 o22n2 r8152_oot.ko ba1508b2cbd278220d5dcbe56bfd2bcfb1abfd645579c0c6be4e919d25998460"
+6.12.44-67.18.qilian.5 k8lpn2 lan78xx.ko 4ee178b8dddeccaa565251b67f44a449d308f964f8df221f72d0e5689d302995"
 
 # SHA-256s of drivers replaced by a rebuild of the same driver for the same
 # kernel: the ASIX builds from LG's 4.4 and 5.4.96 sources from before
