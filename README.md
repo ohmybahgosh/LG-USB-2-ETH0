@@ -1088,6 +1088,7 @@ Everyone who has helped build LG-USB-2-ETH0 with code, driver tests, compatibili
   <a href="https://github.com/tirth0jain" title="tirth0jain: 2 driver tests, 1 compatibility report"><img src="https://avatars.githubusercontent.com/u/163157087?v=4&amp;s=96" width="48" height="48" alt="tirth0jain"></a>
   <a href="https://github.com/DonZoomik" title="DonZoomik: 2 driver tests"><img src="https://avatars.githubusercontent.com/u/41168856?v=4&amp;s=96" width="48" height="48" alt="DonZoomik"></a>
   <a href="https://github.com/alvarofer0020priv" title="alvarofer0020priv: 1 driver test"><img src="https://avatars.githubusercontent.com/u/341658191?v=4&amp;s=96" width="48" height="48" alt="alvarofer0020priv"></a>
+  <a href="https://github.com/El-Che-Mos" title="El-Che-Mos: 1 driver test"><img src="https://avatars.githubusercontent.com/u/175694252?v=4&amp;s=96" width="48" height="48" alt="El-Che-Mos"></a>
   <a href="https://github.com/ivyquartz" title="ivyquartz: 1 driver test"><img src="https://avatars.githubusercontent.com/u/26045099?v=4&amp;s=96" width="48" height="48" alt="ivyquartz"></a>
   <a href="https://github.com/krisztian123" title="krisztian123: 1 driver test"><img src="https://avatars.githubusercontent.com/u/15175673?v=4&amp;s=96" width="48" height="48" alt="krisztian123"></a>
   <a href="https://github.com/lasharor" title="lasharor: 1 driver test"><img src="https://avatars.githubusercontent.com/u/2119747?v=4&amp;s=96" width="48" height="48" alt="lasharor"></a>
@@ -1117,6 +1118,7 @@ Everyone who has helped build LG-USB-2-ETH0 with code, driver tests, compatibili
 - **[tirth0jain](https://github.com/tirth0jain)**: 2 driver tests, 1 compatibility report
 - **[DonZoomik](https://github.com/DonZoomik)**: 2 driver tests
 - **[alvarofer0020priv](https://github.com/alvarofer0020priv)**: 1 driver test
+- **[El-Che-Mos](https://github.com/El-Che-Mos)**: 1 driver test
 - **[ivyquartz](https://github.com/ivyquartz)**: 1 driver test
 - **[krisztian123](https://github.com/krisztian123)**: 1 driver test
 - **[lasharor](https://github.com/lasharor)**: 1 driver test
