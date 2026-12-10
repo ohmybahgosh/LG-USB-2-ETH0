@@ -12,7 +12,7 @@
 # Usage: sh LG-USB-2-ETH0.sh [command] [options]
 #        Run with no arguments for the menu, or with --help for everything.
 
-VERSION="2.11.65"
+VERSION="2.11.66"
 
 # === Color Codes ===
 # Off when the output isn't a terminal (logs, pasted reports) or NO_COLOR is set
@@ -62,7 +62,7 @@ DRIVER_DIR="${LGU2E_ROOT}/home/root/lg-usb-2-eth0/drivers"
 # fixed commit.  test-driver only ever loads one until the next restart.
 # How the test went is kept across a restart, so a test that froze the TV
 # is still reported.
-EXPERIMENTAL_URL="https://raw.githubusercontent.com/ohmybahgosh/lg-webos-usb-drivers/7b010962e111732a8ed348b71529941158823ebc/experimental"
+EXPERIMENTAL_URL="https://raw.githubusercontent.com/ohmybahgosh/lg-webos-usb-drivers/6cb07d913c82589871b90dee6fdb390dde9a0780/experimental"
 DRVTEST_FILE="${LGU2E_ROOT}/var/lib/webosbrew/lg-usb-2-eth0.drvtest"
 DRVTEST_FORM="https://github.com/ohmybahgosh/LG-USB-2-ETH0/issues/new?template=driver-test.yml"
 # DonZoomik's own boot hook for r8152_oot, which does the same job as --module
@@ -3330,7 +3330,7 @@ EXPERIMENTAL_DRIVERS="5.4.96-307 - r8152_oot.ko 8cbc4e1472de11d3720c36180e717a6d
 6.12.44-67.18.qilian.5 k8lpn2 dm9601.ko 3d5ddd7d28abae78cb407d4f6c6d0e78c1dd37c89506c4975f489c5fdf31d2cd
 6.12.44-67.18.qilian.5 k8lpn2 aqc111.ko f1374366ef075f52d925a104d3a701afed04d94c7519493d0ca2b83f4f620274
 6.12.44-67.18.qilian.5 k8lpn2 lan78xx.ko 4ee178b8dddeccaa565251b67f44a449d308f964f8df221f72d0e5689d302995
-6.12.44-352 o22n2 r8152_oot.ko 758b51f080cb987eaf05ab2f5ecb6b9b07ad0db21066edb5870618f3a944aed1"
+6.12.44-352 o22n2 r8152_oot.ko ba1508b2cbd278220d5dcbe56bfd2bcfb1abfd645579c0c6be4e919d25998460"
 
 # SHA-256s of drivers replaced by a rebuild of the same driver for the same
 # kernel: the ASIX builds from LG's 4.4 and 5.4.96 sources from before

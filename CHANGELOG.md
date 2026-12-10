@@ -2,6 +2,12 @@
 
 All notable changes to LG-USB-2-ETH0.  Versions follow [semantic versioning](https://semver.org/).
 
+## [2.11.66] - 2026-12-10
+
+### Fixed
+
+- **The webOS 26 driver for the lg1k OLEDs loads now (for real this time).**  The dmesg from the C4 showed the actual reason it was refused: that kernel keeps LG's own `r8152` built in, and it exports the Realtek symbols, so the out-of-tree build exporting them too was rejected with "exports duplicate symbol rtl8152_get_version (owned by kernel)".  The build now drops the `EXPORT_SYMBOL` lines from the out-of-tree driver, so it exports nothing and loads alongside the built-in one.  (The 843419 large-model change from 2.11.65 is kept; it was a separate, real difference, just not what was blocking the load.)
+
 ## [2.11.65] - 2026-12-10
 
 ### Fixed

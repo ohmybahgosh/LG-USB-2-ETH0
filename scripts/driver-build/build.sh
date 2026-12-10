@@ -150,6 +150,12 @@ fi
 case "${OOT:-0}:$BASE" in
     1:4.*) patch -s -d "$M" -p1 < "$HERE/r8152-4.4.patch" ;;
 esac
+# The oot module is a self-contained driver and exports nothing other modules
+# use.  Where LG keeps the kernel's own r8152 built in (webOS 26 lg1k OLEDs),
+# it already exports these symbols, so an EXPORT_SYMBOL here is rejected at
+# load ("exports duplicate symbol rtl8152_get_version (owned by kernel)",
+# issue #70).  Drop the exports so the module loads alongside the built-in one.
+[ "${OOT:-0}" = 1 ] && sed -i '/^EXPORT_SYMBOL/d' "$M/r8152.c"
 # LG's 4.4 and 5.4.96 sources have the ax88179_178a RX code from before
 # Linux's 2022 fix, which counts RX errors and drops that aren't real:
 # ax88179-rx-fixup.py swaps in the fixed function

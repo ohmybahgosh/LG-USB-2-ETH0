@@ -2,6 +2,12 @@
 
 Los cambios de LG-USB-2-ETH0 en español, para la pantalla Novedades de la aplicación después de una actualización.  La lista completa en inglés: [CHANGELOG.md](../CHANGELOG.md).  Los títulos de sección (`### Added`, `### Fixed`, `### Changed`) quedan en inglés: la aplicación los traduce sola.
 
+## [2.11.66] - 2026-12-10
+
+### Fixed
+
+- **El controlador de webOS 26 para los OLED lg1k ahora carga (esta vez de verdad).**  El dmesg del C4 mostró la razón real del rechazo: ese kernel mantiene el `r8152` propio de LG integrado, y exporta los símbolos de Realtek, así que la compilación externa que también los exportaba era rechazada con "exports duplicate symbol rtl8152_get_version (owned by kernel)".  Ahora la compilación quita las líneas `EXPORT_SYMBOL` del controlador externo, así que no exporta nada y carga junto al integrado.
+
 ## [2.11.65] - 2026-12-10
 
 ### Fixed
