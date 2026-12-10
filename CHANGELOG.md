@@ -2,6 +2,12 @@
 
 All notable changes to LG-USB-2-ETH0.  Versions follow [semantic versioning](https://semver.org/).
 
+## [2.11.65] - 2026-12-10
+
+### Fixed
+
+- **The webOS 26 driver for the lg1k OLEDs now loads.**  The first build (2.11.64) was rejected by the TV with "Invalid module format" (DonZoomik, a C4 on firmware 43.21.96).  Their kernel works around ARM64 erratum 843419 the older way (no module PLTs), while a mainline build uses PLTs, so the TV's loader couldn't resolve it.  Rebuilt `r8152_oot` for kernel `6.12.44-352` the way that kernel expects, with the large code model and no module PLTs, so it carries no relocations the loader rejects.
+
 ## [2.11.64] - 2026-12-09
 
 ### Added

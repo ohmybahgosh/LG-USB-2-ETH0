@@ -2,6 +2,12 @@
 
 Los cambios de LG-USB-2-ETH0 en español, para la pantalla Novedades de la aplicación después de una actualización.  La lista completa en inglés: [CHANGELOG.md](../CHANGELOG.md).  Los títulos de sección (`### Added`, `### Fixed`, `### Changed`) quedan en inglés: la aplicación los traduce sola.
 
+## [2.11.65] - 2026-12-10
+
+### Fixed
+
+- **El controlador de webOS 26 para los OLED lg1k ahora carga.**  La primera compilación (2.11.64) fue rechazada por el TV con "Invalid module format" (DonZoomik, un C4 con firmware 43.21.96).  Su kernel evita la errata ARM64 843419 a la manera antigua (sin module PLT), mientras que una compilación de mainline usa PLT, así que el cargador del TV no podía resolverlo.  Se recompiló `r8152_oot` para el kernel `6.12.44-352` como ese kernel lo espera, con el modelo de código grande y sin module PLT, así que no lleva reubicaciones que el cargador rechace.
+
 ## [2.11.64] - 2026-12-09
 
 ### Added
