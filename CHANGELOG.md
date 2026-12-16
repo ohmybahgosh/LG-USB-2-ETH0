@@ -2,6 +2,12 @@
 
 All notable changes to LG-USB-2-ETH0.  Versions follow [semantic versioning](https://semver.org/).
 
+## [2.11.69] - 2026-12-16
+
+### Added
+
+- **A driver for the 2026 B4/B5 kernel, confirmed working.**  The `r8152_oot` for kernel `6.12.44-67.18.qilian.6` (the K24N chip on 2024 B4 and 2025 B5 OLEDs upgraded to webOS 26) ran a Realtek RTL8153 adapter (`0bda:8153`) on a 2025 B5 (OLED48B56LA): it came up as `eth0` at 1000 Mbit/s and online, so **Faster driver** and `get-driver` now offer it (wouterdedroog, issue #77).  This kernel has no built-in Realtek driver at all, so the adapter wasn't detected before; it was built here against mainline 6.12.44 with the TV's own config, since LG hasn't published the source.  It's the first custom driver confirmed on a qilian.6 kernel.
+
 ## [2.11.68] - 2026-12-10
 
 ### Added

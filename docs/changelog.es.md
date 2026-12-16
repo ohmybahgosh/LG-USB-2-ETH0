@@ -2,6 +2,12 @@
 
 Los cambios de LG-USB-2-ETH0 en español, para la pantalla Novedades de la aplicación después de una actualización.  La lista completa en inglés: [CHANGELOG.md](../CHANGELOG.md).  Los títulos de sección (`### Added`, `### Fixed`, `### Changed`) quedan en inglés: la aplicación los traduce sola.
 
+## [2.11.69] - 2026-12-16
+
+### Added
+
+- **Un controlador para el kernel de los B4/B5 de 2026, confirmado funcionando.**  El `r8152_oot` para el kernel `6.12.44-67.18.qilian.6` (el chip K24N de los OLED B4 de 2024 y B5 de 2025 actualizados a webOS 26) hizo funcionar un adaptador Realtek RTL8153 (`0bda:8153`) en un B5 de 2025 (OLED48B56LA): subió como `eth0` a 1000 Mbit/s y en línea, así que **Faster driver** y `get-driver` ahora lo ofrecen (wouterdedroog, #77).  Este kernel no tiene ningún controlador Realtek integrado, por lo que antes el adaptador no se detectaba; se compiló aquí sobre mainline 6.12.44 con la propia configuración del TV, ya que LG no ha publicado el código fuente.  Es el primer controlador propio confirmado en un kernel qilian.6.
+
 ## [2.11.68] - 2026-12-10
 
 ### Added
