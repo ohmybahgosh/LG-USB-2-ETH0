@@ -1112,6 +1112,7 @@ Everyone who has helped build LG-USB-2-ETH0 with code, driver tests, compatibili
   <a href="https://github.com/tapmal5-commits" title="tapmal5-commits: 1 compatibility report"><img src="https://avatars.githubusercontent.com/u/252130522?v=4&amp;s=96" width="48" height="48" alt="tapmal5-commits"></a>
   <a href="https://github.com/tkoucinauci" title="tkoucinauci: 1 compatibility report"><img src="https://avatars.githubusercontent.com/u/37084837?v=4&amp;s=96" width="48" height="48" alt="tkoucinauci"></a>
   <a href="https://github.com/tosomax" title="tosomax: 1 compatibility report"><img src="https://avatars.githubusercontent.com/u/155764036?v=4&amp;s=96" width="48" height="48" alt="tosomax"></a>
+  <a href="https://github.com/wouterdedroog" title="wouterdedroog: 1 compatibility report"><img src="https://avatars.githubusercontent.com/u/24954095?v=4&amp;s=96" width="48" height="48" alt="wouterdedroog"></a>
   <a href="https://github.com/zheskov-art" title="zheskov-art: 1 compatibility report"><img src="https://avatars.githubusercontent.com/u/247677814?v=4&amp;s=96" width="48" height="48" alt="zheskov-art"></a>
 </p>
 
@@ -1142,6 +1143,7 @@ Everyone who has helped build LG-USB-2-ETH0 with code, driver tests, compatibili
 - **[tapmal5-commits](https://github.com/tapmal5-commits)**: 1 compatibility report
 - **[tkoucinauci](https://github.com/tkoucinauci)**: 1 compatibility report
 - **[tosomax](https://github.com/tosomax)**: 1 compatibility report
+- **[wouterdedroog](https://github.com/wouterdedroog)**: 1 compatibility report
 - **[zheskov-art](https://github.com/zheskov-art)**: 1 compatibility report
 <!-- thanks:end -->
 
