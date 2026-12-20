@@ -133,6 +133,7 @@
         if (h.wifiFallback) { o.push('--wifi-fallback'); }
         if (h.wifiWake) { o.push('--wifi-wake'); }
         if (h.eeeOff) { o.push('--eee-off'); }
+        if (h.hideWiredToast) { o.push('--hide-wired-toast'); }
         if (h.blockUpdates) { o.push('--block-updates'); }
         if (h.blockRemoteSupport) { o.push('--block-remote-support'); }
         if (h.blockUpdates && h.blockPhone === false) { o.push('--no-block-phone-updates'); }
@@ -344,6 +345,7 @@
         // Wi-Fi wake keeps Wi-Fi connected, so the TV already falls back to it
         $('wifi-hint').textContent = bootOn && h.wifiWake ? T('Wi-Fi wake keeps Wi-Fi connected already') : T('turns Wi-Fi on if the cable stops working, and off when it\'s back');
         $('tog-wake').className = 'tog' + (bootOn && h.wifiWake ? ' on' : '');
+        $('tog-hidetoast').className = 'tog' + (bootOn && h.hideWiredToast ? ' on' : '');
         $('tog-updates').className = 'tog' + (bootOn && h.blockUpdates ? ' on' : '');
         // Turn off IPv6: only where it helps, once the speed test found IPv6
         // broken, or when it's on (so it can be turned off again)
@@ -1258,6 +1260,16 @@
             } else {
                 confirmThen(T('Turn off Energy Efficient Ethernet?'), T('Energy Efficient Ethernet lets the adapter and the router save a little power between packets.  On some adapters and routers it makes the link drop for a few seconds now and then.  This turns it off whenever the adapter\'s link comes up.  It uses ethtool, and not every driver allows it.'),
                     function () { act(T('EEE off'), installArgs('--eee-off')); });
+            }
+        },
+        hidetoast: function () {
+            if (!state) { return; }
+            if (state.hook.state === 'enabled' && state.hook.hideWiredToast) {
+                confirmThen(T('Show the "Wired Connection" toast again?'), T('webOS\'s own "Wired Connection" pop-up shows again when the adapter becomes eth0, on every quick-start boot.'),
+                    function () { act(T('Wired-connection toast shown'), installArgs('--no-hide-wired-toast')); });
+            } else {
+                confirmThen(T('Hide the "Wired Connection" toast?'), T('When the adapter becomes eth0, webOS\'s Settings app pops its own "Wired Connection" toast, on every quick-start boot (and on reconnects).  This closes that toast as soon as it shows.  It only touches that one pop-up, not this app\'s own messages, and it starts at the next boot.'),
+                    function () { act(T('Wired-connection toast hidden'), installArgs('--hide-wired-toast')); });
             }
         },
         apply: function () {

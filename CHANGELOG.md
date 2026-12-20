@@ -2,6 +2,12 @@
 
 All notable changes to LG-USB-2-ETH0.  Versions follow [semantic versioning](https://semver.org/).
 
+## [2.12.0] - 2026-12-20
+
+### Added
+
+- **Hide webOS's "Wired Connection" toast.**  When the adapter becomes `eth0`, webOS's own Settings app pops a "Wired Connection" toast, on every quick-start boot (and on each reconnect).  A new switch, **Hide the "Wired Connection" toast** (off by default, `--hide-wired-toast`), closes that pop-up as soon as it shows.  It matches only that toast (the Settings app's `com.palm.app.settings` source) so it never touches this app's own messages, and it runs in the background so it never holds up boot (byertsy, discussion #80).
+
 ## [2.11.69] - 2026-12-16
 
 ### Added

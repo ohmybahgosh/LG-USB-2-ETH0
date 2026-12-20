@@ -12,7 +12,7 @@
 # Usage: sh LG-USB-2-ETH0.sh [command] [options]
 #        Run with no arguments for the menu, or with --help for everything.
 
-VERSION="2.11.69"
+VERSION="2.12.0"
 
 # === Color Codes ===
 # Off when the output isn't a terminal (logs, pasted reports) or NO_COLOR is set
@@ -188,6 +188,10 @@ WIFI_WAKE=0
 BLOCK_UPDATES=0
 IPV6_OFF=0
 EEE_OFF=0
+# Hide webOS's own "Wired Connection" toast that pops when the adapter comes
+# up as eth0 (the Settings app shows it on every quick-start boot).  Off by
+# default; see hide_wired_toast.
+HIDE_WIRED_TOAST=0
 BLOCK_RS=0
 # With --block-updates: also stop phone apps starting an update, and stop a
 # firmware download that starts anyway.  On unless turned off.
@@ -199,7 +203,7 @@ STOP_DL=1
 UI_LANG=en
 # Which options were given on the command line. Anything not given keeps its
 # current setting when 'install' is run again.
-SET_MAC=0 SET_WAIT=0 SET_MODULE=0 SET_WATCH=0 SET_WIFI=0 SET_WAKE=0 SET_BLOCK=0 SET_RTK=0 SET_V6=0 SET_EEE=0 SET_RS=0 SET_PHONE=0 SET_GUARD=0
+SET_MAC=0 SET_WAIT=0 SET_MODULE=0 SET_WATCH=0 SET_WIFI=0 SET_WAKE=0 SET_BLOCK=0 SET_RTK=0 SET_V6=0 SET_EEE=0 SET_HWT=0 SET_RS=0 SET_PHONE=0 SET_GUARD=0
 JSON=0
 PHASE=""
 SERVER_ARG=""
@@ -329,12 +333,16 @@ Options:
   --eee-off          Turn off Energy Efficient Ethernet on the adapter, a
                      common cause of a link that drops for a few seconds.
                      Needs ethtool (opkg install ethtool, with Entware)
+  --hide-wired-toast Hide webOS's own "Wired Connection" toast that pops
+                     when the adapter comes up as eth0, on every quick-start
+                     boot (and on reconnects).  Off by default
   --no-realtek-mode  Don't switch Realtek adapters to their Realtek mode.
                      By default, a Realtek RTL8152 or RTL8153 adapter that
                      the kernel left on the generic driver is switched over
                      to the kernel's own r8152, when it has one
   --no-watch, --no-module, --no-mac, --no-wifi-fallback, --no-wifi-wake,
-  --no-block-updates, --no-ipv6-off, --no-eee-off, --no-block-remote-support
+  --no-block-updates, --no-ipv6-off, --no-eee-off, --no-hide-wired-toast,
+  --no-block-remote-support
                      Turn that setting off again (--realtek-mode,
                      --block-phone-updates and --stop-downloads turn
                      theirs back on)
@@ -2264,6 +2272,8 @@ link_seen() {
         link_event back "${_ldur:--} ${_lsp:--}"
         LINK_LOST="" LINK_LOST_AT=""
         [ "$EEE_OFF" = 1 ] && eee_off
+        # webOS pops its "Wired Connection" toast on every reconnect too
+        [ "$HIDE_WIRED_TOAST" = 1 ] && ( hide_wired_toast ) &
     fi
 }
 
@@ -2307,7 +2317,7 @@ app_removed_cleanup() {
     echo "=== $(date) the app was removed, so everything it set up is undone ==="
     stop_wake
     # Nothing blocks again while this undoes it
-    BLOCK_UPDATES=0 BLOCK_RS=0 STOP_DL=0 WATCH=0 WIFI_FALLBACK=0 IPV6_OFF=0 EEE_OFF=0
+    BLOCK_UPDATES=0 BLOCK_RS=0 STOP_DL=0 WATCH=0 WIFI_FALLBACK=0 IPV6_OFF=0 EEE_OFF=0 HIDE_WIRED_TOAST=0
     if ! undo_changes; then
         echo "=== $(date) not everything could be put back.  Trying again at the next check. ==="
         return 0
@@ -2547,6 +2557,27 @@ toast() {
     return 0
 }
 
+# When the adapter comes up as eth0, webOS's Settings app pops its own "Wired
+# Connection" toast, on every quick-start boot.  With --hide-wired-toast on,
+# close it as soon as it shows.  That toast's sourceId is com.palm.app.settings
+# (our own toasts use org.ohmybahgosh.lgusb2eth0, so this never closes ours),
+# and closeToast {sourceId} removes a shown toast from that source.  We poll
+# for a short window because the toast fires a moment after the link comes up;
+# the caller runs this in the background so it never holds up boot.  Best
+# effort: nothing happens if webOS's notification service isn't there.
+WIRED_TOAST_SRC="com.palm.app.settings"
+hide_wired_toast() {
+    command -v luna-send >/dev/null 2>&1 || return 0
+    _hwt_p="{\"sourceId\":\"$WIRED_TOAST_SRC\"}"
+    _hwt_n=0
+    while [ "$_hwt_n" -lt "${HIDE_TOAST_SECS:-12}" ]; do
+        limited luna-send -n 1 luna://com.webos.notification/closeToast "$_hwt_p" > /dev/null 2>&1
+        sleep 1
+        _hwt_n=$((_hwt_n + 1))
+    done
+    return 0
+}
+
 boot_run() {
     echo "=== $(date) boot hook (wait ${WAIT_SECS}s${PIN_MAC:+, MAC $PIN_MAC}${MODULE:+, module $MODULE}) ==="
     [ "$BLOCK_UPDATES" = 1 ] && updates_block boot
@@ -2574,7 +2605,11 @@ boot_run() {
         take_over
         wait_for_nic
         swap_in
-        [ $? = 1 ] && toast no-swap
+        _swr=$?
+        [ "$_swr" = 1 ] && toast no-swap
+        # eth0 just came up: webOS pops its own "Wired Connection" toast.
+        # Close it in the background if asked, so it never holds up boot.
+        [ "$_swr" != 1 ] && [ "$HIDE_WIRED_TOAST" = 1 ] && ( hide_wired_toast ) &
     else
         echo "No USB Ethernet adapter after ${WAIT_SECS}s. Leaving the built-in port as eth0."
     fi
@@ -3707,6 +3742,7 @@ settings_ok() {
     case "$BLOCK_UPDATES" in 0|1) ;; *) return 1 ;; esac
     case "$IPV6_OFF" in 0|1) ;; *) return 1 ;; esac
     case "$EEE_OFF" in 0|1) ;; *) return 1 ;; esac
+    case "$HIDE_WIRED_TOAST" in 0|1) ;; *) return 1 ;; esac
     case "$BLOCK_RS" in 0|1) ;; *) return 1 ;; esac
     case "$BLOCK_PHONE" in 0|1) ;; *) return 1 ;; esac
     case "$STOP_DL" in 0|1) ;; *) return 1 ;; esac
@@ -3732,6 +3768,7 @@ load_settings() {
     if [ "$SET_BLOCK" = 0 ]; then _v=$(hook_setting BLOCK_UPDATES); [ -n "$_v" ] && BLOCK_UPDATES=$_v; fi
     if [ "$SET_V6" = 0 ]; then _v=$(hook_setting IPV6_OFF); [ -n "$_v" ] && IPV6_OFF=$_v; fi
     if [ "$SET_EEE" = 0 ]; then _v=$(hook_setting EEE_OFF); [ -n "$_v" ] && EEE_OFF=$_v; fi
+    if [ "$SET_HWT" = 0 ]; then _v=$(hook_setting HIDE_WIRED_TOAST); [ -n "$_v" ] && HIDE_WIRED_TOAST=$_v; fi
     if [ "$SET_RS" = 0 ]; then _v=$(hook_setting BLOCK_RS); [ -n "$_v" ] && BLOCK_RS=$_v; fi
     if [ "$SET_PHONE" = 0 ]; then _v=$(hook_setting BLOCK_PHONE); [ -n "$_v" ] && BLOCK_PHONE=$_v; fi
     if [ "$SET_GUARD" = 0 ]; then _v=$(hook_setting STOP_DL); [ -n "$_v" ] && STOP_DL=$_v; fi
@@ -3918,6 +3955,7 @@ write_hook() {
         echo "BLOCK_UPDATES=\"$BLOCK_UPDATES\""
         echo "IPV6_OFF=\"$IPV6_OFF\""
         echo "EEE_OFF=\"$EEE_OFF\""
+        echo "HIDE_WIRED_TOAST=\"$HIDE_WIRED_TOAST\""
         echo "BLOCK_RS=\"$BLOCK_RS\""
         echo "BLOCK_PHONE=\"$BLOCK_PHONE\""
         echo "STOP_DL=\"$STOP_DL\""
@@ -4075,6 +4113,7 @@ install_fix() {
     [ "$BLOCK_RS" = 1 ] && echo "  -  Block LG Remote Support, so LG can't push an update during a support session (starts now; LG support can't connect while it's on)"
     [ "$IPV6_OFF" = 1 ] && echo "  -  Turn IPv6 off and keep it off, so connections don't wait for a broken IPv6 (starts now)"
     [ "$EEE_OFF" = 1 ] && echo "  -  Turn Energy Efficient Ethernet off on the adapter, whenever its link comes up (starts now)"
+    [ "$HIDE_WIRED_TOAST" = 1 ] && echo "  -  Hide webOS's \"Wired Connection\" toast when the adapter comes up as eth0, at every boot (and on reconnects)"
     echo "It writes $CONF and the link $HOOK, and nothing else."
     case "$(hook_state)" in legacy|legacy-disabled)
         warn "This replaces the v1 hook, which renamed eth0 even with no adapter plugged in." ;;
@@ -4306,6 +4345,7 @@ show_status() {
             [ "$(hook_setting BLOCK_UPDATES)" = 1 ] && [ "$(hook_setting STOP_DL)" = 0 ] && _s="$_s, doesn't stop downloads (--no-stop-downloads)"
             [ "$(hook_setting IPV6_OFF)" = 1 ] && _s="$_s, IPv6 off (--ipv6-off)"
             [ "$(hook_setting EEE_OFF)" = 1 ] && _s="$_s, EEE off (--eee-off)"
+            [ "$(hook_setting HIDE_WIRED_TOAST)" = 1 ] && _s="$_s, hides the wired-connection toast (--hide-wired-toast)"
             [ "$(hook_setting BLOCK_RS)" = 1 ] && _s="$_s, blocks LG Remote Support (--block-remote-support)"
             echo "$_s"
             _w=$(watcher_pid) && echo "  Background job running (PID $_w)" ;;
@@ -4708,12 +4748,12 @@ show_json() {
         "$(js "$(phone_state)")" "$(jn "$(upd_stat_get cancelled)")" "$(jn "$(upd_stat_get lastCancel)")" "$(js "$(upd_kept_by)")" "$(upd_leak_json)"
     printf '"remoteSupport":{"missingHosts":%s,"missingIps":%s},' "$(js "$(rs_missing_hosts | sed 's/ $//')")" "$(js "$(rs_missing_ips | sed 's/ $//')")"
     printf '"links":%s,"eee":{"tool":%s,"state":%s},' "$(links_json)" "$(jb "$(eee_tool > /dev/null && echo 1)")" "$(js "$(eee_state)")"
-    printf '"hook":{"state":%s,"link":%s,"wait":%s,"mac":%s,"module":%s,"driver":%s,"watch":%s,"wifiFallback":%s,"wifiFallbackOn":%s,"wifiWake":%s,"wifiWakeHandoff":%s,"blockUpdates":%s,"ipv6Off":%s,"eeeOff":%s,"blockRemoteSupport":%s,"blockPhone":%s,"stopDownloads":%s,"realtekMode":%s,"running":%s,"pid":%s},' \
+    printf '"hook":{"state":%s,"link":%s,"wait":%s,"mac":%s,"module":%s,"driver":%s,"watch":%s,"wifiFallback":%s,"wifiFallbackOn":%s,"wifiWake":%s,"wifiWakeHandoff":%s,"blockUpdates":%s,"ipv6Off":%s,"eeeOff":%s,"hideWiredToast":%s,"blockRemoteSupport":%s,"blockPhone":%s,"stopDownloads":%s,"realtekMode":%s,"running":%s,"pid":%s},' \
         "$(js "$(hook_state)")" "$(js "$(readlink "$HOOK" 2>/dev/null)")" "$(js "$(hook_setting WAIT_SECS)")" \
         "$(js "$(hook_setting PIN_MAC)")" "$(js "$(hook_setting MODULE)")" "$(js "$(hook_setting DRIVER)")" \
         "$(jb "$(hook_setting WATCH)")" "$(jb "$(hook_setting WIFI_FALLBACK)")" "$(jb "$([ -f "$WIFI_MARK" ] && echo 1)")" \
         "$(jb "$(hook_setting WIFI_WAKE)")" "$(jb "$([ -f "$WAKE_MARK" ] && echo 1)")" "$(jb "$(hook_setting BLOCK_UPDATES)")" "$(jb "$(hook_setting IPV6_OFF)")" \
-        "$(jb "$(hook_setting EEE_OFF)")" "$(jb "$(hook_setting BLOCK_RS)")" "$(jb "$([ "$(hook_setting BLOCK_PHONE)" != 0 ] && echo 1)")" "$(jb "$([ "$(hook_setting STOP_DL)" != 0 ] && echo 1)")" \
+        "$(jb "$(hook_setting EEE_OFF)")" "$(jb "$(hook_setting HIDE_WIRED_TOAST)")" "$(jb "$(hook_setting BLOCK_RS)")" "$(jb "$([ "$(hook_setting BLOCK_PHONE)" != 0 ] && echo 1)")" "$(jb "$([ "$(hook_setting STOP_DL)" != 0 ] && echo 1)")" \
         "$(jb "$([ "$(hook_setting REALTEK_MODE)" != 0 ] && echo 1)")" \
         "$(jb "$([ -n "$_jpid" ] && echo 1)")" "$(js "$_jpid")"
     printf '"kernelAtSetup":%s,"sigEnforced":%s,' "$(js "$(hook_setting KERNEL)")" "$(jb "$(sig_enforced && echo 1)")"
@@ -5696,6 +5736,7 @@ show_report() {
         [ "$(hook_setting STOP_DL)" = 0 ] && _h="$_h, no-stop-downloads"
         [ "$(hook_setting IPV6_OFF)" = 1 ] && _h="$_h, ipv6-off"
         [ "$(hook_setting EEE_OFF)" = 1 ] && _h="$_h, eee-off"
+        [ "$(hook_setting HIDE_WIRED_TOAST)" = 1 ] && _h="$_h, hide-wired-toast"
         [ "$(hook_setting BLOCK_RS)" = 1 ] && _h="$_h, block-remote-support"
         [ "$(hook_setting REALTEK_MODE)" = 0 ] && _h="$_h, no-realtek-mode"
         _hk=$(hook_setting KERNEL)
@@ -5865,6 +5906,8 @@ while [ $# -gt 0 ]; do
         --no-ipv6-off) IPV6_OFF=0; SET_V6=1 ;;
         --eee-off) EEE_OFF=1; SET_EEE=1 ;;
         --no-eee-off) EEE_OFF=0; SET_EEE=1 ;;
+        --hide-wired-toast) HIDE_WIRED_TOAST=1; SET_HWT=1 ;;
+        --no-hide-wired-toast) HIDE_WIRED_TOAST=0; SET_HWT=1 ;;
         --block-remote-support) BLOCK_RS=1; SET_RS=1 ;;
         --no-block-remote-support) BLOCK_RS=0; SET_RS=1 ;;
         --block-phone-updates) BLOCK_PHONE=1; SET_PHONE=1 ;;

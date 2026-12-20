@@ -1363,6 +1363,24 @@ test_eee_off() {
     check "off again" grep -q '^EEE_OFF="0"' "$CONF"
 }
 
+# --hide-wired-toast: close webOS's own "Wired Connection" toast when the
+# adapter comes up as eth0.  Here we check the flag is parsed, saved, read
+# back and shown; the toast-closing itself needs a real TV with luna-send.
+test_hide_wired_toast() {
+    add_builtin
+    add_usb eth1 1-1 r8152 1 "00:e0:4c:68:00:01"
+    run install -y --hide-wired-toast
+    check "saved to conf" grep -q '^HIDE_WIRED_TOAST="1"' "$CONF"
+    run status --json
+    check "json says on" json_ok "$OUT" "d['hook']['hideWiredToast'] is True"
+    run status
+    check "status names it" has "hides the wired-connection toast (--hide-wired-toast)"
+    run install -y --no-hide-wired-toast
+    check "off again" grep -q '^HIDE_WIRED_TOAST="0"' "$CONF"
+    run status --json
+    check "json says off" json_ok "$OUT" "d['hook']['hideWiredToast'] is False"
+}
+
 test_disable_enable() {
     add_builtin
     run install -y
@@ -1751,6 +1769,7 @@ t link_history test_link_history
 t block_starts_now test_block_starts_now
 t block_remote_support test_block_remote_support
 t eee_off test_eee_off
+t hide_wired_toast test_hide_wired_toast
 t disable_enable test_disable_enable
 t upgrade_v1 test_upgrade_v1
 t v1_disabled_in_initd test_v1_disabled_in_initd

@@ -2,6 +2,12 @@
 
 Los cambios de LG-USB-2-ETH0 en español, para la pantalla Novedades de la aplicación después de una actualización.  La lista completa en inglés: [CHANGELOG.md](../CHANGELOG.md).  Los títulos de sección (`### Added`, `### Fixed`, `### Changed`) quedan en inglés: la aplicación los traduce sola.
 
+## [2.12.0] - 2026-12-20
+
+### Added
+
+- **Ocultar el aviso de "Conexión por cable" de webOS.**  Cuando el adaptador pasa a ser `eth0`, la propia app de Ajustes de webOS muestra un aviso de "Conexión por cable", en cada arranque rápido (y en cada reconexión).  Un nuevo interruptor, **Ocultar el aviso de "Conexión por cable"** (desactivado por defecto, `--hide-wired-toast`), cierra ese aviso en cuanto aparece.  Solo afecta a ese aviso (el origen `com.palm.app.settings` de la app de Ajustes), así que no toca los mensajes de esta app, y se ejecuta en segundo plano, por lo que no retrasa el arranque (byertsy, discusión #80).
+
 ## [2.11.69] - 2026-12-16
 
 ### Added

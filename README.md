@@ -55,7 +55,7 @@ LG-USB-2-ETH0 renames the adapter to `eth0` and parks the built-in port under an
 - **Finds problems for you.**  The status screen points out a cable stuck at 100 Mbit/s, traffic going over Wi-Fi, Wi-Fi with the adapter's IP, a cable link that keeps dropping, no update block, and more, with what to do.  [Troubleshooting](#troubleshooting)
 - **Network tools.**  **Check connection** tests the cable, address, router, DNS and internet one step at a time and says where it breaks.  **Live traffic**, **Network details**, **Link health** and **Speed test history** show the rest.  [The TV app](#the-tv-app)
 - **Speed test and reports.**  A speed test against Cloudflare, or another server where Cloudflare is blocked, and a QR code that opens a compatibility report on your phone, filled in with MAC addresses hidden.  [The TV app](#the-tv-app)
-- **Hard to break the TV.**  No system files touched, checked downloads, a fallback for every change, and 183 tests under the TV's own busybox shell on every push.  [Is it safe?](#is-it-safe-and-how-do-i-undo-it)
+- **Hard to break the TV.**  No system files touched, checked downloads, a fallback for every change, and 184 tests under the TV's own busybox shell on every push.  [Is it safe?](#is-it-safe-and-how-do-i-undo-it)
 
 > [!TIP]
 > **Help make it work on more TVs.**  This project grows from people trying it on their own TVs.  Any of these helps, and gets your name in [Special thanks](#special-thanks):
@@ -245,7 +245,7 @@ It runs the same script underneath, as root through the Homebrew Channel.  It wo
 </p>
 
 - **Status at a glance:** whether the adapter is `eth0`, its driver, link speed, USB bus, address, Wi-Fi, and any problems found, like a cable that only connects at 100 Mbit/s.
-- **Run at every boot**, **Follow plug and unplug**, **Wi-Fi as a backup**, **Wi-Fi wake in standby**, **Block updates harder**, **Block phone app updates**, **Stop firmware downloads**, **Block LG Remote Support** and **Switch now**, as on/off switches.
+- **Run at every boot**, **Follow plug and unplug**, **Wi-Fi as a backup**, **Wi-Fi wake in standby**, **Hide the "Wired Connection" toast**, **Block updates harder**, **Block phone app updates**, **Stop firmware downloads**, **Block LG Remote Support** and **Switch now**, as on/off switches.
 - **Faster driver:** only shows up when a driver is known for your TV's exact kernel and an adapter it supports is plugged in.  It downloads, checks and sets up the driver in one go.
 - **Test a new driver:** only on TVs whose kernel has a driver waiting for testers.  One press downloads and checks it, loads it until the next restart, moves the adapter to it, checks it gets online, and shows a QR code that opens a filled-in test report.
 - **Check connection:** tests the cable, the address, the router, DNS and the internet one step at a time, and says in plain words where it breaks and what to try.  It also says whether apps use `eth0`, and, with the blocks on, that LG's update and remote support servers are still blocked.
@@ -969,7 +969,8 @@ Everything it does goes in the log, `/var/lib/webosbrew/lg-usb-2-eth0.log`, with
 | `--no-realtek-mode` | Leave Realtek adapters on the generic driver.  By default, an RTL8152 or RTL8153 adapter the kernel left in its standard mode is switched to its Realtek mode, so the TV's own `r8152` takes it.  `--realtek-mode` turns it back on. |
 | `--ipv6-off` | Turn IPv6 off on the TV, for networks that give it IPv6 but don't carry it.  There, every new connection waits about 200 ms before it falls back to IPv4, and the speed test says so.  Starts right away, again at every boot, and stays off if webOS turns it back on.  Turning it off puts IPv6 back how it was.  **Turn off IPv6** in the app. |
 | `--eee-off` | Turn off Energy Efficient Ethernet on the adapter whenever its link comes up.  EEE is a common cause of a link that drops for a few seconds on some adapters and routers.  Needs `ethtool`, which webOS doesn't have (with Entware: `opkg install ethtool`), and a driver that allows it.  **Turn off Energy Efficient Ethernet** in the app, shown where `ethtool` is there. |
-| `--no-watch`, `--no-module`, `--no-mac`, `--no-wifi-fallback`, `--no-wifi-wake`, `--no-block-updates`, `--no-ipv6-off`, `--no-eee-off`, `--no-block-remote-support` | Turn that setting off again. |
+| `--hide-wired-toast` | Hide webOS's own "Wired Connection" toast, the pop-up its Settings app shows every time the adapter comes up as `eth0`, on each quick-start boot (and on reconnects).  Off by default.  It closes only that toast, not the app's own messages, and runs in the background so it never holds up boot.  **Hide the "Wired Connection" toast** in the app. |
+| `--no-watch`, `--no-module`, `--no-mac`, `--no-wifi-fallback`, `--no-wifi-wake`, `--no-block-updates`, `--no-ipv6-off`, `--no-eee-off`, `--no-hide-wired-toast`, `--no-block-remote-support` | Turn that setting off again. |
 | `--json` | With `status`, `speedtest`, `netcheck`, `netinfo`, `traffic` or `update --check`: machine-readable output.  The TV app uses it. |
 
 The options you install with are saved in `/var/lib/webosbrew/lg-usb-2-eth0.conf`.  Run `install` again to change any of them; the ones you don't give are kept.
