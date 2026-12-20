@@ -2045,7 +2045,7 @@ test_concurrent_lang_saves() {
         check "round $round: watch kept" grep -q '^WATCH="1"' "$CONF"
         check "round $round: wake kept" grep -q '^WIFI_WAKE="1"' "$CONF"
         check "round $round: one language line" test "$(grep -c '^UI_LANG=' "$CONF")" = 1
-        check "round $round: every line kept" test "$(wc -l < "$CONF")" = 19
+        check "round $round: every line kept" test "$(wc -l < "$CONF")" = 20
     done
     check "no temp files left" sh -c "! ls '$CONF'.new* 2>/dev/null | grep -q ."
     check "no lock left" test ! -e "$CONF.lock"
