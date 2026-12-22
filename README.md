@@ -1112,6 +1112,7 @@ Everyone who has helped build LG-USB-2-ETH0 with code, driver tests, compatibili
   <a href="https://github.com/wouterdedroog" title="wouterdedroog: 2 compatibility reports"><img src="https://avatars.githubusercontent.com/u/24954095?v=4&amp;s=96" width="48" height="48" alt="wouterdedroog"></a>
   <a href="https://github.com/artemisxrpg" title="artemisxrpg: 1 compatibility report"><img src="https://avatars.githubusercontent.com/u/74358884?v=4&amp;s=96" width="48" height="48" alt="artemisxrpg"></a>
   <a href="https://github.com/byertsy" title="byertsy: 1 discussion"><img src="https://avatars.githubusercontent.com/u/95750044?v=4&amp;s=96" width="48" height="48" alt="byertsy"></a>
+  <a href="https://github.com/CaliostRa" title="CaliostRa: 1 compatibility report"><img src="https://avatars.githubusercontent.com/u/66037679?v=4&amp;s=96" width="48" height="48" alt="CaliostRa"></a>
   <a href="https://github.com/jasonchangandsrarhchen" title="jasonchangandsrarhchen: 1 compatibility report"><img src="https://avatars.githubusercontent.com/u/66562022?v=4&amp;s=96" width="48" height="48" alt="jasonchangandsrarhchen"></a>
   <a href="https://github.com/Mazda77" title="Mazda77: 1 discussion"><img src="https://avatars.githubusercontent.com/u/44847930?v=4&amp;s=96" width="48" height="48" alt="Mazda77"></a>
   <a href="https://github.com/OCT0PUSCRIME" title="OCT0PUSCRIME: 1 discussion"><img src="https://avatars.githubusercontent.com/u/65912221?v=4&amp;s=96" width="48" height="48" alt="OCT0PUSCRIME"></a>
@@ -1145,6 +1146,7 @@ Everyone who has helped build LG-USB-2-ETH0 with code, driver tests, compatibili
 - **[wouterdedroog](https://github.com/wouterdedroog)**: 2 compatibility reports
 - **[artemisxrpg](https://github.com/artemisxrpg)**: 1 compatibility report
 - **[byertsy](https://github.com/byertsy)**: 1 discussion
+- **[CaliostRa](https://github.com/CaliostRa)**: 1 compatibility report
 - **[jasonchangandsrarhchen](https://github.com/jasonchangandsrarhchen)**: 1 compatibility report
 - **[Mazda77](https://github.com/Mazda77)**: 1 discussion
 - **[OCT0PUSCRIME](https://github.com/OCT0PUSCRIME)**: 1 discussion
