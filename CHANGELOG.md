@@ -2,6 +2,12 @@
 
 All notable changes to LG-USB-2-ETH0.  Versions follow [semantic versioning](https://semver.org/).
 
+## [2.12.2] - 2026-12-22
+
+### Changed
+
+- **The 2021 C1 (O20N) Realtek driver is confirmed, and now offered to everyone.**  The experimental `r8152_oot` added in 2.12.1 for the C1's `4.4.84-229.kcl4tv.6` kernel was confirmed working on a real C1 (CaliostRa, issue #83): it loaded, came up as `eth0` at 1000 Mbit/s, and fixed the game-streaming failure from #82 with zero RX drops and zero Ethernet PAUSE frames.  It's moved from "needs a tester" to a known driver, so **Faster driver** and `get-driver` now offer it on every C1.
+
 ## [2.12.1] - 2026-12-22
 
 ### Added

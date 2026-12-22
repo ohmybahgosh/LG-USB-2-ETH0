@@ -12,7 +12,7 @@
 # Usage: sh LG-USB-2-ETH0.sh [command] [options]
 #        Run with no arguments for the menu, or with --help for everything.
 
-VERSION="2.12.1"
+VERSION="2.12.2"
 
 # === Color Codes ===
 # Off when the output isn't a terminal (logs, pasted reports) or NO_COLOR is set
@@ -62,7 +62,7 @@ DRIVER_DIR="${LGU2E_ROOT}/home/root/lg-usb-2-eth0/drivers"
 # fixed commit.  test-driver only ever loads one until the next restart.
 # How the test went is kept across a restart, so a test that froze the TV
 # is still reported.
-EXPERIMENTAL_URL="https://raw.githubusercontent.com/ohmybahgosh/lg-webos-usb-drivers/740e99f443bd05253cdf90c4a5caba6c8d4ca7b3/experimental"
+EXPERIMENTAL_URL="https://raw.githubusercontent.com/ohmybahgosh/lg-webos-usb-drivers/61ee2cf0bebc07d7a7ee3fb23678ca287003e66d/experimental"
 DRVTEST_FILE="${LGU2E_ROOT}/var/lib/webosbrew/lg-usb-2-eth0.drvtest"
 DRVTEST_FORM="https://github.com/ohmybahgosh/LG-USB-2-ETH0/issues/new?template=driver-test.yml"
 # DonZoomik's own boot hook for r8152_oot, which does the same job as --module
@@ -2986,6 +2986,7 @@ TESTED_DRIVERS="4.4.84-612.jcl4tv.40 k6lp r8152.ko 90bb0e88c56b405e730af673c9309
 5.4.268-223.29.okapi.pine.4 k8hpp ax88179_178a.ko 4660988c93c322b7c2b568b5bc099fd302b97b43d44a5ea613f17c27f52988de
 4.4.84-636.glacier.26 lm18a r8152_oot.ko 99c81dd48fb3feb3cc0d289a28e3d606dc8631106fcc00c3fb141117d3507321
 4.4.84-723.kcl4tv.20 k7lp r8152_oot.ko ec89ac2a0da869e2a784bca7c9304dc69a229f9cd8ff3f5673db82ee943e0015
+4.4.84-229.kcl4tv.6 o20n r8152_oot.ko 6cd57779ce7c17522553a69bbb3a2758aa8f68237d4629e01243040aeae79fff
 5.4.268-294.24.papikonda.2 k24 r8152_oot.ko cd06aaa0cd54da1de85e1e70568f2521aa539e3fc7695e85361c4524cb758da6
 5.4.268-329.ptl4tv.2 - r8152_oot.ko 450d1655b507c61a50cc94640926c727bd528bfb4bbd0e2b277f7e50c0ad81a9
 4.4.84-899.19.koli.1 - ax88179_178a.ko fcd00e5b0607a2ec736287b1c1e4bce90075447faa4e39326fbc762e422d93a6
@@ -3307,7 +3308,6 @@ EXPERIMENTAL_DRIVERS="5.4.96-307 - r8152_oot.ko 8cbc4e1472de11d3720c36180e717a6d
 4.4.84-229.kcl4tv.6 e60n ax88179_178a.ko 2b5222bc633743883b1914e1fb68256a09fb57d5f6af2575e6216d891dba4a22
 4.4.84-229.kcl4tv.6 e60n dm9601.ko add3ac9553d3eeb7a9a604e39e54a6fdc6296d746123047bc8246c010a865a0f
 4.4.84-229.kcl4tv.6 e60n lan78xx.ko 7ed83a1334046625edef87f470aed4036e0567ad9e98e0bf2017a3c774fbe024
-4.4.84-229.kcl4tv.6 o20n r8152_oot.ko 6cd57779ce7c17522553a69bbb3a2758aa8f68237d4629e01243040aeae79fff
 4.4.84-p.649.grampians.k5lp.1 k5lp r8152.ko d2a36a02efa01dc0e4d540f938c6429233c04f47a65b759fb40d54d7ca9641eb
 4.4.84-p.649.grampians.k5lp.1 k5lp r8152_oot.ko b8482abff0018011d2971861cb4296070f1ab849b5f59428ca53fb9918960c13
 4.4.84-p.649.grampians.k5lp.1 k5lp ax88179_178a.ko 8e8c13dc3d7c0a6decf91056f460c97cc4db45d4870e217e2056af78138390bd

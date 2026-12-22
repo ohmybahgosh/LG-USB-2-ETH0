@@ -2,6 +2,12 @@
 
 Los cambios de LG-USB-2-ETH0 en español, para la pantalla Novedades de la aplicación después de una actualización.  La lista completa en inglés: [CHANGELOG.md](../CHANGELOG.md).  Los títulos de sección (`### Added`, `### Fixed`, `### Changed`) quedan en inglés: la aplicación los traduce sola.
 
+## [2.12.2] - 2026-12-22
+
+### Changed
+
+- **El controlador Realtek del C1 de 2021 (O20N) está confirmado, y ahora se ofrece a todos.**  El `r8152_oot` experimental añadido en 2.12.1 para el kernel `4.4.84-229.kcl4tv.6` del C1 se confirmó funcionando en un C1 real (CaliostRa, #83): cargó, subió como `eth0` a 1000 Mbit/s y resolvió el fallo de juego en streaming de #82 sin pérdidas en recepción ni tramas Ethernet PAUSE.  Pasa de "necesita un probador" a controlador conocido, así que **Faster driver** y `get-driver` ahora lo ofrecen en todos los C1.
+
 ## [2.12.1] - 2026-12-22
 
 ### Added
