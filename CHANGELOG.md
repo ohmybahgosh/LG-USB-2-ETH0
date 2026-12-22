@@ -2,6 +2,12 @@
 
 All notable changes to LG-USB-2-ETH0.  Versions follow [semantic versioning](https://semver.org/).
 
+## [2.12.1] - 2026-12-22
+
+### Added
+
+- **A Realtek driver to test on the 2021 C1 (O20N).**  The C1 keeps the kernel's own `r8152` built in, so adapters work out of the box, but on the built-in driver sustained low-latency UDP game streaming (Moonlight, Aurora) can fail with RX drops and a flood of Ethernet PAUSE frames (CaliostRa, issue #82).  **Test a new driver** now offers Realtek's newer `r8152_oot` (v2.22.1), built here for the C1's `4.4.84-229.kcl4tv.6` kernel with its `EXPORT_SYMBOL` lines stripped so it loads alongside the built-in `r8152`.  It's a reboot-reversible test; it still needs a tester, since its USB struct offsets aren't checked against the C1's own kernel image.
+
 ## [2.12.0] - 2026-12-20
 
 ### Added

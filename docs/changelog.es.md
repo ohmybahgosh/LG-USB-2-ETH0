@@ -2,6 +2,12 @@
 
 Los cambios de LG-USB-2-ETH0 en español, para la pantalla Novedades de la aplicación después de una actualización.  La lista completa en inglés: [CHANGELOG.md](../CHANGELOG.md).  Los títulos de sección (`### Added`, `### Fixed`, `### Changed`) quedan en inglés: la aplicación los traduce sola.
 
+## [2.12.1] - 2026-12-22
+
+### Added
+
+- **Un controlador Realtek para probar en el C1 de 2021 (O20N).**  El C1 lleva el `r8152` propio del kernel integrado, así que los adaptadores funcionan de inmediato, pero con el controlador integrado el juego en streaming por UDP de baja latencia (Moonlight, Aurora) puede fallar: pérdidas en recepción y una avalancha de tramas Ethernet PAUSE (CaliostRa, #82).  **Test a new driver** ahora ofrece el `r8152_oot` más nuevo de Realtek (v2.22.1), compilado aquí para el kernel `4.4.84-229.kcl4tv.6` del C1 con sus líneas `EXPORT_SYMBOL` eliminadas para que se cargue junto al `r8152` integrado.  Es una prueba reversible con reinicio; aún necesita un probador, ya que sus desplazamientos de estructuras USB no se han verificado contra la imagen del kernel del propio C1.
+
 ## [2.12.0] - 2026-12-20
 
 ### Added
