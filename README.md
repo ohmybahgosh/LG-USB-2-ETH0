@@ -488,7 +488,7 @@ Have a module for a different kernel?  `install --module /full/path/driver.ko` w
 
 ### More drivers on the way
 
-**354 more drivers are built and waiting for testers.**  They're built from LG's own kernel source (or the matching mainline Linux release, for the few models whose webOS 26 source LG hasn't published yet) with each TV's own config, the same way DonZoomik built his, and checked: the exact kernel version, and every symbol they use is in the TV's kernel.  None has run on a TV yet.  Once someone with that TV reports one working, it moves to **Faster driver** for everyone with that kernel.
+**356 more drivers are built and waiting for testers.**  They're built from LG's own kernel source (or the matching mainline Linux release, for the few models whose webOS 26 source LG hasn't published yet) with each TV's own config, the same way DonZoomik built his, and checked: the exact kernel version, and every symbol they use is in the TV's kernel.  None has run on a TV yet.  Once someone with that TV reports one working, it moves to **Faster driver** for everyone with that kernel.
 
 | Kernel (`uname -r`) | TVs | Drivers |
 |---|---|---|
@@ -509,7 +509,7 @@ Every kernel in the list also has `dm9601` (Davicom DM9601) and `lan78xx` (Micro
 On Realtek-chip TVs, one kernel name runs on several chips with different configs, so there's a build per chip, and `test-driver` picks yours.  How they're built: [docs/driver-build.md](docs/driver-build.md).
 
 <details>
-<summary><b>All 354 drivers: 54 kernels, 21 Realtek chips and LG's own chips, from webOS 3.5 to webOS 26</b></summary>
+<summary><b>All 356 drivers: 55 kernels, 21 Realtek chips and LG's own chips, from webOS 3.5 to webOS 26</b></summary>
 
 <br>
 
@@ -675,6 +675,7 @@ Each chip links to its folder in [lg-webos-usb-drivers](https://github.com/ohmyb
 
 | Kernel (`uname -r`) | Chips | Realtek | ASIX | Others |
 |---|---|:-:|:-:|---|
+| `6.12.44-67.18.qilian.6` | [K8LpN2](https://github.com/ohmybahgosh/lg-webos-usb-drivers/tree/main/experimental/6.12.44-67.18.qilian.6-k8lpn2) | yes | yes |  |
 | `6.12.44-67.18.qilian.5` | [K8LpN2](https://github.com/ohmybahgosh/lg-webos-usb-drivers/tree/main/experimental/6.12.44-67.18.qilian.5-k8lpn2) | yes | yes | Aquantia AQC111, Davicom DM9601, Microchip LAN78xx |
 | `5.4.96-955.15.nameri.2` | [LG chips](https://github.com/ohmybahgosh/lg-webos-usb-drivers/tree/main/experimental/5.4.96-955.15.nameri.2) | yes | yes | Aquantia AQC111, Davicom DM9601 |
 

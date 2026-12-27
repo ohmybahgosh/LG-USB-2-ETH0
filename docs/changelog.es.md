@@ -2,6 +2,12 @@
 
 Los cambios de LG-USB-2-ETH0 en español, para la pantalla Novedades de la aplicación después de una actualización.  La lista completa en inglés: [CHANGELOG.md](../CHANGELOG.md).  Los títulos de sección (`### Added`, `### Fixed`, `### Changed`) quedan en inglés: la aplicación los traduce sola.
 
+## [2.12.3] - 2026-12-27
+
+### Added
+
+- **Controladores para probar en el chip K8LpN2 de 2026 (webOS 26).**  El kernel de webOS 26 `6.12.44-67.18.qilian.6` en el chip K8LpN2 (modelos UT80, UT83 y QNED80T, como el 75QNED80TUC) solo lleva integrados el viejo controlador `asix` y `usbnet`, así que un TP-Link UE306 (ASIX AX88179) se ve pero no tiene controlador (sakshambhattrai, #90).  **Test a new driver** ahora ofrece el propio `ax88179_178a` del kernel (con la corrección de recepción de 2022 y los ajustes de recepción de USB 2.0) y el `r8152_oot` de Realtek, ambos compilados aquí para el kernel exacto del televisor.  Se cargan sin firma y cada símbolo que importan está exportado por la imagen del kernel del televisor; los desplazamientos de estructuras USB no se verifican contra ella, así que todavía necesitan un probador.
+
 ## [2.12.2] - 2026-12-22
 
 ### Changed

@@ -2,6 +2,12 @@
 
 All notable changes to LG-USB-2-ETH0.  Versions follow [semantic versioning](https://semver.org/).
 
+## [2.12.3] - 2026-12-27
+
+### Added
+
+- **Drivers to test on the 2026 K8LpN2 chip (webOS 26).**  The webOS 26 kernel `6.12.44-67.18.qilian.6` on the K8LpN2 chip (UT80, UT83 and QNED80T sets such as the 75QNED80TUC) ships only the old `asix` driver and `usbnet` built in, so a TP-Link UE306 (ASIX AX88179) is seen but has no driver (sakshambhattrai, issue #90).  **Test a new driver** now offers the kernel's own `ax88179_178a` (with the 2022 RX fix and the USB 2.0 receive settings) and Realtek's `r8152_oot`, both built here against the TV's exact kernel.  They load without signing and every symbol they import is exported by the TV's image; the USB struct offsets aren't checked against it, so they still need a tester.
+
 ## [2.12.2] - 2026-12-22
 
 ### Changed
