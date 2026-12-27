@@ -1125,6 +1125,7 @@ Everyone who has helped build LG-USB-2-ETH0 with code, driver tests, compatibili
   <a href="https://github.com/pdroidix" title="pdroidix: 1 compatibility report"><img src="https://avatars.githubusercontent.com/u/252957542?v=4&amp;s=96" width="48" height="48" alt="pdroidix"></a>
   <a href="https://github.com/raphaelflame96-spec" title="raphaelflame96-spec: 1 discussion"><img src="https://avatars.githubusercontent.com/u/371607509?v=4&amp;s=96" width="48" height="48" alt="raphaelflame96-spec"></a>
   <a href="https://github.com/sakshambhattrai" title="sakshambhattrai: 1 compatibility report"><img src="https://avatars.githubusercontent.com/u/100450885?v=4&amp;s=96" width="48" height="48" alt="sakshambhattrai"></a>
+  <a href="https://github.com/SteadVex" title="SteadVex: 1 compatibility report"><img src="https://avatars.githubusercontent.com/u/22118749?v=4&amp;s=96" width="48" height="48" alt="SteadVex"></a>
   <a href="https://github.com/tapmal5-commits" title="tapmal5-commits: 1 compatibility report"><img src="https://avatars.githubusercontent.com/u/252130522?v=4&amp;s=96" width="48" height="48" alt="tapmal5-commits"></a>
   <a href="https://github.com/tosomax" title="tosomax: 1 compatibility report"><img src="https://avatars.githubusercontent.com/u/155764036?v=4&amp;s=96" width="48" height="48" alt="tosomax"></a>
   <a href="https://github.com/zheskov-art" title="zheskov-art: 1 compatibility report"><img src="https://avatars.githubusercontent.com/u/247677814?v=4&amp;s=96" width="48" height="48" alt="zheskov-art"></a>
@@ -1162,6 +1163,7 @@ Everyone who has helped build LG-USB-2-ETH0 with code, driver tests, compatibili
 - **[pdroidix](https://github.com/pdroidix)**: 1 compatibility report
 - **[raphaelflame96-spec](https://github.com/raphaelflame96-spec)**: 1 discussion
 - **[sakshambhattrai](https://github.com/sakshambhattrai)**: 1 compatibility report
+- **[SteadVex](https://github.com/SteadVex)**: 1 compatibility report
 - **[tapmal5-commits](https://github.com/tapmal5-commits)**: 1 compatibility report
 - **[tosomax](https://github.com/tosomax)**: 1 compatibility report
 - **[zheskov-art](https://github.com/zheskov-art)**: 1 compatibility report
