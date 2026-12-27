@@ -43,7 +43,7 @@ jobs:
     timeout-minutes: 240
     env:
       GH_TOKEN: ${{ github.token }}
-      EPK2EXTRACT_REV: a0ccd8a
+      EPK2EXTRACT_REV: 8631d61
     steps:
       - uses: actions/checkout@v7
 
