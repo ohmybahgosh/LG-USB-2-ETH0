@@ -2,6 +2,12 @@
 
 All notable changes to LG-USB-2-ETH0.  Versions follow [semantic versioning](https://semver.org/).
 
+## [2.13.1] - 2026-12-28
+
+### Changed
+
+- **The webOS 24 okapi.5 K24 ASIX driver is confirmed working, and now offered to everyone.**  The experimental `ax88179_178a` for the `5.4.268-223.29.okapi.5` (K24) kernel was confirmed on a 2024 B4 (OLED65B46LA): an ASIX AX88179 came up as `eth0` at 1000 Mbit/s with an address and ping (ruarimcgill-afk, #97).  It's moved from "needs a tester" to a known driver, so **Faster driver** and `get-driver` now offer it on that kernel.
+
 ## [2.13.0] - 2026-12-28
 
 ### Added

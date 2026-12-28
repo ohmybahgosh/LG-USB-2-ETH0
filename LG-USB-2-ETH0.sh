@@ -12,7 +12,7 @@
 # Usage: sh LG-USB-2-ETH0.sh [command] [options]
 #        Run with no arguments for the menu, or with --help for everything.
 
-VERSION="2.13.0"
+VERSION="2.13.1"
 
 # === Color Codes ===
 # Off when the output isn't a terminal (logs, pasted reports) or NO_COLOR is set
@@ -62,7 +62,7 @@ DRIVER_DIR="${LGU2E_ROOT}/home/root/lg-usb-2-eth0/drivers"
 # fixed commit.  test-driver only ever loads one until the next restart.
 # How the test went is kept across a restart, so a test that froze the TV
 # is still reported.
-EXPERIMENTAL_URL="https://raw.githubusercontent.com/ohmybahgosh/lg-webos-usb-drivers/b358256a31ac892d64263d1a4008c968bae3704a/experimental"
+EXPERIMENTAL_URL="https://raw.githubusercontent.com/ohmybahgosh/lg-webos-usb-drivers/f3d417135541be12197071820c5ace317525b95c/experimental"
 DRVTEST_FILE="${LGU2E_ROOT}/var/lib/webosbrew/lg-usb-2-eth0.drvtest"
 DRVTEST_FORM="https://github.com/ohmybahgosh/LG-USB-2-ETH0/issues/new?template=driver-test.yml"
 # DonZoomik's own boot hook for r8152_oot, which does the same job as --module
@@ -3048,6 +3048,7 @@ TESTED_DRIVERS="4.4.84-612.jcl4tv.40 k6lp r8152.ko 90bb0e88c56b405e730af673c9309
 6.12.44-67.18.qilian.6 k8lpn2 ax88179_178a.ko 1b292a997752680a134bf4f192175b558e8e5cac5d20e9f180bf06ff9a654e97
 5.4.96-115.28.1.27.mirima.2 k8hp ax88179_178a.ko 4e59b942047b3b899764fcb1c40084177cc143dab629fc63d1a7a7db8056f260
 5.4.96-115.28.1.27.mirima.2 k8hp r8152_oot.ko 0305a62fe89c64eda2e28c056c76cd16f8254003ae50836b7fd3f13eaaf50fb5
+5.4.268-223.29.okapi.5 k24 ax88179_178a.ko e967c6fd76393e905e27f1c93e26f6f132f65a78a556283e1a32fce2f5508001
 4.4.84-612.40.jimna.1 k6lp r8152_oot.ko c9cba7d0ad937c35ec6d32b9165575cc55522e44a5cef129222ff1c4f9ef03a2"
 
 EXPERIMENTAL_DRIVERS="5.4.96-307 - r8152_oot.ko 8cbc4e1472de11d3720c36180e717a6dd95ca5d7875fb813febde6af44d927da
@@ -3077,7 +3078,6 @@ EXPERIMENTAL_DRIVERS="5.4.96-307 - r8152_oot.ko 8cbc4e1472de11d3720c36180e717a6d
 5.4.96-115.28.mirima.1 k8ap r8152_oot.ko d097f39b6cad9a093cba010931e99b4af419ac25d15b2d0e9208198534dd848e
 5.4.96-115.28.mirima.1 k8ap ax88179_178a.ko 6142d66920668a7a5eca6a093251911d1dba70ec533fa5b8b3b14cb50727746d
 5.4.268-223.29.okapi.5 k24 r8152_oot.ko 512583cb47eaa2aba21f11425a181753688941e4f1d91f8733172e07483a721c
-5.4.268-223.29.okapi.5 k24 ax88179_178a.ko e967c6fd76393e905e27f1c93e26f6f132f65a78a556283e1a32fce2f5508001
 5.4.268-223.29.okapi.5 k8lpn2 r8152_oot.ko 2c8d545fea7b2cf301c93a3070ac1356e63140499524a211217a8f0e7b89a8bf
 5.4.268-223.29.okapi.pine.4 k8hp r8152_oot.ko 116435a955c4121980a020ae695cb6795affa1d72f634de8fc3549fe9f0509cd
 5.4.268-223.29.okapi.pine.4 k8hp ax88179_178a.ko e90e9d900d9384822aee7a9f83c9f3d17a218e364ef1e7b7e706ad59d7d80336

@@ -2,6 +2,12 @@
 
 Los cambios de LG-USB-2-ETH0 en español, para la pantalla Novedades de la aplicación después de una actualización.  La lista completa en inglés: [CHANGELOG.md](../CHANGELOG.md).  Los títulos de sección (`### Added`, `### Fixed`, `### Changed`) quedan en inglés: la aplicación los traduce sola.
 
+## [2.13.1] - 2026-12-28
+
+### Changed
+
+- **El controlador ASIX del K24 de webOS 24 (okapi.5) está confirmado, y ahora se ofrece a todos.**  El experimental `ax88179_178a` para el kernel `5.4.268-223.29.okapi.5` (K24) se confirmó en un B4 de 2024 (OLED65B46LA): un adaptador ASIX AX88179 subió como `eth0` a 1000 Mbit/s con dirección y ping (ruarimcgill-afk, #97).  Pasa de "necesita un probador" a un controlador conocido, así que **Faster driver** y `get-driver` ahora lo ofrecen en ese kernel.
+
 ## [2.13.0] - 2026-12-28
 
 ### Added
