@@ -12,7 +12,7 @@
 # Usage: sh LG-USB-2-ETH0.sh [command] [options]
 #        Run with no arguments for the menu, or with --help for everything.
 
-VERSION="2.12.3"
+VERSION="2.12.4"
 
 # === Color Codes ===
 # Off when the output isn't a terminal (logs, pasted reports) or NO_COLOR is set
@@ -62,7 +62,7 @@ DRIVER_DIR="${LGU2E_ROOT}/home/root/lg-usb-2-eth0/drivers"
 # fixed commit.  test-driver only ever loads one until the next restart.
 # How the test went is kept across a restart, so a test that froze the TV
 # is still reported.
-EXPERIMENTAL_URL="https://raw.githubusercontent.com/ohmybahgosh/lg-webos-usb-drivers/7cd4400a799bf811401b5da855ceb991f746892a/experimental"
+EXPERIMENTAL_URL="https://raw.githubusercontent.com/ohmybahgosh/lg-webos-usb-drivers/d46ff5905aa3a21b008c7ad43faf16dbc78c88d0/experimental"
 DRVTEST_FILE="${LGU2E_ROOT}/var/lib/webosbrew/lg-usb-2-eth0.drvtest"
 DRVTEST_FORM="https://github.com/ohmybahgosh/LG-USB-2-ETH0/issues/new?template=driver-test.yml"
 # DonZoomik's own boot hook for r8152_oot, which does the same job as --module
@@ -986,6 +986,49 @@ realtek_mode() {
     return 0
 }
 
+# ASIX mode.  The newer AX88179B (0b95:1790, later chip revisions) exposes
+# several USB configurations and defaults to the CDC-NCM one, not its vendor
+# one.  On a kernel with cdc_ncm that still binds (slower); on a kernel
+# without it, like webOS 26 qilian.6, nothing binds at all, so ax88179_178a
+# (which needs the vendor-specific interface in configuration 1) never sees
+# the adapter.  When our ax88179_178a is loaded, switch such an adapter to
+# configuration 1 so its vendor interface appears and ax88179_178a claims it,
+# the same move realtek_mode makes for Realtek.  One try per plug-in; revert
+# if it does not take within 5 s (#90).
+asix_mode() {
+    [ "$DRIVER" = ax88179_178a ] || return 0
+    [ -d "$USB_DRIVERS/ax88179_178a" ] || return 0
+    for _p in "$USB_DEVS"/*; do
+        [ -f "$_p/idVendor" ] || continue
+        _dev=${_p##*/}
+        _vid=$(sysval "$_p/idVendor"); _pid=$(sysval "$_p/idProduct")
+        case "$_vid:$_pid" in 0b95:1790|0b95:178a) ;; *) continue ;; esac
+        on_driver "$_dev" ax88179_178a && continue
+        _cfg=$(sysval "$_p/bConfigurationValue")
+        [ -n "$_cfg" ] && [ "$_cfg" != 1 ] || continue
+        _ncf=$(sysval "$_p/bNumConfigurations")
+        case "$_ncf" in ''|*[!0-9]*) continue ;; esac
+        [ "$_ncf" -ge 2 ] || continue
+        _tok="cfg:$(sysval "$_p/busnum"):$(sysval "$_p/devnum"):$_vid:$_pid"
+        grep -qx "$_tok" "$TAKEOVER_STATE" 2>/dev/null && continue
+        echo "$_tok" >> "$TAKEOVER_STATE"
+        echo "USB ($_dev, $_vid:$_pid): switching it from USB configuration $_cfg to configuration 1 so ax88179_178a can claim it"
+        if ! sys_write "$_p/bConfigurationValue" 1 2>/dev/null; then
+            echo "Could not switch it. Leaving it as it is."
+            continue
+        fi
+        _t=0
+        while [ "$_t" -lt 5 ] && ! on_driver "$_dev" ax88179_178a; do sleep 1; _t=$((_t + 1)); done
+        if on_driver "$_dev" ax88179_178a; then
+            echo "Now on ax88179_178a."
+            continue
+        fi
+        echo "ax88179_178a did not take it. Putting it back in USB configuration $_cfg."
+        sys_write "$_p/bConfigurationValue" "$_cfg" 2>/dev/null
+    done
+    return 0
+}
+
 # compact_mem: ask the kernel to gather free memory into bigger pieces.  The
 # faster Realtek driver needs ten 64 KB pieces for an RTL8156 when its link
 # goes up.  A C2 woken from standby didn't have them, so the link couldn't
@@ -1019,6 +1062,7 @@ link_up() {
 
 take_over() {
     realtek_mode
+    asix_mode
     [ -n "$DRIVER" ] || return 0
     if [ ! -d "$USB_DRIVERS/$DRIVER" ]; then
         echo "Driver $DRIVER is not loaded, so the adapter stays on its current driver."
@@ -2998,6 +3042,7 @@ TESTED_DRIVERS="4.4.84-612.jcl4tv.40 k6lp r8152.ko 90bb0e88c56b405e730af673c9309
 4.4.84-899.kcl4tv.22 - r8152_oot.ko 8f501b4f463d8dce2a6e99fc8d825062361e9924fde41ca544d4621b76fb2f56
 6.12.44-352 o22n2 r8152_oot.ko ba1508b2cbd278220d5dcbe56bfd2bcfb1abfd645579c0c6be4e919d25998460
 6.12.44-67.18.qilian.6 k24n r8152_oot.ko e2bc2bfed2a10e56a4306dae46e70401d35e9ae461b993c831c8083fd63d3491
+6.12.44-67.18.qilian.6 k8lpn2 ax88179_178a.ko 1b292a997752680a134bf4f192175b558e8e5cac5d20e9f180bf06ff9a654e97
 4.4.84-612.40.jimna.1 k6lp r8152_oot.ko c9cba7d0ad937c35ec6d32b9165575cc55522e44a5cef129222ff1c4f9ef03a2"
 
 EXPERIMENTAL_DRIVERS="5.4.96-307 - r8152_oot.ko 8cbc4e1472de11d3720c36180e717a6dd95ca5d7875fb813febde6af44d927da
@@ -3368,7 +3413,6 @@ EXPERIMENTAL_DRIVERS="5.4.96-307 - r8152_oot.ko 8cbc4e1472de11d3720c36180e717a6d
 6.12.44-67.18.qilian.5 k8lpn2 dm9601.ko 3d5ddd7d28abae78cb407d4f6c6d0e78c1dd37c89506c4975f489c5fdf31d2cd
 6.12.44-67.18.qilian.5 k8lpn2 aqc111.ko f1374366ef075f52d925a104d3a701afed04d94c7519493d0ca2b83f4f620274
 6.12.44-67.18.qilian.5 k8lpn2 lan78xx.ko 4ee178b8dddeccaa565251b67f44a449d308f964f8df221f72d0e5689d302995
-6.12.44-67.18.qilian.6 k8lpn2 ax88179_178a.ko 1b292a997752680a134bf4f192175b558e8e5cac5d20e9f180bf06ff9a654e97
 6.12.44-67.18.qilian.6 k8lpn2 r8152_oot.ko 7a4f99fe12721c416af9e16ca2da5664f3ba2cc02fc9820505387d7323bccc5c"
 
 # SHA-256s of drivers replaced by a rebuild of the same driver for the same

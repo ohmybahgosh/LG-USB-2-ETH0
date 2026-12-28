@@ -1700,6 +1700,27 @@ test_realtek_mode_setting() {
     check "report says off" has "no-realtek-mode"
 }
 
+# asix_config_switch: a newer AX88179B (0b95:1790) defaults to its CDC-NCM
+# configuration (2), and on a kernel without cdc_ncm nothing binds to it, so
+# the loaded ax88179_178a never sees it.  asix_mode must flip it to
+# configuration 1 so the vendor interface appears and ax88179_178a claims it (#90).
+test_asix_config_switch() {
+    add_builtin
+    mkdir -p "$SYS/bus/usb/drivers/ax88179_178a"
+    echo 00:0e:c6:88:01:79 > "$STATE/mac_1-1"
+    add_unclaimed 1-1 0b95 1790
+    echo 2 > "$SYS/devices/usb1/1-1/bConfigurationValue"
+    echo 3 > "$SYS/devices/usb1/1-1/bNumConfigurations"
+    fake_ko "$SB/ax88179_178a.ko" ax88179_178a
+    run install -y --module "$SB/ax88179_178a.ko"
+    check "settings have DRIVER" grep -q '^DRIVER="ax88179_178a"' "$CONF"
+    run apply -y
+    check "switches config" has "switching it from USB configuration 2 to configuration 1 so ax88179_178a can claim it"
+    check "now on ax88179_178a" has "Now on ax88179_178a."
+    check "adapter is eth0" is eth0 usb:1-1
+    check "adapter driver" drv eth0 ax88179_178a
+}
+
 # A Realtek driver built into the kernel, with no adapter on it (like r8152 on
 # a 2019 C9, whose RTL8153 lands on cdc_ncm): lsmod doesn't show it, status must
 test_status_builtin_driver() {
@@ -3564,7 +3585,7 @@ test_test_driver_checks() {
     check "nothing downloaded" test ! -e "$STATE/curl.log"
     add_unclaimed 1-1 0bda 8153
     FAKE_SOC=k24n FAKE_KERNEL=5.4.268-294.24.papikonda.2 run test-driver -y
-    check "pinned experimental download" grep -q "lg-webos-usb-drivers/7cd4400.*/experimental/5.4.268-294.24.papikonda.2-k24n/r8152_oot.ko" "$STATE/curl.log"
+    check "pinned experimental download" grep -q "lg-webos-usb-drivers/d46ff59.*/experimental/5.4.268-294.24.papikonda.2-k24n/r8152_oot.ko" "$STATE/curl.log"
     check "checksummed" has "Checksum mismatch"
     check "no test started" test ! -e "$DT"
     check "nothing loaded" test ! -e "$STATE/insmod.log"
@@ -3583,7 +3604,7 @@ test_test_driver_checks() {
     check "tested: no new test" has "has a tested driver for your adapter"
     LGU2E_TEST_TESTED="5.4.268-294.24.papikonda.2 k24n r8152_oot.ko 0000000000000000000000000000000000000000000000000000000000000000" \
         FAKE_SOC=k24n FAKE_KERNEL=5.4.268-294.24.papikonda.2 run get-driver -y
-    check "tested: get-driver downloads it" grep -q "7cd4400.*/experimental/5.4.268-294.24.papikonda.2-k24n/r8152_oot.ko" "$STATE/curl.log"
+    check "tested: get-driver downloads it" grep -q "d46ff59.*/experimental/5.4.268-294.24.papikonda.2-k24n/r8152_oot.ko" "$STATE/curl.log"
 }
 
 # 2020 K6Lp TVs: a Realtek and an ASIX build per kernel, picked by adapter.
@@ -3602,18 +3623,18 @@ test_test_driver_k6lp() {
     FAKE_SOC=k6lp FAKE_KERNEL=4.4.84-612.40.jimna.1 run status --json
     check "offered with the adapter" has '"driverTest":{"available":true,"adapterOk":true,"folder":"4.4.84-612.40.jimna.1-k6lp"'
     FAKE_SOC=k6lp FAKE_KERNEL=4.4.84-612.40.jimna.1 run test-driver -y
-    check "ASIX: the ASIX build" grep -q "7cd4400.*/experimental/4.4.84-612.40.jimna.1-k6lp/ax88179_178a.ko" "$STATE/curl.log"
+    check "ASIX: the ASIX build" grep -q "d46ff59.*/experimental/4.4.84-612.40.jimna.1-k6lp/ax88179_178a.ko" "$STATE/curl.log"
     check "checksummed" has "Checksum mismatch"
     remove_usb 1-1
     add_unclaimed 1-1 0bda 8153
     : > "$STATE/curl.log"
     FAKE_SOC=k6lp FAKE_KERNEL=4.4.84-612.21.6.jardine.2 run test-driver -y
-    check "Realtek: Realtek's own driver first (#43)" grep -q "7cd4400.*/experimental/4.4.84-612.21.6.jardine.2-k6lp/r8152_oot.ko" "$STATE/curl.log"
+    check "Realtek: Realtek's own driver first (#43)" grep -q "d46ff59.*/experimental/4.4.84-612.21.6.jardine.2-k6lp/r8152_oot.ko" "$STATE/curl.log"
     remove_usb 1-1
     add_unclaimed 1-1 0bda 8156
     : > "$STATE/curl.log"
     FAKE_SOC=k6lp FAKE_KERNEL=4.4.84-612.21.6.jardine.2 run test-driver -y
-    check "RTL8156: Realtek's newer driver" grep -q "7cd4400.*/experimental/4.4.84-612.21.6.jardine.2-k6lp/r8152_oot.ko" "$STATE/curl.log"
+    check "RTL8156: Realtek's newer driver" grep -q "d46ff59.*/experimental/4.4.84-612.21.6.jardine.2-k6lp/r8152_oot.ko" "$STATE/curl.log"
     # The UN7300's kernel: its r8152 for an RTL8153 was reported working
     # (issue #6), so it's offered as a known driver, not a test
     remove_usb 1-1
@@ -3625,7 +3646,7 @@ test_test_driver_k6lp() {
     add_unclaimed 1-1 0bda 8156
     : > "$STATE/curl.log"
     FAKE_SOC=k6lp FAKE_KERNEL=4.4.84-612.jcl4tv.40 run test-driver -y
-    check "jcl4tv.40, RTL8156: r8152_oot" grep -q "7cd4400.*/experimental/4.4.84-612.jcl4tv.40-k6lp/r8152_oot.ko" "$STATE/curl.log"
+    check "jcl4tv.40, RTL8156: r8152_oot" grep -q "d46ff59.*/experimental/4.4.84-612.jcl4tv.40-k6lp/r8152_oot.ko" "$STATE/curl.log"
     # A TV whose nyx-cmd doesn't name the chip when the app runs the script
     # (issue #6): the firmware's machine name does
     mkdir -p "$ROOT/etc/prefs/properties" && echo k6lp > "$ROOT/etc/prefs/properties/machineName"
@@ -3633,22 +3654,22 @@ test_test_driver_k6lp() {
     FAKE_SOC='' FAKE_KERNEL=4.4.84-612.jcl4tv.40 run status --json
     check "no nyx chip: offered from machineName" has '"driverTest":{"available":true'
     FAKE_SOC='' FAKE_KERNEL=4.4.84-612.jcl4tv.40 run test-driver -y
-    check "no nyx chip: jcl4tv.40 r8152_oot" grep -q "7cd4400.*/experimental/4.4.84-612.jcl4tv.40-k6lp/r8152_oot.ko" "$STATE/curl.log"
+    check "no nyx chip: jcl4tv.40 r8152_oot" grep -q "d46ff59.*/experimental/4.4.84-612.jcl4tv.40-k6lp/r8152_oot.ko" "$STATE/curl.log"
     rm -f "$ROOT/etc/prefs/properties/machineName"
     remove_usb 1-1
     add_unclaimed 1-1 0bda 8156
     # webOS 22 K8 TVs: the Realtek build of their own chip
     : > "$STATE/curl.log"
     FAKE_SOC=k8lp FAKE_KERNEL=5.4.96-115.30.mole.2 run test-driver -y
-    check "mole.2 K8Lp: r8152_oot" grep -q "7cd4400.*/experimental/5.4.96-115.30.mole.2-k8lp/r8152_oot.ko" "$STATE/curl.log"
+    check "mole.2 K8Lp: r8152_oot" grep -q "d46ff59.*/experimental/5.4.96-115.30.mole.2-k8lp/r8152_oot.ko" "$STATE/curl.log"
     # webOS 24 K24 TVs on a 5.4.268 223 kernel
     : > "$STATE/curl.log"
     FAKE_SOC=k24 FAKE_KERNEL=5.4.268-223.29.okapi.5 run test-driver -y
-    check "okapi.5 K24: r8152_oot" grep -q "7cd4400.*/experimental/5.4.268-223.29.okapi.5-k24/r8152_oot.ko" "$STATE/curl.log"
+    check "okapi.5 K24: r8152_oot" grep -q "d46ff59.*/experimental/5.4.268-223.29.okapi.5-k24/r8152_oot.ko" "$STATE/curl.log"
     # paparoa.pine.2 has a tested r8152, but not for an RTL8156: the build to test is offered
     : > "$STATE/curl.log"
     FAKE_SOC=k8hp FAKE_KERNEL=5.4.268-294.17.paparoa.pine.2 run test-driver -y
-    check "paparoa K8Hp, RTL8156: r8152_oot" grep -q "7cd4400.*/experimental/5.4.268-294.17.paparoa.pine.2-k8hp/r8152_oot.ko" "$STATE/curl.log"
+    check "paparoa K8Hp, RTL8156: r8152_oot" grep -q "d46ff59.*/experimental/5.4.268-294.17.paparoa.pine.2-k8hp/r8152_oot.ko" "$STATE/curl.log"
     # 2021 C1 (O20N): confirmed working (#83), so the newer r8152_oot is a
     # known driver offered by get-driver / Faster driver, not a test (#82)
     remove_usb 1-1
@@ -3658,7 +3679,7 @@ test_test_driver_k6lp() {
     check "C1 O20N: r8152_oot is a known driver" has '"driverPage":"https://github.com/ohmybahgosh/lg-webos-usb-drivers/tree/main/experimental/4.4.84-229.kcl4tv.6-o20n"'
     : > "$STATE/curl.log"
     FAKE_SOC=o20n FAKE_KERNEL=4.4.84-229.kcl4tv.6 run get-driver -y
-    check "C1 O20N: get-driver downloads it" grep -q "7cd4400.*/experimental/4.4.84-229.kcl4tv.6-o20n/r8152_oot.ko" "$STATE/curl.log"
+    check "C1 O20N: get-driver downloads it" grep -q "d46ff59.*/experimental/4.4.84-229.kcl4tv.6-o20n/r8152_oot.ko" "$STATE/curl.log"
 }
 
 # An adapter no driver has: the new one takes it as it loads (no cdc_ncm
@@ -4093,6 +4114,7 @@ t realtek_mode_off test_realtek_mode_off
 t realtek_mode_on test_realtek_mode_on
 t realtek_mode_fallback test_realtek_mode_fallback
 t realtek_mode_setting test_realtek_mode_setting
+t asix_config_switch test_asix_config_switch
 t status_updated_to test_status_updated_to
 t takeover_apply test_takeover_apply
 t takeover_boot test_takeover_boot

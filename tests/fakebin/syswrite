@@ -10,7 +10,9 @@
 #                                      back in software: it comes back on
 #                                      cdc_ncm, with the same device number
 #   .../usb/devices/DEV/bConfigurationValue N   a new USB configuration: 1
-#                                      comes back on r8152, others on cdc_ncm
+#                                      comes back on the chip's own driver
+#                                      (r8152, or ax88179_178a for an ASIX),
+#                                      others on cdc_ncm
 #   anything else                      written as a plain file
 # $FAKE_STATE/cfg_fail: nothing takes the adapter in configuration 1.
 # $FAKE_STATE/bind_fail makes binds to drivers other than cdc_ncm fail.
@@ -86,7 +88,13 @@ case "$1" in
         rm -f "$SYS/bus/usb/drivers"/*/"$_dev":*
         printf '%s\n' "$2" > "$_u/bConfigurationValue"
         if [ "$2" != 1 ]; then make_netdev "$_dev" "$2.0" cdc_ncm
-        elif [ ! -e "$FAKE_STATE/cfg_fail" ]; then make_netdev "$_dev" 1.0 r8152
+        elif [ ! -e "$FAKE_STATE/cfg_fail" ]; then
+            # Configuration 1 is the vendor one: the chip's own driver takes
+            # it (ax88179_178a for an ASIX, r8152 for a Realtek).
+            case "$(cat "$_u/idVendor" 2>/dev/null):$(cat "$_u/idProduct" 2>/dev/null)" in
+                0b95:1790|0b95:178a) make_netdev "$_dev" 1.0 ax88179_178a ;;
+                *) make_netdev "$_dev" 1.0 r8152 ;;
+            esac
         fi
         exit 0 ;;
     */drivers/*/unbind)

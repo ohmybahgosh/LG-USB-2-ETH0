@@ -2,6 +2,16 @@
 
 All notable changes to LG-USB-2-ETH0.  Versions follow [semantic versioning](https://semver.org/).
 
+## [2.12.4] - 2026-12-27
+
+### Added
+
+- **Automatic USB-configuration switch for the newer ASIX AX88179B.**  The AX88179B (the chip in newer TP-Link UE306 adapters) ships several USB configurations and defaults to a CDC-NCM one, not its vendor one.  On a kernel without `cdc_ncm`, like webOS 26's qilian.6, nothing binds to it at all, so the `ax88179_178a` driver never sees it.  When that driver is loaded, LG-USB-2-ETH0 now flips such an adapter to USB configuration 1 so its vendor interface appears and `ax88179_178a` claims it, the same move it already makes for Realtek adapters (thanks to sakshambhattrai for the diagnosis, #90).
+
+### Changed
+
+- **The 2026 K8LpN2 ASIX driver is confirmed working, and now offered to everyone.**  The experimental `ax88179_178a` added in 2.12.3 for the `6.12.44-67.18.qilian.6` (K8LpN2) kernel was confirmed on a 75QNED80TUC: it came up as `eth0` at 1000 Mbit/s, 292 Mbit/s down, 276 up, 6 ms (sakshambhattrai, #90).  It's moved from "needs a tester" to a known driver, so **Faster driver** and `get-driver` now offer it on that kernel.
+
 ## [2.12.3] - 2026-12-27
 
 ### Added

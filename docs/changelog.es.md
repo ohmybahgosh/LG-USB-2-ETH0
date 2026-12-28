@@ -2,6 +2,16 @@
 
 Los cambios de LG-USB-2-ETH0 en español, para la pantalla Novedades de la aplicación después de una actualización.  La lista completa en inglés: [CHANGELOG.md](../CHANGELOG.md).  Los títulos de sección (`### Added`, `### Fixed`, `### Changed`) quedan en inglés: la aplicación los traduce sola.
 
+## [2.12.4] - 2026-12-27
+
+### Added
+
+- **Cambio automático de configuración USB para el nuevo ASIX AX88179B.**  El AX88179B (el chip de los TP-Link UE306 más nuevos) expone varias configuraciones USB y por defecto elige una CDC-NCM, no la suya propia.  En un kernel sin `cdc_ncm`, como el qilian.6 de webOS 26, no se enlaza nada con él, así que el controlador `ax88179_178a` nunca lo ve.  Cuando ese controlador está cargado, LG-USB-2-ETH0 ahora cambia ese adaptador a la configuración USB 1 para que aparezca su interfaz de fabricante y `ax88179_178a` lo tome, el mismo paso que ya hace con los adaptadores Realtek (gracias a sakshambhattrai por el diagnóstico, #90).
+
+### Changed
+
+- **El controlador ASIX del K8LpN2 de 2026 está confirmado, y ahora se ofrece a todos.**  El `ax88179_178a` experimental añadido en 2.12.3 para el kernel `6.12.44-67.18.qilian.6` (K8LpN2) se confirmó en un 75QNED80TUC: subió como `eth0` a 1000 Mbit/s, 292 Mbit/s de bajada, 276 de subida, 6 ms (sakshambhattrai, #90).  Pasa de "necesita un probador" a controlador conocido, así que **Faster driver** y `get-driver` ahora lo ofrecen en ese kernel.
+
 ## [2.12.3] - 2026-12-27
 
 ### Added
