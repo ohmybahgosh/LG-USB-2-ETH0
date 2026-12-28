@@ -1099,12 +1099,12 @@ Everyone who has helped build LG-USB-2-ETH0 with code, driver tests, compatibili
 <p>
   <a href="https://github.com/izoT3P" title="izoT3P: 2 driver tests, 3 compatibility reports"><img src="https://avatars.githubusercontent.com/u/354215212?v=4&amp;s=96" width="48" height="48" alt="izoT3P"></a>
   <a href="https://github.com/Yevrashka" title="Yevrashka: 2 driver tests, 3 compatibility reports"><img src="https://avatars.githubusercontent.com/u/24300377?v=4&amp;s=96" width="48" height="48" alt="Yevrashka"></a>
+  <a href="https://github.com/3908620-sys" title="3908620-sys: 2 driver tests, 2 compatibility reports"><img src="https://avatars.githubusercontent.com/u/374342410?v=4&amp;s=96" width="48" height="48" alt="3908620-sys"></a>
   <a href="https://github.com/tirsojrp" title="tirsojrp: 2 driver tests, 2 bug reports and ideas"><img src="https://avatars.githubusercontent.com/u/13843184?v=4&amp;s=96" width="48" height="48" alt="tirsojrp"></a>
   <a href="https://github.com/xbmcjase" title="xbmcjase: 2 driver tests, 2 compatibility reports"><img src="https://avatars.githubusercontent.com/u/261321952?v=4&amp;s=96" width="48" height="48" alt="xbmcjase"></a>
   <a href="https://github.com/Shintech19" title="Shintech19: 2 driver tests, 1 bug report or idea"><img src="https://avatars.githubusercontent.com/u/58284819?v=4&amp;s=96" width="48" height="48" alt="Shintech19"></a>
   <a href="https://github.com/tirth0jain" title="tirth0jain: 2 driver tests, 1 compatibility report"><img src="https://avatars.githubusercontent.com/u/163157087?v=4&amp;s=96" width="48" height="48" alt="tirth0jain"></a>
   <a href="https://github.com/DonZoomik" title="DonZoomik: 2 driver tests"><img src="https://avatars.githubusercontent.com/u/41168856?v=4&amp;s=96" width="48" height="48" alt="DonZoomik"></a>
-  <a href="https://github.com/3908620-sys" title="3908620-sys: 1 driver test, 2 compatibility reports"><img src="https://avatars.githubusercontent.com/u/374342410?v=4&amp;s=96" width="48" height="48" alt="3908620-sys"></a>
   <a href="https://github.com/CaliostRa" title="CaliostRa: 1 driver test, 1 compatibility report"><img src="https://avatars.githubusercontent.com/u/66037679?v=4&amp;s=96" width="48" height="48" alt="CaliostRa"></a>
   <a href="https://github.com/alvarofer0020priv" title="alvarofer0020priv: 1 driver test"><img src="https://avatars.githubusercontent.com/u/341658191?v=4&amp;s=96" width="48" height="48" alt="alvarofer0020priv"></a>
   <a href="https://github.com/El-Che-Mos" title="El-Che-Mos: 1 driver test"><img src="https://avatars.githubusercontent.com/u/175694252?v=4&amp;s=96" width="48" height="48" alt="El-Che-Mos"></a>
@@ -1137,12 +1137,12 @@ Everyone who has helped build LG-USB-2-ETH0 with code, driver tests, compatibili
 
 - **[izoT3P](https://github.com/izoT3P)**: 2 driver tests, 3 compatibility reports
 - **[Yevrashka](https://github.com/Yevrashka)**: 2 driver tests, 3 compatibility reports
+- **[3908620-sys](https://github.com/3908620-sys)**: 2 driver tests, 2 compatibility reports
 - **[tirsojrp](https://github.com/tirsojrp)**: 2 driver tests, 2 bug reports and ideas
 - **[xbmcjase](https://github.com/xbmcjase)**: 2 driver tests, 2 compatibility reports
 - **[Shintech19](https://github.com/Shintech19)**: 2 driver tests, 1 bug report or idea
 - **[tirth0jain](https://github.com/tirth0jain)**: 2 driver tests, 1 compatibility report
 - **[DonZoomik](https://github.com/DonZoomik)**: 2 driver tests
-- **[3908620-sys](https://github.com/3908620-sys)**: 1 driver test, 2 compatibility reports
 - **[CaliostRa](https://github.com/CaliostRa)**: 1 driver test, 1 compatibility report
 - **[alvarofer0020priv](https://github.com/alvarofer0020priv)**: 1 driver test
 - **[El-Che-Mos](https://github.com/El-Che-Mos)**: 1 driver test
