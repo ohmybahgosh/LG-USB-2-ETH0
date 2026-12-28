@@ -2,6 +2,12 @@
 
 Los cambios de LG-USB-2-ETH0 en español, para la pantalla Novedades de la aplicación después de una actualización.  La lista completa en inglés: [CHANGELOG.md](../CHANGELOG.md).  Los títulos de sección (`### Added`, `### Fixed`, `### Changed`) quedan en inglés: la aplicación los traduce sola.
 
+## [2.12.6] - 2026-12-28
+
+### Changed
+
+- **Los controladores del K8Hp de webOS 22 (mirima.2) están confirmados, y ahora se ofrecen a todos.**  Los experimentales `ax88179_178a` y `r8152_oot` añadidos en 2.12.5 para el kernel `5.4.96-115.28.1.27.mirima.2` (K8Hp) se confirmaron ambos en un OLED-A65: un adaptador ASIX AX88179 subió con `ax88179_178a` y un Realtek RTL8153 con `r8152_oot`, cada uno como `eth0` a 1000 Mbit/s con dirección y ping (3908620-sys, #89, #92, #93, #94).  Pasan de "necesita un probador" a controladores conocidos, así que **Faster driver** y `get-driver` ahora los ofrecen en ese kernel.
+
 ## [2.12.5] - 2026-12-28
 
 ### Added

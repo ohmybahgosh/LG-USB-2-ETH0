@@ -2,6 +2,12 @@
 
 All notable changes to LG-USB-2-ETH0.  Versions follow [semantic versioning](https://semver.org/).
 
+## [2.12.6] - 2026-12-28
+
+### Changed
+
+- **The webOS 22 mirima.2 K8Hp drivers are confirmed working, and now offered to everyone.**  The experimental `ax88179_178a` and `r8152_oot` added in 2.12.5 for the `5.4.96-115.28.1.27.mirima.2` (K8Hp) kernel were both confirmed on an OLED-A65: an ASIX AX88179 came up on `ax88179_178a` and a Realtek RTL8153 on `r8152_oot`, each `eth0` at 1000 Mbit/s with an address and ping (3908620-sys, #89, #92, #93, #94).  They've moved from "needs a tester" to known drivers, so **Faster driver** and `get-driver` now offer them on that kernel.
+
 ## [2.12.5] - 2026-12-28
 
 ### Added

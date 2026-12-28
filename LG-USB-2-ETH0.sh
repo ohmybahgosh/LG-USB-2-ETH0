@@ -12,7 +12,7 @@
 # Usage: sh LG-USB-2-ETH0.sh [command] [options]
 #        Run with no arguments for the menu, or with --help for everything.
 
-VERSION="2.12.5"
+VERSION="2.12.6"
 
 # === Color Codes ===
 # Off when the output isn't a terminal (logs, pasted reports) or NO_COLOR is set
@@ -62,7 +62,7 @@ DRIVER_DIR="${LGU2E_ROOT}/home/root/lg-usb-2-eth0/drivers"
 # fixed commit.  test-driver only ever loads one until the next restart.
 # How the test went is kept across a restart, so a test that froze the TV
 # is still reported.
-EXPERIMENTAL_URL="https://raw.githubusercontent.com/ohmybahgosh/lg-webos-usb-drivers/6129d0530324923ea195cd69fd86f9006f5dab1f/experimental"
+EXPERIMENTAL_URL="https://raw.githubusercontent.com/ohmybahgosh/lg-webos-usb-drivers/b358256a31ac892d64263d1a4008c968bae3704a/experimental"
 DRVTEST_FILE="${LGU2E_ROOT}/var/lib/webosbrew/lg-usb-2-eth0.drvtest"
 DRVTEST_FORM="https://github.com/ohmybahgosh/LG-USB-2-ETH0/issues/new?template=driver-test.yml"
 # DonZoomik's own boot hook for r8152_oot, which does the same job as --module
@@ -3043,6 +3043,8 @@ TESTED_DRIVERS="4.4.84-612.jcl4tv.40 k6lp r8152.ko 90bb0e88c56b405e730af673c9309
 6.12.44-352 o22n2 r8152_oot.ko ba1508b2cbd278220d5dcbe56bfd2bcfb1abfd645579c0c6be4e919d25998460
 6.12.44-67.18.qilian.6 k24n r8152_oot.ko e2bc2bfed2a10e56a4306dae46e70401d35e9ae461b993c831c8083fd63d3491
 6.12.44-67.18.qilian.6 k8lpn2 ax88179_178a.ko 1b292a997752680a134bf4f192175b558e8e5cac5d20e9f180bf06ff9a654e97
+5.4.96-115.28.1.27.mirima.2 k8hp ax88179_178a.ko 4e59b942047b3b899764fcb1c40084177cc143dab629fc63d1a7a7db8056f260
+5.4.96-115.28.1.27.mirima.2 k8hp r8152_oot.ko 0305a62fe89c64eda2e28c056c76cd16f8254003ae50836b7fd3f13eaaf50fb5
 4.4.84-612.40.jimna.1 k6lp r8152_oot.ko c9cba7d0ad937c35ec6d32b9165575cc55522e44a5cef129222ff1c4f9ef03a2"
 
 EXPERIMENTAL_DRIVERS="5.4.96-307 - r8152_oot.ko 8cbc4e1472de11d3720c36180e717a6dd95ca5d7875fb813febde6af44d927da
@@ -3413,9 +3415,7 @@ EXPERIMENTAL_DRIVERS="5.4.96-307 - r8152_oot.ko 8cbc4e1472de11d3720c36180e717a6d
 6.12.44-67.18.qilian.5 k8lpn2 dm9601.ko 3d5ddd7d28abae78cb407d4f6c6d0e78c1dd37c89506c4975f489c5fdf31d2cd
 6.12.44-67.18.qilian.5 k8lpn2 aqc111.ko f1374366ef075f52d925a104d3a701afed04d94c7519493d0ca2b83f4f620274
 6.12.44-67.18.qilian.5 k8lpn2 lan78xx.ko 4ee178b8dddeccaa565251b67f44a449d308f964f8df221f72d0e5689d302995
-6.12.44-67.18.qilian.6 k8lpn2 r8152_oot.ko 7a4f99fe12721c416af9e16ca2da5664f3ba2cc02fc9820505387d7323bccc5c
-5.4.96-115.28.1.27.mirima.2 k8hp ax88179_178a.ko 4e59b942047b3b899764fcb1c40084177cc143dab629fc63d1a7a7db8056f260
-5.4.96-115.28.1.27.mirima.2 k8hp r8152_oot.ko 0305a62fe89c64eda2e28c056c76cd16f8254003ae50836b7fd3f13eaaf50fb5"
+6.12.44-67.18.qilian.6 k8lpn2 r8152_oot.ko 7a4f99fe12721c416af9e16ca2da5664f3ba2cc02fc9820505387d7323bccc5c"
 
 # SHA-256s of drivers replaced by a rebuild of the same driver for the same
 # kernel: the ASIX builds from LG's 4.4 and 5.4.96 sources from before
