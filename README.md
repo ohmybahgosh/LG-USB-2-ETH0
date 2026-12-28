@@ -1104,6 +1104,7 @@ Everyone who has helped build LG-USB-2-ETH0 with code, driver tests, compatibili
   <a href="https://github.com/Shintech19" title="Shintech19: 2 driver tests, 1 bug report or idea"><img src="https://avatars.githubusercontent.com/u/58284819?v=4&amp;s=96" width="48" height="48" alt="Shintech19"></a>
   <a href="https://github.com/tirth0jain" title="tirth0jain: 2 driver tests, 1 compatibility report"><img src="https://avatars.githubusercontent.com/u/163157087?v=4&amp;s=96" width="48" height="48" alt="tirth0jain"></a>
   <a href="https://github.com/DonZoomik" title="DonZoomik: 2 driver tests"><img src="https://avatars.githubusercontent.com/u/41168856?v=4&amp;s=96" width="48" height="48" alt="DonZoomik"></a>
+  <a href="https://github.com/3908620-sys" title="3908620-sys: 1 driver test, 2 compatibility reports"><img src="https://avatars.githubusercontent.com/u/374342410?v=4&amp;s=96" width="48" height="48" alt="3908620-sys"></a>
   <a href="https://github.com/CaliostRa" title="CaliostRa: 1 driver test, 1 compatibility report"><img src="https://avatars.githubusercontent.com/u/66037679?v=4&amp;s=96" width="48" height="48" alt="CaliostRa"></a>
   <a href="https://github.com/alvarofer0020priv" title="alvarofer0020priv: 1 driver test"><img src="https://avatars.githubusercontent.com/u/341658191?v=4&amp;s=96" width="48" height="48" alt="alvarofer0020priv"></a>
   <a href="https://github.com/El-Che-Mos" title="El-Che-Mos: 1 driver test"><img src="https://avatars.githubusercontent.com/u/175694252?v=4&amp;s=96" width="48" height="48" alt="El-Che-Mos"></a>
@@ -1115,7 +1116,6 @@ Everyone who has helped build LG-USB-2-ETH0 with code, driver tests, compatibili
   <a href="https://github.com/sodasoba1" title="sodasoba1: 1 driver test"><img src="https://avatars.githubusercontent.com/u/78702593?v=4&amp;s=96" width="48" height="48" alt="sodasoba1"></a>
   <a href="https://github.com/yurix67rem" title="yurix67rem: 4 compatibility reports, 1 bug report or idea"><img src="https://avatars.githubusercontent.com/u/285026565?v=4&amp;s=96" width="48" height="48" alt="yurix67rem"></a>
   <a href="https://github.com/romansat" title="romansat: 1 compatibility report, 1 bug report or idea, 1 discussion"><img src="https://avatars.githubusercontent.com/u/94401139?v=4&amp;s=96" width="48" height="48" alt="romansat"></a>
-  <a href="https://github.com/3908620-sys" title="3908620-sys: 2 compatibility reports"><img src="https://avatars.githubusercontent.com/u/374342410?v=4&amp;s=96" width="48" height="48" alt="3908620-sys"></a>
   <a href="https://github.com/fatfingers" title="fatfingers: 2 compatibility reports"><img src="https://avatars.githubusercontent.com/u/39812282?v=4&amp;s=96" width="48" height="48" alt="fatfingers"></a>
   <a href="https://github.com/tkoucinauci" title="tkoucinauci: 2 compatibility reports"><img src="https://avatars.githubusercontent.com/u/37084837?v=4&amp;s=96" width="48" height="48" alt="tkoucinauci"></a>
   <a href="https://github.com/wouterdedroog" title="wouterdedroog: 2 compatibility reports"><img src="https://avatars.githubusercontent.com/u/24954095?v=4&amp;s=96" width="48" height="48" alt="wouterdedroog"></a>
@@ -1142,6 +1142,7 @@ Everyone who has helped build LG-USB-2-ETH0 with code, driver tests, compatibili
 - **[Shintech19](https://github.com/Shintech19)**: 2 driver tests, 1 bug report or idea
 - **[tirth0jain](https://github.com/tirth0jain)**: 2 driver tests, 1 compatibility report
 - **[DonZoomik](https://github.com/DonZoomik)**: 2 driver tests
+- **[3908620-sys](https://github.com/3908620-sys)**: 1 driver test, 2 compatibility reports
 - **[CaliostRa](https://github.com/CaliostRa)**: 1 driver test, 1 compatibility report
 - **[alvarofer0020priv](https://github.com/alvarofer0020priv)**: 1 driver test
 - **[El-Che-Mos](https://github.com/El-Che-Mos)**: 1 driver test
@@ -1153,7 +1154,6 @@ Everyone who has helped build LG-USB-2-ETH0 with code, driver tests, compatibili
 - **[sodasoba1](https://github.com/sodasoba1)**: 1 driver test
 - **[yurix67rem](https://github.com/yurix67rem)**: 4 compatibility reports, 1 bug report or idea
 - **[romansat](https://github.com/romansat)**: 1 compatibility report, 1 bug report or idea, 1 discussion
-- **[3908620-sys](https://github.com/3908620-sys)**: 2 compatibility reports
 - **[fatfingers](https://github.com/fatfingers)**: 2 compatibility reports
 - **[tkoucinauci](https://github.com/tkoucinauci)**: 2 compatibility reports
 - **[wouterdedroog](https://github.com/wouterdedroog)**: 2 compatibility reports
