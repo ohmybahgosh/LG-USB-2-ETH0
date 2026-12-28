@@ -12,7 +12,7 @@
 # Usage: sh LG-USB-2-ETH0.sh [command] [options]
 #        Run with no arguments for the menu, or with --help for everything.
 
-VERSION="2.12.6"
+VERSION="2.13.0"
 
 # === Color Codes ===
 # Off when the output isn't a terminal (logs, pasted reports) or NO_COLOR is set
@@ -257,6 +257,9 @@ Commands (no command opens the menu):
   status      Show the hook, the network interfaces and any problems
   doctor      Same as status
   report      Print a short report to paste into a GitHub issue
+  diagnose    Gather the report, the recent USB and Ethernet kernel log
+              and a connection check in one, for sharing when something's
+              wrong (MAC addresses hidden)
   update      Check for a newer release and install it.  With --check,
               only say whether there is one
   speedtest   Measure latency, download and upload speed through the TV's
@@ -5867,6 +5870,29 @@ show_report() {
     echo '```'
 }
 
+# diagnose: one pass that gathers everything worth sharing when something is
+# wrong, so a user can send it all at once instead of running commands by
+# hand.  The full report, then the USB and Ethernet lines from the kernel log
+# (MAC addresses hidden, as the driver test keeps them), then the step-by-step
+# connection check.
+diagnose() {
+    show_report
+    echo
+    echo "Kernel log (USB and Ethernet):"
+    echo '```'
+    _dg=$(dmesg 2>/dev/null \
+        | grep -iE 'r8152|usb|eth|cdc|ax88|asix|dm96|lan78|usbnet|aqc111|smsc|Link status|PAUSE|rx_|duplex|symbol|oops|bug|trace' \
+        | tail -n 30 \
+        | sed 's/\(\([0-9a-fA-F]\{2\}:\)\{3\}\)\([0-9a-fA-F]\{2\}:\)\{2\}[0-9a-fA-F]\{2\}/\1xx:xx:xx/g')
+    if [ -n "$_dg" ]; then echo "$_dg"; else echo "(no USB or Ethernet lines, or the kernel log isn't readable here)"; fi
+    echo '```'
+    echo
+    echo "Connection check:"
+    echo '```'
+    net_check
+    echo '```'
+}
+
 main_menu() {
     if [ ! -t 0 ] && ! ( : < /dev/tty ) 2>/dev/null; then
         usage
@@ -5982,7 +6008,7 @@ while [ $# -gt 0 ]; do
             case "$DRIVER" in ''|*[!A-Za-z0-9_]*) error_exit "--driver needs a driver name like r8152_oot" ;; esac ;;
         -h|--help|help) usage; exit 0 ;;
         -V|--version|version) echo "LG-USB-2-ETH0 v$VERSION"; exit 0 ;;
-        install|uninstall|enable|disable|apply|revert|reset|status|doctor|report|get-driver|test-driver|speedtest|speed-server|netinfo|traffic|netcheck|update|app-access) CMD=$1 ;;
+        install|uninstall|enable|disable|apply|revert|reset|status|doctor|report|diagnose|get-driver|test-driver|speedtest|speed-server|netinfo|traffic|netcheck|update|app-access) CMD=$1 ;;
         *)
             # speed-server's choice
             if [ "$CMD" = speed-server ] && [ -z "$SERVER_ARG" ]; then SERVER_ARG=$1
@@ -5992,7 +6018,7 @@ while [ $# -gt 0 ]; do
 done
 
 app_lang_sync
-case "$CMD" in status|doctor|report|netcheck) load_settings ;; esac
+case "$CMD" in status|doctor|report|diagnose|netcheck) load_settings ;; esac
 case "$CMD" in
     install) install_fix ;;
     uninstall) uninstall_fix ;;
@@ -6002,6 +6028,7 @@ case "$CMD" in
     revert|reset) revert_now ;;
     status|doctor) if [ "$JSON" = 1 ]; then show_json; else show_status; fi ;;
     report) show_report ;;
+    diagnose) diagnose ;;
     get-driver) get_driver ;;
     test-driver) test_driver ;;
     speedtest) speed_test ;;

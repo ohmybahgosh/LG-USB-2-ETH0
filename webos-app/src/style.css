@@ -72,6 +72,8 @@ footer .right { margin: 0 0 0 auto; }
 .panel-title { font-size: 38px; font-weight: 800; margin-bottom: 20px; }
 .panel-body { font-size: 24px; color: #c9d4cf; }
 .panel-body pre { white-space: pre-wrap; word-break: break-word; font-size: 20px; color: #93a39b; max-height: 520px; overflow: hidden; margin: 0; }
+/* The diagnostics screen: a tall, scrollable block (Up/Down move it) */
+.panel-body pre.diag-scroll { max-height: 760px; overflow-y: auto; font-size: 17px; line-height: 1.35; margin-top: 18px; color: #b7c6bd; }
 .panel-body .qr { display: flex; align-items: center; }
 .panel-body .qr svg { width: 480px; height: 480px; background: #fff; border-radius: 16px; margin-right: 44px; flex: none; }
 .qr-setup svg { width: 340px !important; height: 340px !important; margin-right: 40px !important; }

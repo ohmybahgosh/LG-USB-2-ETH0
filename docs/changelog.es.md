@@ -2,6 +2,12 @@
 
 Los cambios de LG-USB-2-ETH0 en español, para la pantalla Novedades de la aplicación después de una actualización.  La lista completa en inglés: [CHANGELOG.md](../CHANGELOG.md).  Los títulos de sección (`### Added`, `### Fixed`, `### Changed`) quedan en inglés: la aplicación los traduce sola.
 
+## [2.13.0] - 2026-12-28
+
+### Added
+
+- **Un botón de Diagnóstico completo, para no tener que entrar por SSH.**  Cuando algo va mal, la aplicación ahora reúne todo lo que vale la pena enviar en un solo lugar: el informe completo, un registro del kernel recortado (las líneas de USB y Ethernet de `dmesg`) y una comprobación de conexión paso a paso.  Está todo en pantalla para desplazarse con Arriba y Abajo y fotografiarlo, con las direcciones MAC ocultas, así que no hace falta telnet ni línea de comandos para enviar un buen informe de error.  Lo encuentra en Más, junto a Informe para GitHub.
+
 ## [2.12.6] - 2026-12-28
 
 ### Changed

@@ -2,6 +2,12 @@
 
 All notable changes to LG-USB-2-ETH0.  Versions follow [semantic versioning](https://semver.org/).
 
+## [2.13.0] - 2026-12-28
+
+### Added
+
+- **A Full diagnostics button, so you don't have to SSH in.**  When something's wrong, the app can now gather everything worth sharing in one place: the full report, a trimmed kernel log (the USB and Ethernet lines from `dmesg`), and a step-by-step connection check.  It's all on screen to scroll through with Up and Down and photograph, with MAC addresses hidden, so there's no telnet or command line needed to send a good bug report.  Find it under More, next to Report for GitHub.
+
 ## [2.12.6] - 2026-12-28
 
 ### Changed

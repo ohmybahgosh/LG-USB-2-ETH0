@@ -1335,6 +1335,24 @@ test_link_history() {
     check "report: when and what" has "0m ago: lost"
 }
 
+# diagnose: the report, a masked kernel-log excerpt and a connection check, all
+# in one go, for the in-app Full diagnostics button
+test_diagnose() {
+    add_builtin
+    add_usb eth1 1-1 r8152 1 "00:e0:4c:68:00:01"
+    run install -y
+    # a kernel log with USB/Ethernet lines and a MAC the excerpt must hide
+    printf '[   10.000000] usb 1-1: new high-speed USB device number 3\n[   11.000000] r8152_oot 1-1:1.0 eth1: MAC 6c:1f:f7:ab:cd:ef\n[   12.000000] unrelated line about the display panel\n' > "$STATE/dmesg"
+    run diagnose
+    check "includes the report" has "LG-USB-2-ETH0 v"
+    check "has a kernel-log section" has "Kernel log (USB and Ethernet):"
+    check "shows the matching lines" has "r8152_oot"
+    check "drops unrelated lines" lacks "display panel"
+    check "hides the MAC" has "6c:1f:f7:xx:xx:xx"
+    check "no raw MAC" lacks "6c:1f:f7:ab:cd:ef"
+    check "has a connection check" has "Connection check:"
+}
+
 # --eee-off: Energy Efficient Ethernet off with ethtool, when the TV has it
 test_eee_off() {
     add_builtin
@@ -1787,6 +1805,7 @@ t block_updates_undo test_block_updates_undo
 t block_updates_without_hbc test_block_updates_without_hbc
 t block_rechecks test_block_rechecks
 t link_history test_link_history
+t diagnose test_diagnose
 t block_starts_now test_block_starts_now
 t block_remote_support test_block_remote_support
 t eee_off test_eee_off

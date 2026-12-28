@@ -1481,6 +1481,23 @@
                     T('Press OK or BACK to close.'));
             });
         },
+        // The full report plus the recent USB and Ethernet kernel log and a
+        // connection check, on one scrollable screen to photograph and send
+        // when something is wrong, so there's nothing to run by hand.
+        diagnose: function () {
+            if (busy) { return; }
+            busy = true;
+            overlay('busy', T('Full diagnostics'), '<span class="spinner"></span>' + esc(T('Gathering the report, the kernel log and a connection check…')), '');
+            runScript('diagnose', function (ok, out) {
+                busy = false;
+                var text = (out || '').replace(/\x1b\[[0-9;]*m/g, '').trim();
+                if (!text) { text = T('Could not gather diagnostics.'); }
+                overlay('message', T('Full diagnostics'),
+                    '<div>' + esc(T('Everything to share when something is wrong, in one place.  Press Up and Down to scroll, and photograph the screen to send it.  MAC addresses are hidden.')) +
+                    '<pre class="diag-scroll">' + esc(text) + '</pre></div>',
+                    T('Up/Down to scroll.  Press OK or BACK to close.'));
+            });
+        },
         off: function () {
             confirmThen(T('Turn everything off?'), T('This removes the boot hook, gives eth0 back to the built-in port now, undoes every switch (the update blocks included) and deletes everything it kept on the TV: settings, log, history and downloaded drivers.  Removing the app does the same within about a minute, but this is quicker.'), function () {
                 act(T('Turn everything off'), 'uninstall -y --now', null, true);
@@ -1603,6 +1620,16 @@
                 return;
             }
             if (overlayMode === 'message' && Date.now() < wnGuardUntil) { e.preventDefault(); return; }
+            // A long message (the diagnostics screen) scrolls with Up and Down
+            // instead of closing.
+            if (overlayMode === 'message' && (k === KEY.UP || k === KEY.DOWN)) {
+                var sc = $('overlay-body').querySelector('.diag-scroll');
+                if (sc && sc.scrollHeight > sc.clientHeight + 2) {
+                    sc.scrollTop += (k === KEY.DOWN ? 1 : -1) * Math.round(sc.clientHeight * 0.85);
+                    e.preventDefault();
+                    return;
+                }
+            }
             if (k === KEY.ENTER && overlayMode === 'confirm' && onConfirm) {
                 var fn = onConfirm;
                 onConfirm = null;
