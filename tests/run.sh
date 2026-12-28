@@ -1313,10 +1313,12 @@ test_link_history() {
     echo 1 > "$SYS/class/net/eth0/carrier"
     check "notes it back" wait_log "eth0 has its cable link back"
     echo 0 > "$SYS/class/net/eth0/carrier"
-    sleep 3
-    check "a second drop" test "$(grep -c ' lost' "$ROOT/var/lib/webosbrew/lg-usb-2-eth0.links")" = 2
+    check "a second drop" wait_count "eth0 lost its cable link" 2
     echo 1 > "$SYS/class/net/eth0/carrier"
-    sleep 2
+    # Wait for the watcher to record the link coming back before the next
+    # change: otherwise this brief carrier=1 can be overwritten by the
+    # standby drop below before the watcher polls, and the "back" is missed.
+    check "notes it back again" wait_count "eth0 has its cable link back" 2
     # Going to standby: not a drop
     echo "Active Standby" > "$STATE/power_events"
     echo 0 > "$SYS/class/net/eth0/carrier"
