@@ -2,6 +2,12 @@
 
 Los cambios de LG-USB-2-ETH0 en español, para la pantalla Novedades de la aplicación después de una actualización.  La lista completa en inglés: [CHANGELOG.md](../CHANGELOG.md).  Los títulos de sección (`### Added`, `### Fixed`, `### Changed`) quedan en inglés: la aplicación los traduce sola.
 
+## [2.12.5] - 2026-12-28
+
+### Added
+
+- **Controladores para probar en un kernel K8Hp de webOS 22 de 2022.**  El kernel `5.4.96-115.28.1.27.mirima.2` (un OLED-A65, webOS 22) solo lleva integrados el viejo controlador `asix` y `usbnet`, así que no se detecta ni un adaptador Realtek RTL8153 ni un ASIX AX88179 (3908620-sys, #89 y #92).  **Test a new driver** ahora ofrece el `r8152_oot` de Realtek y el propio `ax88179_178a` del kernel, ambos compilados aquí para el kernel exacto del televisor.  Este firmware no está en el archivo EPK, así que la configuración vino del propio televisor (`zcat /proc/config.gz`); los módulos coinciden con el vermagic del kernel e importan solo símbolos que él exporta, pero los desplazamientos de estructuras USB no se verifican, así que todavía necesitan un probador.
+
 ## [2.12.4] - 2026-12-27
 
 ### Added

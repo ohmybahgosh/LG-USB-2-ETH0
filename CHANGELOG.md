@@ -2,6 +2,12 @@
 
 All notable changes to LG-USB-2-ETH0.  Versions follow [semantic versioning](https://semver.org/).
 
+## [2.12.5] - 2026-12-28
+
+### Added
+
+- **Drivers to test on a 2022 webOS 22 K8Hp kernel.**  The `5.4.96-115.28.1.27.mirima.2` kernel (an OLED-A65, webOS 22) ships only the old `asix` driver and `usbnet`, so neither a Realtek RTL8153 nor an ASIX AX88179 adapter is detected (3908620-sys, #89 and #92).  **Test a new driver** now offers Realtek's `r8152_oot` and the kernel's own `ax88179_178a`, both built here against the TV's exact kernel.  This firmware isn't in the EPK archive, so the config came from the TV itself (`zcat /proc/config.gz`); the modules match the kernel's vermagic and import only symbols it exports, but the USB struct offsets aren't checked, so they still need a tester.
+
 ## [2.12.4] - 2026-12-27
 
 ### Added
