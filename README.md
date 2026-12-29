@@ -1121,6 +1121,7 @@ Everyone who has helped build LG-USB-2-ETH0 with code, driver tests, compatibili
   <a href="https://github.com/yurix67rem" title="yurix67rem: 4 compatibility reports, 1 bug report or idea"><img src="https://avatars.githubusercontent.com/u/285026565?v=4&amp;s=96" width="48" height="48" alt="yurix67rem"></a>
   <a href="https://github.com/romansat" title="romansat: 1 compatibility report, 1 bug report or idea, 1 discussion"><img src="https://avatars.githubusercontent.com/u/94401139?v=4&amp;s=96" width="48" height="48" alt="romansat"></a>
   <a href="https://github.com/fatfingers" title="fatfingers: 2 compatibility reports"><img src="https://avatars.githubusercontent.com/u/39812282?v=4&amp;s=96" width="48" height="48" alt="fatfingers"></a>
+  <a href="https://github.com/tapmal5-commits" title="tapmal5-commits: 2 compatibility reports"><img src="https://avatars.githubusercontent.com/u/252130522?v=4&amp;s=96" width="48" height="48" alt="tapmal5-commits"></a>
   <a href="https://github.com/tkoucinauci" title="tkoucinauci: 2 compatibility reports"><img src="https://avatars.githubusercontent.com/u/37084837?v=4&amp;s=96" width="48" height="48" alt="tkoucinauci"></a>
   <a href="https://github.com/wouterdedroog" title="wouterdedroog: 2 compatibility reports"><img src="https://avatars.githubusercontent.com/u/24954095?v=4&amp;s=96" width="48" height="48" alt="wouterdedroog"></a>
   <a href="https://github.com/artemisxrpg" title="artemisxrpg: 1 compatibility report"><img src="https://avatars.githubusercontent.com/u/74358884?v=4&amp;s=96" width="48" height="48" alt="artemisxrpg"></a>
@@ -1134,7 +1135,6 @@ Everyone who has helped build LG-USB-2-ETH0 with code, driver tests, compatibili
   <a href="https://github.com/raphaelflame96-spec" title="raphaelflame96-spec: 1 discussion"><img src="https://avatars.githubusercontent.com/u/371607509?v=4&amp;s=96" width="48" height="48" alt="raphaelflame96-spec"></a>
   <a href="https://github.com/sakshambhattrai" title="sakshambhattrai: 1 compatibility report"><img src="https://avatars.githubusercontent.com/u/100450885?v=4&amp;s=96" width="48" height="48" alt="sakshambhattrai"></a>
   <a href="https://github.com/SteadVex" title="SteadVex: 1 compatibility report"><img src="https://avatars.githubusercontent.com/u/22118749?v=4&amp;s=96" width="48" height="48" alt="SteadVex"></a>
-  <a href="https://github.com/tapmal5-commits" title="tapmal5-commits: 1 compatibility report"><img src="https://avatars.githubusercontent.com/u/252130522?v=4&amp;s=96" width="48" height="48" alt="tapmal5-commits"></a>
   <a href="https://github.com/tosomax" title="tosomax: 1 compatibility report"><img src="https://avatars.githubusercontent.com/u/155764036?v=4&amp;s=96" width="48" height="48" alt="tosomax"></a>
   <a href="https://github.com/zheskov-art" title="zheskov-art: 1 compatibility report"><img src="https://avatars.githubusercontent.com/u/247677814?v=4&amp;s=96" width="48" height="48" alt="zheskov-art"></a>
 </p>
@@ -1160,6 +1160,7 @@ Everyone who has helped build LG-USB-2-ETH0 with code, driver tests, compatibili
 - **[yurix67rem](https://github.com/yurix67rem)**: 4 compatibility reports, 1 bug report or idea
 - **[romansat](https://github.com/romansat)**: 1 compatibility report, 1 bug report or idea, 1 discussion
 - **[fatfingers](https://github.com/fatfingers)**: 2 compatibility reports
+- **[tapmal5-commits](https://github.com/tapmal5-commits)**: 2 compatibility reports
 - **[tkoucinauci](https://github.com/tkoucinauci)**: 2 compatibility reports
 - **[wouterdedroog](https://github.com/wouterdedroog)**: 2 compatibility reports
 - **[artemisxrpg](https://github.com/artemisxrpg)**: 1 compatibility report
@@ -1173,7 +1174,6 @@ Everyone who has helped build LG-USB-2-ETH0 with code, driver tests, compatibili
 - **[raphaelflame96-spec](https://github.com/raphaelflame96-spec)**: 1 discussion
 - **[sakshambhattrai](https://github.com/sakshambhattrai)**: 1 compatibility report
 - **[SteadVex](https://github.com/SteadVex)**: 1 compatibility report
-- **[tapmal5-commits](https://github.com/tapmal5-commits)**: 1 compatibility report
 - **[tosomax](https://github.com/tosomax)**: 1 compatibility report
 - **[zheskov-art](https://github.com/zheskov-art)**: 1 compatibility report
 <!-- thanks:end -->
