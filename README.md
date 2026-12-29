@@ -1118,6 +1118,7 @@ Everyone who has helped build LG-USB-2-ETH0 with code, driver tests, compatibili
   <a href="https://github.com/mnksauce" title="mnksauce: 1 driver test"><img src="https://avatars.githubusercontent.com/u/137603?v=4&amp;s=96" width="48" height="48" alt="mnksauce"></a>
   <a href="https://github.com/ruarimcgill-afk" title="ruarimcgill-afk: 1 driver test"><img src="https://avatars.githubusercontent.com/u/374864867?v=4&amp;s=96" width="48" height="48" alt="ruarimcgill-afk"></a>
   <a href="https://github.com/sodasoba1" title="sodasoba1: 1 driver test"><img src="https://avatars.githubusercontent.com/u/78702593?v=4&amp;s=96" width="48" height="48" alt="sodasoba1"></a>
+  <a href="https://github.com/stevenrinard" title="stevenrinard: 1 driver test"><img src="https://avatars.githubusercontent.com/u/368786973?v=4&amp;s=96" width="48" height="48" alt="stevenrinard"></a>
   <a href="https://github.com/yurix67rem" title="yurix67rem: 4 compatibility reports, 1 bug report or idea"><img src="https://avatars.githubusercontent.com/u/285026565?v=4&amp;s=96" width="48" height="48" alt="yurix67rem"></a>
   <a href="https://github.com/romansat" title="romansat: 1 compatibility report, 1 bug report or idea, 1 discussion"><img src="https://avatars.githubusercontent.com/u/94401139?v=4&amp;s=96" width="48" height="48" alt="romansat"></a>
   <a href="https://github.com/fatfingers" title="fatfingers: 2 compatibility reports"><img src="https://avatars.githubusercontent.com/u/39812282?v=4&amp;s=96" width="48" height="48" alt="fatfingers"></a>
@@ -1157,6 +1158,7 @@ Everyone who has helped build LG-USB-2-ETH0 with code, driver tests, compatibili
 - **[mnksauce](https://github.com/mnksauce)**: 1 driver test
 - **[ruarimcgill-afk](https://github.com/ruarimcgill-afk)**: 1 driver test
 - **[sodasoba1](https://github.com/sodasoba1)**: 1 driver test
+- **[stevenrinard](https://github.com/stevenrinard)**: 1 driver test
 - **[yurix67rem](https://github.com/yurix67rem)**: 4 compatibility reports, 1 bug report or idea
 - **[romansat](https://github.com/romansat)**: 1 compatibility report, 1 bug report or idea, 1 discussion
 - **[fatfingers](https://github.com/fatfingers)**: 2 compatibility reports
