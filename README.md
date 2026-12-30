@@ -1138,6 +1138,7 @@ Everyone who has helped build LG-USB-2-ETH0 with code, driver tests, compatibili
   <a href="https://github.com/sakshambhattrai" title="sakshambhattrai: 1 compatibility report"><img src="https://avatars.githubusercontent.com/u/100450885?v=4&amp;s=96" width="48" height="48" alt="sakshambhattrai"></a>
   <a href="https://github.com/SteadVex" title="SteadVex: 1 compatibility report"><img src="https://avatars.githubusercontent.com/u/22118749?v=4&amp;s=96" width="48" height="48" alt="SteadVex"></a>
   <a href="https://github.com/tosomax" title="tosomax: 1 compatibility report"><img src="https://avatars.githubusercontent.com/u/155764036?v=4&amp;s=96" width="48" height="48" alt="tosomax"></a>
+  <a href="https://github.com/ZeoKen" title="ZeoKen: 1 bug report or idea"><img src="https://avatars.githubusercontent.com/u/53587636?v=4&amp;s=96" width="48" height="48" alt="ZeoKen"></a>
   <a href="https://github.com/zheskov-art" title="zheskov-art: 1 compatibility report"><img src="https://avatars.githubusercontent.com/u/247677814?v=4&amp;s=96" width="48" height="48" alt="zheskov-art"></a>
 </p>
 
@@ -1178,6 +1179,7 @@ Everyone who has helped build LG-USB-2-ETH0 with code, driver tests, compatibili
 - **[sakshambhattrai](https://github.com/sakshambhattrai)**: 1 compatibility report
 - **[SteadVex](https://github.com/SteadVex)**: 1 compatibility report
 - **[tosomax](https://github.com/tosomax)**: 1 compatibility report
+- **[ZeoKen](https://github.com/ZeoKen)**: 1 bug report or idea
 - **[zheskov-art](https://github.com/zheskov-art)**: 1 compatibility report
 <!-- thanks:end -->
 
