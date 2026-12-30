@@ -2,6 +2,12 @@
 
 All notable changes to LG-USB-2-ETH0.  Versions follow [semantic versioning](https://semver.org/).
 
+## [2.13.2] - 2026-12-29
+
+### Changed
+
+- **The webOS 5 jimna.1 K6Lp ASIX driver is confirmed working, and now offered to everyone.**  The experimental `ax88179_178a` for the `4.4.84-612.40.jimna.1` (K6Lp) kernel was confirmed on a 2020 UN6950 (65UN6950ZUA): an ASIX AX88179 came up as `eth0` at 1000 Mbit/s with an address and ping (stevenrinard, #100).  It's moved from "needs a tester" to a known driver, so **Faster driver** and `get-driver` now offer it on that kernel.
+
 ## [2.13.1] - 2026-12-28
 
 ### Changed

@@ -380,6 +380,7 @@ Adapters confirmed on a real TV.  Plain links: no affiliate codes, no sponsorshi
 | ASIX AX88179 adapter ([#89](https://github.com/ohmybahgosh/LG-USB-2-ETH0/issues/89), [#93](https://github.com/ohmybahgosh/LG-USB-2-ETH0/issues/93)) | ASIX AX88179/178A (`0b95:1790`) | Konka OLED-A65 (not an LG), webOS 22, USB 2.0 port | Works with `ax88179_178a` from **Faster driver**, built here for this kernel (which ships no AX88179 driver) from the TV's own config.  Made `eth0`, online at 1000 Mbit/s |
 | RTL8153 adapter (UA3-45-13BK) ([#92](https://github.com/ohmybahgosh/LG-USB-2-ETH0/issues/92), [#94](https://github.com/ohmybahgosh/LG-USB-2-ETH0/issues/94)) | Realtek RTL8153 (`0bda:8153`) | Konka OLED-A65 (not an LG), webOS 22, USB 2.0 port | Works with `r8152_oot` from **Faster driver**, built here for this kernel (which has no built-in Realtek driver) from the TV's own config.  Made `eth0`, online at 1000 Mbit/s |
 | ASIX AX88179 adapter ([#97](https://github.com/ohmybahgosh/LG-USB-2-ETH0/issues/97)) | ASIX AX88179/178A (`0b95:1790`) | 2024 B4 (OLED65B46LA), webOS 24 | Works with `ax88179_178a` from **Faster driver**, built here for this kernel (which ships no AX88179 driver).  Made `eth0`, online at 1000 Mbit/s |
+| ASIX AX88179 adapter ([#100](https://github.com/ohmybahgosh/LG-USB-2-ETH0/issues/100)) | ASIX AX88179/178A (`0b95:1790`) | 2020 UN6950 (65UN6950ZUA), webOS 5 | Works with `ax88179_178a` from **Faster driver**, built here for this kernel (which ships no AX88179 driver).  Made `eth0`, online at 1000 Mbit/s |
 | ASIX AX88179 adapter ([#71](https://github.com/ohmybahgosh/LG-USB-2-ETH0/issues/71)) | ASIX AX88179/178A (`0b95:1790`) | 2021 G1 (OLED65G1PTZ), webOS 6, USB 2.0 port | Works out of the box on the TV's own `ax88179_178a` driver, made `eth0`, and settings show the wired connection and apps play.  224 Mbit/s down, 237 up, 5 ms |
 | RTL8153 adapter ([#43](https://github.com/ohmybahgosh/LG-USB-2-ETH0/issues/43)) | Realtek RTL8153 (`0bda:8153`) | 2018 UK6300 (65UK6300PLB), webOS 4, USB 2.0 port | Works with `r8152_oot` from **Faster driver**, built here for that TV's kernel, since its own `r8152` is too old for it.  297 Mbit/s down, 331 up, 9 ms, and settings show the wired connection |
 | RTL8153 adapter ([#50](https://github.com/ohmybahgosh/LG-USB-2-ETH0/issues/50)) | Realtek RTL8153 (`0bda:8153`) | 2025 G5 (OLED83G54LW), webOS 25, USB 2.0 port | Works with `r8152_oot` from `get-driver`.  308 Mbit/s down, 324 up, 5 ms, and settings show the wired connection |
@@ -492,7 +493,7 @@ Have a module for a different kernel?  `install --module /full/path/driver.ko` w
 
 ### More drivers on the way
 
-**354 more drivers are built and waiting for testers.**  They're built from LG's own kernel source (or the matching mainline Linux release, for the few models whose webOS 26 source LG hasn't published yet) with each TV's own config, the same way DonZoomik built his, and checked: the exact kernel version, and every symbol they use is in the TV's kernel.  None has run on a TV yet.  Once someone with that TV reports one working, it moves to **Faster driver** for everyone with that kernel.
+**353 more drivers are built and waiting for testers.**  They're built from LG's own kernel source (or the matching mainline Linux release, for the few models whose webOS 26 source LG hasn't published yet) with each TV's own config, the same way DonZoomik built his, and checked: the exact kernel version, and every symbol they use is in the TV's kernel.  None has run on a TV yet.  Once someone with that TV reports one working, it moves to **Faster driver** for everyone with that kernel.
 
 | Kernel (`uname -r`) | TVs | Drivers |
 |---|---|---|
@@ -513,7 +514,7 @@ Every kernel in the list also has `dm9601` (Davicom DM9601) and `lan78xx` (Micro
 On Realtek-chip TVs, one kernel name runs on several chips with different configs, so there's a build per chip, and `test-driver` picks yours.  How they're built: [docs/driver-build.md](docs/driver-build.md).
 
 <details>
-<summary><b>All 354 drivers: 55 kernels, 21 Realtek chips and LG's own chips, from webOS 3.5 to webOS 26</b></summary>
+<summary><b>All 353 drivers: 55 kernels, 21 Realtek chips and LG's own chips, from webOS 3.5 to webOS 26</b></summary>
 
 <br>
 
@@ -646,7 +647,7 @@ Each chip links to its folder in [lg-webos-usb-drivers](https://github.com/ohmyb
 | Kernel (`uname -r`) | Chips | Realtek | ASIX | Others |
 |---|---|:-:|:-:|---|
 | `4.4.84-612.jcl4tv.40` | [K6Lp](https://github.com/ohmybahgosh/lg-webos-usb-drivers/tree/main/experimental/4.4.84-612.jcl4tv.40-k6lp) | yes |  | Davicom DM9601, Microchip LAN78xx |
-| `4.4.84-612.40.jimna.1` | [K6Lp](https://github.com/ohmybahgosh/lg-webos-usb-drivers/tree/main/experimental/4.4.84-612.40.jimna.1-k6lp), [K6Hp](https://github.com/ohmybahgosh/lg-webos-usb-drivers/tree/main/experimental/4.4.84-612.40.jimna.1-k6hp) | yes | yes | Davicom DM9601, Microchip LAN78xx |
+| `4.4.84-612.40.jimna.1` | [K6Lp](https://github.com/ohmybahgosh/lg-webos-usb-drivers/tree/main/experimental/4.4.84-612.40.jimna.1-k6lp), [K6Hp](https://github.com/ohmybahgosh/lg-webos-usb-drivers/tree/main/experimental/4.4.84-612.40.jimna.1-k6hp) | yes |  | Davicom DM9601, Microchip LAN78xx |
 | `4.4.84-612.21.6.jardine.2` | [K6Lp](https://github.com/ohmybahgosh/lg-webos-usb-drivers/tree/main/experimental/4.4.84-612.21.6.jardine.2-k6lp), [K6Hp](https://github.com/ohmybahgosh/lg-webos-usb-drivers/tree/main/experimental/4.4.84-612.21.6.jardine.2-k6hp) | yes | yes | Davicom DM9601, Microchip LAN78xx |
 | `4.4.84-611.japoon.14` | [K6Lp](https://github.com/ohmybahgosh/lg-webos-usb-drivers/tree/main/experimental/4.4.84-611.japoon.14-k6lp) | yes | yes | Davicom DM9601, Microchip LAN78xx |
 | `4.4.84-219.jcl4tvmr.6` | [O208K](https://github.com/ohmybahgosh/lg-webos-usb-drivers/tree/main/experimental/4.4.84-219.jcl4tvmr.6-o208k) | yes | yes | Davicom DM9601, Microchip LAN78xx |

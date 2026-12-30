@@ -2,6 +2,12 @@
 
 Los cambios de LG-USB-2-ETH0 en español, para la pantalla Novedades de la aplicación después de una actualización.  La lista completa en inglés: [CHANGELOG.md](../CHANGELOG.md).  Los títulos de sección (`### Added`, `### Fixed`, `### Changed`) quedan en inglés: la aplicación los traduce sola.
 
+## [2.13.2] - 2026-12-29
+
+### Changed
+
+- **El controlador ASIX del K6Lp de webOS 5 (jimna.1) está confirmado, y ahora se ofrece a todos.**  El experimental `ax88179_178a` para el kernel `4.4.84-612.40.jimna.1` (K6Lp) se confirmó en un UN6950 de 2020 (65UN6950ZUA): un adaptador ASIX AX88179 subió como `eth0` a 1000 Mbit/s con dirección y ping (stevenrinard, #100).  Pasa de "necesita un probador" a un controlador conocido, así que **Faster driver** y `get-driver` ahora lo ofrecen en ese kernel.
+
 ## [2.13.1] - 2026-12-28
 
 ### Changed

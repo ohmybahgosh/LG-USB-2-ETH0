@@ -12,7 +12,7 @@
 # Usage: sh LG-USB-2-ETH0.sh [command] [options]
 #        Run with no arguments for the menu, or with --help for everything.
 
-VERSION="2.13.1"
+VERSION="2.13.2"
 
 # === Color Codes ===
 # Off when the output isn't a terminal (logs, pasted reports) or NO_COLOR is set
@@ -62,7 +62,7 @@ DRIVER_DIR="${LGU2E_ROOT}/home/root/lg-usb-2-eth0/drivers"
 # fixed commit.  test-driver only ever loads one until the next restart.
 # How the test went is kept across a restart, so a test that froze the TV
 # is still reported.
-EXPERIMENTAL_URL="https://raw.githubusercontent.com/ohmybahgosh/lg-webos-usb-drivers/f3d417135541be12197071820c5ace317525b95c/experimental"
+EXPERIMENTAL_URL="https://raw.githubusercontent.com/ohmybahgosh/lg-webos-usb-drivers/5161f01c67f9afdeb4545b8967b449ad3dfad84f/experimental"
 DRVTEST_FILE="${LGU2E_ROOT}/var/lib/webosbrew/lg-usb-2-eth0.drvtest"
 DRVTEST_FORM="https://github.com/ohmybahgosh/LG-USB-2-ETH0/issues/new?template=driver-test.yml"
 # DonZoomik's own boot hook for r8152_oot, which does the same job as --module
@@ -3049,11 +3049,11 @@ TESTED_DRIVERS="4.4.84-612.jcl4tv.40 k6lp r8152.ko 90bb0e88c56b405e730af673c9309
 5.4.96-115.28.1.27.mirima.2 k8hp ax88179_178a.ko 4e59b942047b3b899764fcb1c40084177cc143dab629fc63d1a7a7db8056f260
 5.4.96-115.28.1.27.mirima.2 k8hp r8152_oot.ko 0305a62fe89c64eda2e28c056c76cd16f8254003ae50836b7fd3f13eaaf50fb5
 5.4.268-223.29.okapi.5 k24 ax88179_178a.ko e967c6fd76393e905e27f1c93e26f6f132f65a78a556283e1a32fce2f5508001
-4.4.84-612.40.jimna.1 k6lp r8152_oot.ko c9cba7d0ad937c35ec6d32b9165575cc55522e44a5cef129222ff1c4f9ef03a2"
+4.4.84-612.40.jimna.1 k6lp r8152_oot.ko c9cba7d0ad937c35ec6d32b9165575cc55522e44a5cef129222ff1c4f9ef03a2
+4.4.84-612.40.jimna.1 k6lp ax88179_178a.ko 9958af77d87cf20226faaaea62a978c5166cdd8ed49348d09746bee3ab4a9ad3"
 
 EXPERIMENTAL_DRIVERS="5.4.96-307 - r8152_oot.ko 8cbc4e1472de11d3720c36180e717a6dd95ca5d7875fb813febde6af44d927da
 4.4.84-612.40.jimna.1 k6lp r8152.ko 388d01ae3d8d58ca7eb82e161bd5675e9d9f2be490a02c2f5c86c42be94edd8e
-4.4.84-612.40.jimna.1 k6lp ax88179_178a.ko 9958af77d87cf20226faaaea62a978c5166cdd8ed49348d09746bee3ab4a9ad3
 4.4.84-612.21.6.jardine.2 k6lp r8152.ko f4c84da8cf2cf24ec50daede4ff82f36112d745e59a3d3eef65de9a5edbc7c87
 4.4.84-612.21.6.jardine.2 k6lp ax88179_178a.ko 36dfa2e1b4af251da8a0fa8d928cbd0e39307b4cb81d0516c41eca55342f9634
 5.4.268-294.24.papikonda.2 k24n r8152_oot.ko 9d9a23b5c2384c9ec93c78a750f1b33e8ca73120f2dca9d826d0b77f274baeda
