@@ -12,7 +12,7 @@
 # Usage: sh LG-USB-2-ETH0.sh [command] [options]
 #        Run with no arguments for the menu, or with --help for everything.
 
-VERSION="2.13.4"
+VERSION="2.13.5"
 
 # === Color Codes ===
 # Off when the output isn't a terminal (logs, pasted reports) or NO_COLOR is set
@@ -5747,6 +5747,9 @@ update_app() {
         error_exit "The download is the wrong size.  The file was deleted and nothing changed."
     fi
     mv -f "$_ipk.part" "$_ipk"
+    # The boot hook is symlinked to this same path, so the reinstall below
+    # points it at the new script; the job restarts the watcher on it (#102).
+    _newself=$(self_path)
     _job="i=0
 luna-send -n 1 luna://com.webos.appInstallService/dev/install '{\"id\":\"$APP_ID\",\"ipkUrl\":\"$_ipk\"}'
 while [ \$i -lt 45 ]; do
@@ -5758,6 +5761,7 @@ rm -f '$_ipk'
 if [ \$i -lt 45 ]; then
     echo 'Updated the app to $LATEST_VERSION.'
     luna-send -n 1 luna://com.webos.applicationManager/launch '{\"id\":\"$APP_ID\"}' >/dev/null
+    [ -f '$_newself' ] && sh '$_newself' _restart-watcher >/dev/null 2>&1
 else
     echo 'The app update to $LATEST_VERSION did not finish.  The current version stays installed.'
 fi"
@@ -5800,7 +5804,13 @@ update_script() {
             || { rm -f "$_new" "$_dst.new"; error_exit "Couldn't write $_dst."; }
     done
     rm -f "$_new"
-    success "Updated to $LATEST_VERSION.  Your settings and boot hook are unchanged."
+    # Restart the background watcher so the new code runs now, not at the next
+    # reboot: the running job is still the old script until this (#102).
+    # load_settings first, since the update command doesn't, so start_watcher
+    # sees the real WATCH/DRIVER/... and doesn't skip the restart.
+    load_settings
+    start_watcher full
+    success "Updated to $LATEST_VERSION.  Your settings are unchanged, and the background job is now running the new version."
 }
 
 # The last speed test as a line for the report, or nothing
@@ -6062,7 +6072,7 @@ while [ $# -gt 0 ]; do
             case "$DRIVER" in ''|*[!A-Za-z0-9_]*) error_exit "--driver needs a driver name like r8152_oot" ;; esac ;;
         -h|--help|help) usage; exit 0 ;;
         -V|--version|version) echo "LG-USB-2-ETH0 v$VERSION"; exit 0 ;;
-        install|uninstall|enable|disable|apply|revert|reset|status|doctor|report|diagnose|get-driver|test-driver|speedtest|speed-server|netinfo|traffic|netcheck|update|app-access) CMD=$1 ;;
+        install|uninstall|enable|disable|apply|revert|reset|status|doctor|report|diagnose|get-driver|test-driver|speedtest|speed-server|netinfo|traffic|netcheck|update|app-access|_restart-watcher) CMD=$1 ;;
         *)
             # speed-server's choice
             if [ "$CMD" = speed-server ] && [ -z "$SERVER_ARG" ]; then SERVER_ARG=$1
@@ -6091,6 +6101,10 @@ case "$CMD" in
     traffic) traffic ;;
     netcheck) net_check ;;
     update) if [ "$CHECK_ONLY" = 1 ]; then update_check; else update_now; fi ;;
+    # Internal: after an app update the boot hook already points at the new
+    # script (it's symlinked), so just stop the old watcher and start a fresh
+    # one on the new code, without a reboot (#102).  Used by update_app.
+    _restart-watcher) load_settings; start_watcher full ;;
     app-access) app_access ;;
     "") main_menu ;;
 esac

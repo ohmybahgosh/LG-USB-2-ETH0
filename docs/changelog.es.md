@@ -2,6 +2,12 @@
 
 Los cambios de LG-USB-2-ETH0 en español, para la pantalla Novedades de la aplicación después de una actualización.  La lista completa en inglés: [CHANGELOG.md](../CHANGELOG.md).  Los títulos de sección (`### Added`, `### Fixed`, `### Changed`) quedan en inglés: la aplicación los traduce sola.
 
+## [2.13.5] - 2026-12-31
+
+### Changed
+
+- **Actualizar ahora reinicia el vigilante en segundo plano, así que una corrección surte efecto enseguida en vez de en el siguiente reinicio.**  Antes de esto, actualizar la aplicación (o el script) dejaba el vigilante ya en marcha con el código antiguo hasta reiniciar el televisor o cambiar un ajuste, así que una corrección como la recuperación tras la espera de 2.13.4 no se activaba solo con actualizar.  Ahora una actualización detiene el vigilante antiguo y arranca uno nuevo con la versión nueva; el hook de arranque es un enlace simbólico al script instalado, así que el reinicio siempre ejecuta el código al que acabas de actualizar (gracias a ZeoKen por notar que el vigilante seguía con la versión antigua tras una actualización, #102).
+
 ## [2.13.4] - 2026-12-31
 
 ### Fixed

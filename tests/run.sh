@@ -3085,15 +3085,34 @@ test_update_check() {
 }
 
 test_update_script() {
+    add_builtin
+    add_usb eth1 1-1 ax88179_178a 1 "00:0e:c6:00:00:02" 0b95 1790
     cp "$SCRIPT" "$SB/copy.sh"
     sed 's/^VERSION=.*/VERSION="9.9"/' "$SCRIPT" > "$SB/new.sh"
     release 9.9.0 "$SB/new.sh"
     local SCRIPT="$SB/copy.sh"
+    # A running watcher, so we can see the update stop it and start a fresh
+    # one on the new code (#102)
+    run install -y --watch
+    check "installed" rc_is 0
+    run_hook
+    check "boot swaps" wait_log "Done: the USB adapter is eth0"
+    local p1; p1=$(cat "$ROOT/tmp/lg-usb-2-eth0/lg-usb-2-eth0.pid" 2>/dev/null)
+    check "watcher running" sh -c "[ -n '$p1' ] && kill -0 $p1 2>/dev/null"
     run update -y
     check "exit 0" rc_is 0
     check "says updated" has "Updated to 9.9.0"
     check "replaced itself" grep -q '^VERSION="9.9"' "$SB/copy.sh"
     check "still runs" sh -n "$SB/copy.sh"
+    # The watcher came back on a new pid (restarted on the new version)
+    local i=0 p2=""
+    while [ $i -lt 40 ]; do
+        p2=$(cat "$ROOT/tmp/lg-usb-2-eth0/lg-usb-2-eth0.pid" 2>/dev/null)
+        [ -n "$p2" ] && [ "$p2" != "$p1" ] && kill -0 "$p2" 2>/dev/null && break
+        sleep 0.2; i=$((i + 1))
+    done
+    check "watcher restarted on the new code" sh -c "[ -n '$p2' ] && [ '$p2' != '$p1' ] && kill -0 $p2 2>/dev/null"
+    stop_bg
     run update -y
     check "then up to date" has "Up to date (9.9)"
 }
@@ -3122,6 +3141,16 @@ test_update_app() {
     local SCRIPT="$app/assets/lg-usb-2-eth0.sh"
     run update --check --json
     check "knows it's the app" json_ok "$OUT" "d['kind'] == 'app' and d['current'] == '2.3.0' and d['newer'] is True"
+    # A running watcher, so we can see the app update restart it on the new
+    # code without a reboot (#102).  The boot hook is symlinked to the app's
+    # own script, so a reinstall already points it at the new version.
+    add_builtin
+    add_usb eth1 1-1 ax88179_178a 1 "00:0e:c6:00:00:03" 0b95 1790
+    run install -y --watch
+    run_hook
+    check "boot swaps" wait_log "Done: the USB adapter is eth0"
+    local p1; p1=$(cat "$ROOT/tmp/lg-usb-2-eth0/lg-usb-2-eth0.pid" 2>/dev/null)
+    check "watcher running" sh -c "[ -n '$p1' ] && kill -0 $p1 2>/dev/null"
     run update -y
     check "exit 0" rc_is 0
     check "checked the download" has "Installing 2.4.0 now"
@@ -3130,6 +3159,15 @@ test_update_app() {
     check "installed through the app installer" grep -q "appInstallService/dev/install" "$STATE/luna.log"
     check "opened the app again" grep -q "applicationManager/launch" "$STATE/luna.log"
     check "logged it" grep -q "Updated the app to 2.4.0" "$LOG"
+    # The watcher came back on a new pid, running the freshly installed code
+    local j=0 p2=""
+    while [ $j -lt 40 ]; do
+        p2=$(cat "$ROOT/tmp/lg-usb-2-eth0/lg-usb-2-eth0.pid" 2>/dev/null)
+        [ -n "$p2" ] && [ "$p2" != "$p1" ] && kill -0 "$p2" 2>/dev/null && break
+        sleep 0.2; j=$((j + 1))
+    done
+    check "watcher restarted after the app update" sh -c "[ -n '$p2' ] && [ '$p2' != '$p1' ] && kill -0 $p2 2>/dev/null"
+    stop_bg
     check "cleaned up the download" sh -c "! ls '$ROOT'/tmp/lg-usb-2-eth0/lg-usb-2-eth0-update.ipk* 2>/dev/null | grep -q ."
 }
 

@@ -2,6 +2,12 @@
 
 All notable changes to LG-USB-2-ETH0.  Versions follow [semantic versioning](https://semver.org/).
 
+## [2.13.5] - 2026-12-31
+
+### Changed
+
+- **Updating now restarts the background watcher, so a fix takes effect right away instead of at the next reboot.**  Before this, updating the app (or the script) left the already-running watcher on the old code until the TV restarted or a setting changed, so a fix like 2.13.4's standby recovery wouldn't kick in just from updating.  An update now stops the old watcher and starts a fresh one on the new version; the boot hook is symlinked to the installed script, so the restart always runs the code you just updated to (thanks to ZeoKen for catching that the watcher kept running the old version after an update, #102).
+
 ## [2.13.4] - 2026-12-31
 
 ### Fixed
