@@ -1366,24 +1366,23 @@ test_wake_reset_ax88179() {
     run_hook
     check "boot swaps" wait_log "Done: the USB adapter is eth0"
     echo "2: eth0 inet 192.168.1.42/24" > "$STATE/addr"
-    printf 'default via 192.168.1.1 dev eth0\n' > "$STATE/route"
+    # eth0 is dead on wake, so webOS has moved the default route to Wi-Fi: the
+    # fix must not depend on eth0 being the default route
+    printf 'default via 192.168.1.1 dev wlan0\n' > "$STATE/route"
     touch "$STATE/dhcp_on_up"
     sleep 2
-    # A normal reconnect, TCP fine: the watcher leaves the link alone
+    # A normal link blip, TCP fine: the watcher probes but leaves it alone
     : > "$STATE/ip.log"
-    echo 0 > "$SYS/class/net/eth0/carrier"
-    check "notes the drop" wait_log "eth0 lost its cable link"
-    echo 1 > "$SYS/class/net/eth0/carrier"
-    check "notes it back" wait_log "eth0 has its cable link back"
-    sleep 1
+    echo 1 > "$SYS/class/net/eth0/carrier_changes"
+    sleep 2
     check "no reset when it works" test "$(grep -c 'resetting ax88179_178a' "$LOG")" = 0
     check "didn't touch the link" test "$(grep -c 'link set dev eth0 down' "$STATE/ip.log")" = 0
-    # A standby wake: the adapter is up but TCP and DNS are dead
+    # A standby wake: the drop was too short to be polled (carrier never seen
+    # at 0), the adapter is up but TCP and DNS are dead.  carrier_changes still
+    # moved, so the watcher catches it even though the drop slipped past
     touch "$STATE/no_204"; echo speed.cloudflare.com > "$STATE/dead"
     : > "$STATE/ip.log"
-    echo 0 > "$SYS/class/net/eth0/carrier"
-    sleep 2
-    echo 1 > "$SYS/class/net/eth0/carrier"
+    echo 3 > "$SYS/class/net/eth0/carrier_changes"
     check "resets the dead adapter" wait_log "TCP is dead after wake: resetting ax88179_178a"
     # It's fixed now, so the re-check passes and it settles
     rm -f "$STATE/no_204" "$STATE/dead"

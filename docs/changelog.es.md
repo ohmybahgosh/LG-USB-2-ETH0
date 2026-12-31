@@ -2,6 +2,12 @@
 
 Los cambios de LG-USB-2-ETH0 en español, para la pantalla Novedades de la aplicación después de una actualización.  La lista completa en inglés: [CHANGELOG.md](../CHANGELOG.md).  Los títulos de sección (`### Added`, `### Fixed`, `### Changed`) quedan en inglés: la aplicación los traduce sola.
 
+## [2.13.4] - 2026-12-31
+
+### Fixed
+
+- **La recuperación del ASIX tras la espera de 2.13.3 ahora sí se activa.**  La recuperación añadida en 2.13.3 se perdía el despertar en la práctica: la caída del enlace al despertar dura solo unos segundos, así que sondear el cable cada 5 segundos podía pasarla por alto, y solo actuaba cuando eth0 seguía siendo la ruta por defecto, lo cual no ocurre una vez que webOS abandona el adaptador muerto y pasa al Wi-Fi.  Ahora vigila el contador `carrier_changes` del kernel, que no puede perderse una caída corta, y prueba la conexión atada al propio eth0, así que detecta el despertar y recupera el adaptador use la conexión que use el televisor (gracias a ZeoKen por probarlo en un C1 y señalar ambos fallos, #102).
+
 ## [2.13.3] - 2026-12-30
 
 ### Fixed

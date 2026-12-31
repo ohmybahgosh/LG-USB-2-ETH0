@@ -12,7 +12,7 @@
 # Usage: sh LG-USB-2-ETH0.sh [command] [options]
 #        Run with no arguments for the menu, or with --help for everything.
 
-VERSION="2.13.3"
+VERSION="2.13.4"
 
 # === Color Codes ===
 # Off when the output isn't a terminal (logs, pasted reports) or NO_COLOR is set
@@ -2324,14 +2324,15 @@ link_seen() {
     fi
 }
 
-# A short TCP fetch over the default route, to tell a working connection from
-# one where ping and DHCP answer but TCP and DNS are dead.  Same endpoints as
-# the connection check, so no new host.
+# A short TCP fetch bound to eth0, to tell a working connection from one where
+# ping and DHCP answer but TCP and DNS are dead.  Bound to eth0 with
+# --interface so it tests the cable even when webOS has moved the default route
+# to Wi-Fi while eth0 is dead.  Same endpoints as the connection check.
 eth0_tcp_ok() {
-    case "$(curl -s -o /dev/null --max-time 4 -w '%{http_code}' "$NET_CHECK_URL" 2>/dev/null)" in
+    case "$(curl -s -o /dev/null --max-time 4 --interface eth0 -w '%{http_code}' "$NET_CHECK_URL" 2>/dev/null)" in
         204|200) return 0 ;;
     esac
-    case "$(curl -s -o /dev/null --max-time 4 -w '%{http_code}' "$SPEED_URL/__down?bytes=0" 2>/dev/null)" in
+    case "$(curl -s -o /dev/null --max-time 4 --interface eth0 -w '%{http_code}' "$SPEED_URL/__down?bytes=0" 2>/dev/null)" in
         200) return 0 ;;
     esac
     return 1
@@ -2341,13 +2342,12 @@ eth0_tcp_ok() {
 # ax88179_178a driver's resume doesn't run the full reset, so checksum offload
 # stays off: ping and DHCP still answer while TCP and DNS are dead, until the
 # interface is reopened (issue #102).  When the link comes back on that driver
-# and eth0 is the default route but can't make a TCP connection, take it down
-# and up to run the full reset.  Only for that driver, only when it's really
-# dead (so a normal reconnect is untouched), and at most twice.
+# and eth0 can't make a TCP connection of its own, take it down and up to run
+# the full reset.  Only for that driver, only when it's really dead (so a
+# normal reconnect is untouched), and at most twice.
 ax88179_wake_fix() {
     [ "$(nic_driver eth0)" = ax88179_178a ] || return 0
     [ -n "$(iface_ipv4 eth0)" ] || return 0
-    [ "$(def_iface)" = eth0 ] || return 0
     eth0_tcp_ok && return 0
     _wset=${LGU2E_WAKE_RESET_SECS:-4}
     _wk=0
@@ -2443,6 +2443,8 @@ watch_run() {
     [ -e "${LGU2E_ROOT}/var/luna/preferences/webosbrew_block_updates" ] && _hbf=1
     LINK_LOST="" LINK_LOST_AT=""
     { read -r _pcar < "$NET/eth0/carrier"; } 2>/dev/null
+    _pcc=""
+    { read -r _pcc < "$NET/eth0/carrier_changes"; } 2>/dev/null
     while :; do
         sleep "$WATCH_EVERY"
         _clock=$((_clock + WATCH_EVERY))
@@ -2454,10 +2456,17 @@ watch_run() {
             _ut=""
             { read -r _ut _ < "${LGU2E_ROOT}/proc/uptime"; } 2>/dev/null
             link_seen "$_lc" "${_ut%%.*}"
-            # The link coming back can be a wake from standby, where the
-            # ax88179_178a adapter is up but its TCP is dead (#102)
-            [ "$_lc" = 1 ] && tv_is_on && ax88179_wake_fix
         fi
+        # A standby wake can leave the ax88179_178a adapter up but with dead
+        # TCP (#102).  The link drop on wake is short, so watch carrier_changes
+        # (a counter, so a drop between polls can't be missed) rather than the
+        # polled carrier, and let ax88179_wake_fix probe over eth0 itself.
+        _cc=""
+        { read -r _cc < "$NET/eth0/carrier_changes"; } 2>/dev/null
+        if [ -n "$_cc" ] && [ "$_cc" != "$_pcc" ] && [ "$_lc" = 1 ] && tv_is_on; then
+            ax88179_wake_fix
+        fi
+        _pcc=$_cc
         # The adapter dropped off USB (see quick_back): catch it coming back
         if [ -n "$DRIVER" ] && [ "$_pcar" = 1 ] && [ "$_lc" != 1 ] && tv_is_on && quick_back; then
             _pcar=0

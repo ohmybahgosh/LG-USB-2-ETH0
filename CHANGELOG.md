@@ -2,6 +2,12 @@
 
 All notable changes to LG-USB-2-ETH0.  Versions follow [semantic versioning](https://semver.org/).
 
+## [2.13.4] - 2026-12-31
+
+### Fixed
+
+- **The ASIX standby recovery from 2.13.3 now actually triggers.**  The recovery added in 2.13.3 missed the wake in practice: the link drop on wake is only a few seconds, so polling the cable every 5 seconds could step right over it, and it only acted when eth0 was still the default route, which it isn't once webOS gives up on the dead adapter and moves to Wi-Fi.  It now watches the kernel's `carrier_changes` counter, which can't miss a short drop, and tests the connection bound to eth0 itself, so it catches the wake and brings the adapter back whichever connection the TV is using (thanks to ZeoKen for testing it on a C1 and pinning down both misses, #102).
+
 ## [2.13.3] - 2026-12-30
 
 ### Fixed
