@@ -12,7 +12,7 @@
 # Usage: sh LG-USB-2-ETH0.sh [command] [options]
 #        Run with no arguments for the menu, or with --help for everything.
 
-VERSION="2.13.2"
+VERSION="2.13.3"
 
 # === Color Codes ===
 # Off when the output isn't a terminal (logs, pasted reports) or NO_COLOR is set
@@ -2324,6 +2324,48 @@ link_seen() {
     fi
 }
 
+# A short TCP fetch over the default route, to tell a working connection from
+# one where ping and DHCP answer but TCP and DNS are dead.  Same endpoints as
+# the connection check, so no new host.
+eth0_tcp_ok() {
+    case "$(curl -s -o /dev/null --max-time 4 -w '%{http_code}' "$NET_CHECK_URL" 2>/dev/null)" in
+        204|200) return 0 ;;
+    esac
+    case "$(curl -s -o /dev/null --max-time 4 -w '%{http_code}' "$SPEED_URL/__down?bytes=0" 2>/dev/null)" in
+        200) return 0 ;;
+    esac
+    return 1
+}
+
+# After a standby wake the kernel resets the USB device, but the 4.4.84
+# ax88179_178a driver's resume doesn't run the full reset, so checksum offload
+# stays off: ping and DHCP still answer while TCP and DNS are dead, until the
+# interface is reopened (issue #102).  When the link comes back on that driver
+# and eth0 is the default route but can't make a TCP connection, take it down
+# and up to run the full reset.  Only for that driver, only when it's really
+# dead (so a normal reconnect is untouched), and at most twice.
+ax88179_wake_fix() {
+    [ "$(nic_driver eth0)" = ax88179_178a ] || return 0
+    [ -n "$(iface_ipv4 eth0)" ] || return 0
+    [ "$(def_iface)" = eth0 ] || return 0
+    eth0_tcp_ok && return 0
+    _wset=${LGU2E_WAKE_RESET_SECS:-4}
+    _wk=0
+    while [ "$_wk" -lt 2 ]; do
+        _wk=$((_wk + 1))
+        echo "=== $(date) eth0 is up but TCP is dead after wake: resetting ax88179_178a (try $_wk) ==="
+        ip link set dev eth0 down 2>/dev/null
+        sleep 1
+        ip link set dev eth0 up 2>/dev/null
+        sleep "$_wset"
+        if eth0_tcp_ok; then
+            echo "=== $(date) eth0 is back online over the cable ==="
+            return 0
+        fi
+    done
+    echo "=== $(date) eth0 still can't make a connection after resetting it ==="
+}
+
 # EEE on eth0: on, off, or nothing when it can't tell
 eee_state() {
     _et=$(eee_tool) || return 0
@@ -2412,6 +2454,9 @@ watch_run() {
             _ut=""
             { read -r _ut _ < "${LGU2E_ROOT}/proc/uptime"; } 2>/dev/null
             link_seen "$_lc" "${_ut%%.*}"
+            # The link coming back can be a wake from standby, where the
+            # ax88179_178a adapter is up but its TCP is dead (#102)
+            [ "$_lc" = 1 ] && tv_is_on && ax88179_wake_fix
         fi
         # The adapter dropped off USB (see quick_back): catch it coming back
         if [ -n "$DRIVER" ] && [ "$_pcar" = 1 ] && [ "$_lc" != 1 ] && tv_is_on && quick_back; then

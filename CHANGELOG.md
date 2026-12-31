@@ -2,6 +2,12 @@
 
 All notable changes to LG-USB-2-ETH0.  Versions follow [semantic versioning](https://semver.org/).
 
+## [2.13.3] - 2026-12-30
+
+### Fixed
+
+- **The ASIX adapter now recovers on its own after standby on webOS 5 and 6.**  On some TVs (like the C1 and G1 on the 4.4.84 kernel), waking from standby left the `ax88179_178a` adapter up with a link and address, and with ping and DHCP working, but TCP and DNS dead, so there was no internet until the adapter was replugged.  The kernel resets the USB device on wake, but the old driver doesn't run its full reset, so checksum offload stays off.  The background watcher now spots this: when the link comes back on that driver and eth0 can't make a real connection, it takes eth0 down and up to run the full reset, which brings it back in a few seconds.  It only does this when the connection is actually dead, so a normal reconnect is untouched (thanks to ZeoKen for the diagnosis, #102).
+
 ## [2.13.2] - 2026-12-29
 
 ### Changed

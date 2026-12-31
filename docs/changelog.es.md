@@ -2,6 +2,12 @@
 
 Los cambios de LG-USB-2-ETH0 en español, para la pantalla Novedades de la aplicación después de una actualización.  La lista completa en inglés: [CHANGELOG.md](../CHANGELOG.md).  Los títulos de sección (`### Added`, `### Fixed`, `### Changed`) quedan en inglés: la aplicación los traduce sola.
 
+## [2.13.3] - 2026-12-30
+
+### Fixed
+
+- **El adaptador ASIX ahora se recupera solo después de la espera en webOS 5 y 6.**  En algunos televisores (como el C1 y el G1 con el kernel 4.4.84), al salir de la espera el adaptador `ax88179_178a` quedaba levantado, con enlace y dirección, y con ping y DHCP funcionando, pero con TCP y DNS muertos, así que no había internet hasta volver a enchufar el adaptador.  El kernel reinicia el dispositivo USB al despertar, pero el controlador antiguo no hace su reinicio completo, así que la descarga de sumas de verificación queda desactivada.  El vigilante en segundo plano ahora lo detecta: cuando el enlace vuelve con ese controlador y eth0 no puede hacer una conexión real, baja y sube eth0 para hacer el reinicio completo, y eso lo recupera en unos segundos.  Solo lo hace cuando la conexión está realmente muerta, así que una reconexión normal no se toca (gracias a ZeoKen por el diagnóstico, #102).
+
 ## [2.13.2] - 2026-12-29
 
 ### Changed

@@ -197,7 +197,7 @@ run_hook() {
         LGU2E_SYSFS="$SYS" LGU2E_SETTLE=0 LGU2E_WATCH_EVERY=1 FAKE_STATE="$STATE" LGU2E_HOSTS="$SB/hosts" \
         LGU2E_SYSWRITE="$FAKEBIN/syswrite" LGU2E_WIFI_GRACE=3 LGU2E_WIFI_BACK=2 LGU2E_UPD_EVERY="${UPD_EVERY_TEST:-2}" \
         LGU2E_HOSTS_EVERY="${HOSTS_EVERY_TEST:-}" LGU2E_HOSTS_FIX_MIN="${HOSTS_FIX_MIN_TEST:-}" LGU2E_BOOT_ID="${FAKE_BOOT_ID:-boot1}" \
-        LGU2E_NET_SETTLE=2 LGU2E_NET_CHECK=3 LGU2E_HANG_SECS=3 LGU2E_WAKE_RETRY_SECS=1 LGU2E_WAKE_ADDR_SECS=1 LGU2E_WAKE_RESUB=1 LGU2E_WAKE_KEEP_SECS=1 LGU2E_WAKE_DHCP_SECS=1 LGU2E_ADDR_SECS=2 LGU2E_NOMOUNT=1 LGU2E_GUARD_EVERY=1 LGU2E_APP_GONE_SECS=1 LGU2E_APP_CHECK_EVERY=2 \
+        LGU2E_NET_SETTLE=2 LGU2E_NET_CHECK=3 LGU2E_HANG_SECS=3 LGU2E_WAKE_RETRY_SECS=1 LGU2E_WAKE_ADDR_SECS=1 LGU2E_WAKE_RESUB=1 LGU2E_WAKE_KEEP_SECS=1 LGU2E_WAKE_DHCP_SECS=1 LGU2E_WAKE_RESET_SECS=1 LGU2E_ADDR_SECS=2 LGU2E_NOMOUNT=1 LGU2E_GUARD_EVERY=1 LGU2E_APP_GONE_SECS=1 LGU2E_APP_CHECK_EVERY=2 \
         LGU2E_REALTEK_MODE="${LGU2E_REALTEK_MODE:-}" LGU2E_TEST_USBNET="${LGU2E_TEST_USBNET:-}" $SH "$HOOK" < /dev/null > "$SB/hook_out" 2>&1
     RC=$?
 }
@@ -1355,6 +1355,44 @@ test_diagnose() {
     check "has a connection check" has "Connection check:"
 }
 
+# After a standby wake the ax88179_178a adapter can come back up with ping and
+# DHCP working but TCP and DNS dead (its resume doesn't run the full reset);
+# the watcher takes eth0 down and up to fix it, but only when it's really dead
+# (#102)
+test_wake_reset_ax88179() {
+    add_builtin
+    add_usb eth1 1-1 ax88179_178a 1 "00:0e:c6:00:00:01" 0b95 1790
+    run install -y --watch --wait 4
+    run_hook
+    check "boot swaps" wait_log "Done: the USB adapter is eth0"
+    echo "2: eth0 inet 192.168.1.42/24" > "$STATE/addr"
+    printf 'default via 192.168.1.1 dev eth0\n' > "$STATE/route"
+    touch "$STATE/dhcp_on_up"
+    sleep 2
+    # A normal reconnect, TCP fine: the watcher leaves the link alone
+    : > "$STATE/ip.log"
+    echo 0 > "$SYS/class/net/eth0/carrier"
+    check "notes the drop" wait_log "eth0 lost its cable link"
+    echo 1 > "$SYS/class/net/eth0/carrier"
+    check "notes it back" wait_log "eth0 has its cable link back"
+    sleep 1
+    check "no reset when it works" test "$(grep -c 'resetting ax88179_178a' "$LOG")" = 0
+    check "didn't touch the link" test "$(grep -c 'link set dev eth0 down' "$STATE/ip.log")" = 0
+    # A standby wake: the adapter is up but TCP and DNS are dead
+    touch "$STATE/no_204"; echo speed.cloudflare.com > "$STATE/dead"
+    : > "$STATE/ip.log"
+    echo 0 > "$SYS/class/net/eth0/carrier"
+    sleep 2
+    echo 1 > "$SYS/class/net/eth0/carrier"
+    check "resets the dead adapter" wait_log "TCP is dead after wake: resetting ax88179_178a"
+    # It's fixed now, so the re-check passes and it settles
+    rm -f "$STATE/no_204" "$STATE/dead"
+    check "back online" wait_log "back online over the cable"
+    check "took it down" grep -q "link set dev eth0 down" "$STATE/ip.log"
+    check "and back up" grep -q "link set dev eth0 up" "$STATE/ip.log"
+    stop_bg
+}
+
 # --eee-off: Energy Efficient Ethernet off with ethtool, when the TV has it
 test_eee_off() {
     add_builtin
@@ -1808,6 +1846,7 @@ t block_updates_without_hbc test_block_updates_without_hbc
 t block_rechecks test_block_rechecks
 t link_history test_link_history
 t diagnose test_diagnose
+t wake_reset_ax88179 test_wake_reset_ax88179
 t block_starts_now test_block_starts_now
 t block_remote_support test_block_remote_support
 t eee_off test_eee_off
